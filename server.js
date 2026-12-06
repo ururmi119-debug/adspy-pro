@@ -234,6 +234,57 @@ app.use(helmet({
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// ═══ v6 EXTRAS (middleware) — added Dec 2026, existing routes untouched ═══
+// 1) Login protection: max 5 wrong tries per IP in 15 minutes
+const loginFails = new Map();
+app.use('/api/login', (req, res, next) => {
+  if (req.method !== 'POST') return next();
+  const ip = req.ip || 'x';
+  const now = Date.now();
+  const rec = loginFails.get(ip) || { n: 0, t: now };
+  if (now - rec.t > 15 * 60 * 1000) { rec.n = 0; rec.t = now; }
+  if (rec.n >= 5) return res.status(429).json({ error: 'Too many wrong tries. Wait 15 minutes.' });
+  res.on('finish', () => {
+    if (res.statusCode === 401) { rec.n++; loginFails.set(ip, rec); }
+    else if (res.statusCode === 200) loginFails.delete(ip);
+  });
+  next();
+});
+// 2) Optional second user (Plabon): set ADMIN2_USER + ADMIN2_PASS_HASH on Render to enable
+app.post('/api/login', async (req, res, next) => {
+  const u2 = process.env.ADMIN2_USER, h2 = process.env.ADMIN2_PASS_HASH;
+  const { username, password } = req.body || {};
+  if (!u2 || !h2 || username !== u2 || !password) return next();
+  try {
+    if (await bcrypt.compare(password, h2)) {
+      return res.json({ token: jwt.sign({ user: username }, JWT_SECRET, { expiresIn: '7d' }) });
+    }
+  } catch (e) {}
+  return next();
+});
+// 3) Activity log: records delete / restore / delete-forever automatically
+function v6User(req) {
+  try { return jwt.verify(req.headers['authorization']?.split(' ')[1], JWT_SECRET).user || 'admin'; } catch { return null; }
+}
+async function v6Log(who, action, detail) {
+  try { await pool.query('INSERT INTO activity_log (who, action, detail) VALUES ($1,$2,$3)', [who || 'admin', action, String(detail || '').slice(0, 500)]); } catch (e) {}
+}
+app.use((req, res, next) => {
+  const map = {
+    'DELETE /api/ads/db': 'Deleted ads', 'POST /api/bin/restore': 'Restored ads',
+    'DELETE /api/bin/forever': 'Deleted forever', 'DELETE /api/bin/all': 'Emptied recycle bin'
+  };
+  const key = req.method + ' ' + req.path;
+  const single = req.method === 'DELETE' && /^\/api\/ads\/db\/[^/]+$/.test(req.path);
+  if (!map[key] && !single) return next();
+  res.on('finish', () => {
+    if (res.statusCode >= 400) return;
+    const ids = Array.isArray(req.body?.ids) ? req.body.ids : (single ? [decodeURIComponent(req.path.split('/').pop())] : []);
+    v6Log(v6User(req), single ? 'Deleted ad' : map[key], ids.length ? ids.length + ' ad(s): ' + ids.slice(0, 5).join(', ') : '');
+  });
+  next();
+});
+
 // ─── META AD LIBRARY API PROXY ─────────────────────────────────────────────
 app.get('/api/ads', authMiddleware, async (req, res) => {
   const {
@@ -1088,6 +1139,178 @@ app.get('/api/images/download-all', async (req, res) => {
     else res.end();
   }
 });
+
+// ═══ v6 EXTRAS (routes) — notes, work status, mood board, comments, activity, saved searches, blacklist, backup ═══
+(async () => {
+  try {
+    await queryWithRetry(`
+      CREATE TABLE IF NOT EXISTS ad_meta (
+        ad_id TEXT PRIMARY KEY, note TEXT, work_status TEXT, board TEXT,
+        updated_by TEXT, updated_at TIMESTAMP DEFAULT NOW());
+      CREATE TABLE IF NOT EXISTS ad_comments (
+        id SERIAL PRIMARY KEY, ad_id TEXT, author TEXT, body TEXT, created_at TIMESTAMP DEFAULT NOW());
+      CREATE INDEX IF NOT EXISTS idx_comments_ad ON ad_comments(ad_id);
+      CREATE TABLE IF NOT EXISTS activity_log (
+        id SERIAL PRIMARY KEY, who TEXT, action TEXT, detail TEXT, at TIMESTAMP DEFAULT NOW());
+      CREATE TABLE IF NOT EXISTS saved_searches (
+        id SERIAL PRIMARY KEY, name TEXT, query TEXT, country TEXT, created_by TEXT, created_at TIMESTAMP DEFAULT NOW());
+      CREATE TABLE IF NOT EXISTS blacklist (
+        id SERIAL PRIMARY KEY, kind TEXT, value TEXT, created_at TIMESTAMP DEFAULT NOW());
+    `);
+    console.log('✅ v6 tables ready (ad_meta, ad_comments, activity_log, saved_searches, blacklist)');
+  } catch (err) { console.error('❌ v6 migration failed:', err.message); }
+})();
+
+const V6_STATUSES = ['', 'idea', 'designing', 'live', 'skip'];
+
+// notes / work status / mood board for every ad
+app.get('/api/admeta', authMiddleware, async (req, res) => {
+  try {
+    const r = await queryWithRetry('SELECT ad_id, note, work_status, board, updated_by, updated_at FROM ad_meta');
+    res.json({ meta: r.rows });
+  } catch (err) { res.status(500).json({ error: 'Failed to load notes' }); }
+});
+app.put('/api/admeta/:id', authMiddleware, async (req, res) => {
+  try {
+    const who = v6User(req);
+    const cur = await pool.query('SELECT note, work_status, board FROM ad_meta WHERE ad_id=$1', [req.params.id]);
+    const old = cur.rows[0] || {};
+    const b = req.body || {};
+    const note = b.note !== undefined ? String(b.note).slice(0, 5000) : (old.note || null);
+    const ws = b.work_status !== undefined ? String(b.work_status) : (old.work_status || '');
+    if (!V6_STATUSES.includes(ws)) return res.status(400).json({ error: 'Bad status' });
+    const board = b.board !== undefined ? String(b.board).trim().slice(0, 60) : (old.board || '');
+    const r = await queryWithRetry(`
+      INSERT INTO ad_meta (ad_id, note, work_status, board, updated_by, updated_at) VALUES ($1,$2,$3,$4,$5,NOW())
+      ON CONFLICT (ad_id) DO UPDATE SET note=$2, work_status=$3, board=$4, updated_by=$5, updated_at=NOW()
+      RETURNING ad_id, note, work_status, board, updated_by, updated_at`, [req.params.id, note, ws, board, who]);
+    if (b.work_status !== undefined && b.work_status !== (old.work_status || '')) v6Log(who, 'Work status → ' + (ws || 'none'), req.params.id);
+    if (b.board !== undefined && board !== (old.board || '')) v6Log(who, board ? 'Added to board "' + board + '"' : 'Removed from board', req.params.id);
+    if (b.note !== undefined && note !== (old.note || null)) v6Log(who, 'Edited note', req.params.id);
+    res.json(r.rows[0]);
+  } catch (err) { console.error('admeta error:', err.message); res.status(500).json({ error: 'Failed to save' }); }
+});
+
+// comments
+app.get('/api/comments/:adId', authMiddleware, async (req, res) => {
+  try {
+    const r = await queryWithRetry('SELECT id, author, body, created_at FROM ad_comments WHERE ad_id=$1 ORDER BY created_at ASC', [req.params.adId]);
+    res.json({ comments: r.rows });
+  } catch (err) { res.status(500).json({ error: 'Failed to load comments' }); }
+});
+app.post('/api/comments/:adId', authMiddleware, async (req, res) => {
+  try {
+    const body = String(req.body?.body || '').trim().slice(0, 2000);
+    if (!body) return res.status(400).json({ error: 'Empty comment' });
+    const author = String(req.body?.author || '').trim().slice(0, 40) || v6User(req);
+    const r = await queryWithRetry('INSERT INTO ad_comments (ad_id, author, body) VALUES ($1,$2,$3) RETURNING id, author, body, created_at', [req.params.adId, author, body]);
+    v6Log(author, 'Commented', req.params.adId);
+    res.json(r.rows[0]);
+  } catch (err) { res.status(500).json({ error: 'Failed to save comment' }); }
+});
+app.delete('/api/comments/:cid', authMiddleware, async (req, res) => {
+  try {
+    const r = await queryWithRetry('DELETE FROM ad_comments WHERE id=$1', [parseInt(req.params.cid, 10) || 0]);
+    res.json({ deleted: r.rowCount });
+  } catch (err) { res.status(500).json({ error: 'Failed to delete comment' }); }
+});
+
+// activity log
+app.get('/api/activity', authMiddleware, async (req, res) => {
+  try {
+    const r = await queryWithRetry('SELECT who, action, detail, at FROM activity_log ORDER BY at DESC LIMIT 300');
+    res.json({ items: r.rows });
+  } catch (err) { res.status(500).json({ error: 'Failed to load activity' }); }
+});
+setInterval(() => { pool.query("DELETE FROM activity_log WHERE at < NOW() - INTERVAL '90 days'").catch(() => {}); }, 24 * 60 * 60 * 1000);
+
+// saved searches
+app.get('/api/saved-searches', authMiddleware, async (req, res) => {
+  try { const r = await queryWithRetry('SELECT * FROM saved_searches ORDER BY created_at DESC'); res.json({ items: r.rows }); }
+  catch (err) { res.status(500).json({ error: 'Failed to load saved searches' }); }
+});
+app.post('/api/saved-searches', authMiddleware, async (req, res) => {
+  try {
+    const query = String(req.body?.query || '').trim().slice(0, 200);
+    if (!query) return res.status(400).json({ error: 'Query required' });
+    const name = String(req.body?.name || query).trim().slice(0, 80);
+    const country = String(req.body?.country || '').slice(0, 10);
+    const r = await queryWithRetry('INSERT INTO saved_searches (name, query, country, created_by) VALUES ($1,$2,$3,$4) RETURNING *', [name, query, country, v6User(req)]);
+    res.json(r.rows[0]);
+  } catch (err) { res.status(500).json({ error: 'Failed to save search' }); }
+});
+app.delete('/api/saved-searches/:id', authMiddleware, async (req, res) => {
+  try { const r = await queryWithRetry('DELETE FROM saved_searches WHERE id=$1', [parseInt(req.params.id, 10) || 0]); res.json({ deleted: r.rowCount }); }
+  catch (err) { res.status(500).json({ error: 'Failed to delete' }); }
+});
+
+// blacklist (pages or keywords to hide)
+app.get('/api/blacklist', authMiddleware, async (req, res) => {
+  try { const r = await queryWithRetry('SELECT * FROM blacklist ORDER BY created_at DESC'); res.json({ items: r.rows }); }
+  catch (err) { res.status(500).json({ error: 'Failed to load blacklist' }); }
+});
+app.post('/api/blacklist', authMiddleware, async (req, res) => {
+  try {
+    const kind = req.body?.kind === 'page' ? 'page' : 'keyword';
+    const value = String(req.body?.value || '').trim().slice(0, 120);
+    if (!value) return res.status(400).json({ error: 'Value required' });
+    const r = await queryWithRetry('INSERT INTO blacklist (kind, value) VALUES ($1,$2) RETURNING *', [kind, value]);
+    v6Log(v6User(req), 'Blacklisted ' + kind, value);
+    res.json(r.rows[0]);
+  } catch (err) { res.status(500).json({ error: 'Failed to save' }); }
+});
+app.delete('/api/blacklist/:id', authMiddleware, async (req, res) => {
+  try { const r = await queryWithRetry('DELETE FROM blacklist WHERE id=$1', [parseInt(req.params.id, 10) || 0]); res.json({ deleted: r.rowCount }); }
+  catch (err) { res.status(500).json({ error: 'Failed to delete' }); }
+});
+
+// full backup (all ads incl. bin + notes + comments + searches + blacklist; images stay on server)
+app.get('/api/backup/export', authMiddleware, async (req, res) => {
+  try {
+    const [a, m, c, s, b] = await Promise.all([
+      queryWithRetry('SELECT * FROM ads ORDER BY first_seen_at'),
+      queryWithRetry('SELECT * FROM ad_meta'),
+      queryWithRetry('SELECT ad_id, author, body, created_at FROM ad_comments'),
+      queryWithRetry('SELECT name, query, country, created_by, created_at FROM saved_searches'),
+      queryWithRetry('SELECT kind, value, created_at FROM blacklist')
+    ]);
+    v6Log(v6User(req), 'Downloaded full backup', a.rowCount + ' ads');
+    res.set('Content-Disposition', 'attachment; filename="adradar-backup-' + new Date().toISOString().slice(0, 10) + '.json"');
+    res.json({ app: 'AdRadar', version: 6, exportedAt: new Date().toISOString(), ads: a.rows, meta: m.rows, comments: c.rows, savedSearches: s.rows, blacklist: b.rows });
+  } catch (err) { console.error('backup export error:', err.message); res.status(500).json({ error: 'Backup failed' }); }
+});
+// restore: the page sends the backup in small parts; existing ads are never overwritten
+app.post('/api/backup/restore', authMiddleware, async (req, res) => {
+  try {
+    const b = req.body || {};
+    let added = 0;
+    const cols = ['id','page_name','page_id','ad_text','title','landing_url','advertiser_domain','thumbnail_url','creative_type','running_days','is_meta_active','phase','score','confidence','phase_reason','model','countries','country_count','platforms','source','status','first_seen_at','last_seen_at','archived_at','tags','deleted_at'];
+    for (const ad of (Array.isArray(b.ads) ? b.ads.slice(0, 500) : [])) {
+      if (!ad || !ad.id) continue;
+      const vals = cols.map(k => k === 'tags' ? JSON.stringify(ad.tags || []) : (ad[k] === undefined ? null : ad[k]));
+      const r = await pool.query(`INSERT INTO ads (${cols.join(',')}) VALUES (${cols.map((_, i) => '$' + (i + 1)).join(',')}) ON CONFLICT (id) DO NOTHING`, vals);
+      added += r.rowCount;
+    }
+    for (const m of (Array.isArray(b.meta) ? b.meta.slice(0, 2000) : [])) {
+      if (!m || !m.ad_id) continue;
+      await pool.query('INSERT INTO ad_meta (ad_id, note, work_status, board, updated_by) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (ad_id) DO NOTHING', [m.ad_id, m.note, m.work_status || '', m.board || '', m.updated_by]);
+    }
+    for (const c of (Array.isArray(b.comments) ? b.comments.slice(0, 2000) : [])) {
+      if (!c || !c.ad_id || !c.body) continue;
+      await pool.query('INSERT INTO ad_comments (ad_id, author, body, created_at) SELECT $1,$2,$3,$4 WHERE NOT EXISTS (SELECT 1 FROM ad_comments WHERE ad_id=$1 AND body=$3 AND created_at=$4)', [c.ad_id, c.author, c.body, c.created_at || new Date()]);
+    }
+    for (const s of (Array.isArray(b.savedSearches) ? b.savedSearches : [])) {
+      if (s && s.query) await pool.query('INSERT INTO saved_searches (name, query, country, created_by) SELECT $1,$2,$3,$4 WHERE NOT EXISTS (SELECT 1 FROM saved_searches WHERE query=$2)', [s.name, s.query, s.country, s.created_by]);
+    }
+    for (const x of (Array.isArray(b.blacklist) ? b.blacklist : [])) {
+      if (x && x.value) await pool.query('INSERT INTO blacklist (kind, value) SELECT $1,$2 WHERE NOT EXISTS (SELECT 1 FROM blacklist WHERE kind=$1 AND value=$2)', [x.kind, x.value]);
+    }
+    if (b.last) v6Log(v6User(req), 'Restored backup', '');
+    res.json({ added });
+  } catch (err) { console.error('restore error:', err.message); res.status(500).json({ error: 'Restore failed: ' + err.message }); }
+});
+// ═══ end v6 EXTRAS ═══
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', version: '5.1.8-FIXED', engine: 'Advanced AI v2', time: new Date().toISOString() });
 });
