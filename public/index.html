@@ -581,6 +581,85 @@ body.neon #page-dashboard .radar{display:block;left:auto;right:22px;top:16px;wid
   border:1px solid rgba(25,230,255,.45);box-shadow:0 0 26px rgba(25,230,255,.35),inset 0 0 22px rgba(25,230,255,.2)}
 
 
+/* ═══ v6 EXTRAS styles ═══ */
+.v6-lbl{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.v6-mini{font-size:11px;color:var(--t3)}
+.v6-h{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.v6-row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.v6-row input,.v6-row select,.v6-work textarea,#v6-rep{flex:1;min-width:120px;background:var(--s2);border:1px solid var(--b1);border-radius:8px;padding:8px 10px;color:var(--tx);font-size:12px;font-family:inherit;outline:none}
+.v6-work textarea{width:100%;box-sizing:border-box;resize:vertical;margin-top:4px}
+.v6-row input:focus,.v6-work textarea:focus{border-color:var(--acc)}
+.v6-strow{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.v6-st{background:var(--s2);border:1px solid var(--b1);color:var(--t2);border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+.v6-st:hover{border-color:var(--c)}
+.v6-st.on{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c);color:#fff;box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}
+.v6-cmts{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.v6-cmt{background:var(--s2);border:1px solid var(--b1);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--t2);position:relative}
+.v6-cmt b{color:var(--tx)}
+.v6-x{cursor:pointer;margin-left:8px;color:var(--t3);font-size:11px}
+.v6-cmt .v6-x{position:absolute;right:8px;top:6px}
+.v6-x:hover{color:var(--hot)}
+.v6-link{background:none;border:none;color:var(--t3);font-size:12px;cursor:pointer;padding:0;font-family:inherit}
+.v6-link:hover{color:var(--hot)}
+.v6-chip{display:inline-flex;align-items:center;gap:4px;background:var(--s2);border:1px solid var(--b1);border-radius:20px;padding:5px 11px;font-size:12px;color:var(--t2);margin:0 6px 6px 0}
+.v6-chip i{font-style:normal;color:var(--acc);font-size:11px}
+.v6-click{cursor:pointer}
+.v6-chip.v6-click:hover{border-color:var(--acc);color:var(--tx)}
+.v6-panel{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:16px;margin:0 0 18px;max-width:none}
+#page-profile .v6-panel{margin-top:16px}
+.v6-cardtag{display:flex;gap:6px;flex-wrap:wrap;padding:6px 12px 0;font-size:10px}
+.v6-cardtag b{font-weight:700}.v6-cardtag i{font-style:normal;color:var(--t2)}
+.v6-th{position:relative;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#1e3a8a,#6d28d9);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.v6-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.v6-th span{font:700 22px 'Space Mono',monospace;color:rgba(255,255,255,.8)}
+.v6-cname{display:flex;align-items:center;gap:10px}.v6-cname .v6-th{width:34px}.v6-cname .v6-th span{font-size:13px}
+.v6-kanban{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:14px;align-items:start}
+.v6-col{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:10px;min-height:200px;display:flex;flex-direction:column;gap:10px}
+.v6-colh{font-size:13px;font-weight:700;color:var(--c);display:flex;justify-content:space-between;padding:4px 4px 8px;border-bottom:2px solid var(--c)}
+.v6-colh span{background:var(--s3);color:var(--tx);border-radius:10px;padding:0 8px;font-size:11px}
+.v6-kcard{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:8px;cursor:pointer;transition:transform .15s,border-color .15s}
+.v6-kcard:hover{transform:translateY(-2px);border-color:var(--acc)}
+.v6-kt{font-size:12px;font-weight:600;color:var(--tx);margin:6px 2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6-board{background:var(--s1);border:1px solid var(--b1);border-radius:14px;padding:16px;margin-bottom:18px}
+.v6-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.v6-mtile{cursor:pointer;transition:transform .15s}.v6-mtile:hover{transform:scale(1.03)}
+.v6-pal{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 24px;min-height:20px}
+.v6-sw{width:54px;height:40px;border-radius:8px;cursor:pointer;position:relative;border:1px solid rgba(255,255,255,.15)}
+.v6-sw i{position:absolute;bottom:-15px;left:0;right:0;text-align:center;font:9px 'Space Mono',monospace;color:var(--t3);font-style:normal}
+#v6-winpal{padding-bottom:14px}
+.v6-tablewrap{overflow:auto;border-radius:10px;border:1px solid var(--b1);background:var(--s1)}
+.v6-tablewrap .table tr.v6-click:hover td{background:var(--s2)}
+.v6-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.v6-kpi{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.v6-kpi span{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em}
+.v6-kpi b{font:700 28px 'Space Mono',monospace;color:var(--tx)}
+.v6-kpi i{font-style:normal;font-size:11px;color:var(--t2)}
+.v6-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.v6-bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.v6-bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.v6-bar i{width:100%;max-width:38px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--acc),rgba(124,58,237,.7))}
+.v6-bar b{font:700 11px 'Space Mono',monospace;color:var(--tx);order:-1}
+.v6-bar span{font-size:10px;color:var(--t3)}
+.v6-wrap{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.v6-word{color:var(--t2);padding:2px 4px;border-radius:6px}
+.v6-word:hover{color:var(--acc);background:var(--s2)}
+.v6-word i{font-style:normal;font-size:9px;color:var(--t3)}
+#v6-burger{display:none}
+body.neon .v6-kpi,body.neon .v6-col,body.neon .v6-board,body.neon .v6-panel,body.neon .v6-tablewrap{background:rgba(6,14,34,.72);border-color:rgba(25,230,255,.22);box-shadow:0 0 22px rgba(25,230,255,.08)}
+body.neon .v6-kpi b{text-shadow:0 0 14px rgba(25,230,255,.6)}
+body.neon .v6-bar i{background:linear-gradient(180deg,#19e6ff,#ff3df2);box-shadow:0 0 12px rgba(25,230,255,.5)}
+@media (max-width:1100px){.v6-kanban{grid-template-columns:repeat(2,1fr)}.v6-kpis{grid-template-columns:repeat(2,1fr)}.v6-grid2{grid-template-columns:1fr}}
+@media (max-width:900px){
+  #v6-burger{display:inline-flex}
+  .sb{position:fixed!important;left:0;top:0;bottom:0;z-index:300;transform:translateX(-105%);transition:transform .25s;box-shadow:10px 0 40px rgba(0,0,0,.6)}
+  body.v6-sbopen .sb{transform:none}
+  .tb-search{max-width:none}
+  .tb-actions .tb-btn:not(.prim){display:none}
+  .tb-actions #v6-burger{display:inline-flex}
+  .v6-kanban{grid-template-columns:1fr}
+  body.neon #page-dashboard .hero{height:600px}
+  body.neon .cflow .ad-card{width:170px;margin-left:-85px}
+}
 </style>
 </head>
 <body>
@@ -651,14 +730,16 @@ body.neon #page-dashboard .radar{display:block;left:auto;right:22px;top:16px;wid
   <div class="sb-item" data-model="Sub Box" onclick="sbFilterModel('Sub Box',this)"><span class="ico">📬</span>Sub Box<span class="sb-cnt" id="sbm-SubBox">0</span></div>
 
   <div class="sb-sec">Folders</div>
-  <div style="padding:6px 16px 14px;font-size:10px;color:var(--t3)">Coming soon</div>
+  <div class="sb-item" data-page="moodboard" onclick="nav(this)"><span class="ico">📌</span>Mood Boards</div>
+  <div class="sb-item" data-page="workboard" onclick="nav(this)"><span class="ico">🛠</span>Work Board</div>
 
   <div class="sb-sec">Tools</div>
+  <div class="sb-item" data-page="insights" onclick="nav(this)"><span class="ico">📈</span>Insights</div>
+  <div class="sb-item" data-page="competitors" onclick="nav(this)"><span class="ico">🏪</span>Competitors</div>
   <div class="sb-item" data-page="domain" onclick="nav(this)"><span class="ico">🌐</span>Domain</div>
   <div class="sb-item" data-page="archive" onclick="nav(this)"><span class="ico">📦</span>Archive</div>
   <div class="sb-item" data-page="favorites" onclick="nav(this)"><span class="ico">⭐</span>Favorites<span class="sb-cnt" id="sb-fav">0</span></div>
   <div class="sb-item" data-page="dupes" onclick="nav(this)"><span class="ico">🔁</span>Dupes</div>
-  <div class="sb-item" data-page="batches" onclick="nav(this)"><span class="ico">⚡</span>Batches</div>
       <div class="sb-item" data-page="bin" onclick="nav(this)"><span class="ico">🗑️</span>Recycle Bin<span class="sb-cnt" id="sb-bin">0</span></div>
 
   <div class="sb-sec">Views</div>
@@ -668,6 +749,7 @@ body.neon #page-dashboard .radar{display:block;left:auto;right:22px;top:16px;wid
   <div class="sb-sec">Account</div>
   <div class="sb-item" data-page="select" onclick="nav(this)"><span class="ico">✓</span>Select</div>
   <div class="sb-item" data-page="backup" onclick="nav(this)"><span class="ico">💾</span>Backup</div>
+  <div class="sb-item" data-page="activity" onclick="nav(this)"><span class="ico">🕘</span>Activity Log</div>
   <div class="sb-item" data-page="profile" onclick="nav(this)"><span class="ico">👤</span>Profile</div>
   <div class="sb-item" onclick="logout()"><span class="ico">🚪</span>Logout</div>
 </div>
@@ -682,6 +764,7 @@ body.neon #page-dashboard .radar{display:block;left:auto;right:22px;top:16px;wid
       <input type="text" placeholder="Search ads, products, stores..." id="globalSearch" oninput="globalSearchFn()">
     </div>
     <div class="tb-actions">
+      <button class="tb-btn" id="v6-burger" onclick="V6.toggleSb()" title="Menu">☰</button>
       <button class="tb-btn" onclick="loadDemo()">📥 Load Demo</button>
       <button class="tb-btn" onclick="loadFromDB()">🗄️ Synced Ads</button>
       <button class="tb-btn" id="themeBtn" title="Switch theme" onclick="toggleTheme()">🎨 Neon</button>
@@ -952,8 +1035,8 @@ body.neon #page-dashboard .radar{display:block;left:auto;right:22px;top:16px;wid
         <div class="bk-card" onclick="exportExcel()"><div class="bk-ico">📑</div><div class="bk-title">Export Excel</div><div class="bk-sub">Excel compatible</div></div>
                 <div class="bk-card" onclick="downloadAllImages()"><div class="bk-ico">🖼️</div><div class="bk-title">Download All Images</div><div class="bk-sub">ZIP: niche folders + CSV</div></div>
               <div class="bk-card" onclick="downloadNewImages()"><div class="bk-ico">🆕</div><div class="bk-title">Download New Images</div><div class="bk-sub">Only images not downloaded before</div></div>
-        <div class="bk-card"><div class="bk-ico">☁️</div><div class="bk-title">Cloud Backup</div><div class="bk-sub">Coming soon</div></div>
         <div class="bk-card" onclick="clearAll()"><div class="bk-ico">🗑</div><div class="bk-title">Clear All Data</div><div class="bk-sub">Remove all collected ads</div></div>
+        <div class="bk-card" onclick="V6.backup()"><div class="bk-ico">🛡️</div><div class="bk-title">Full Backup</div><div class="bk-sub">All ads + notes + comments (.json)</div></div>
         <div class="bk-card"><div class="bk-ico">📥</div><div class="bk-title">Restore Data</div><div class="bk-sub">Import from backup</div></div>
       </div>
       <div style="background:var(--s1);border:1px solid var(--b1);border-radius:10px;padding:16px;max-width:400px;margin-top:8px">
@@ -967,16 +1050,6 @@ body.neon #page-dashboard .radar{display:block;left:auto;right:22px;top:16px;wid
     <div class="page" id="page-dupes">
       <div class="grid-header"><div class="grid-title">Duplicate Ads</div></div>
       <div class="ads-grid" id="dupes-grid"></div>
-    </div>
-
-    <!-- ── BATCHES ── -->
-    <div class="page" id="page-batches">
-      <div class="sec-grid">
-        <div class="sec-card" onclick="exportCSV()"><div class="sec-card-ico">📥</div><div class="sec-card-title">Bulk Download</div><div class="sec-card-sub">Download all ads at once</div></div>
-        <div class="sec-card"><div class="sec-card-ico">🏷️</div><div class="sec-card-title">Bulk Tagging</div><div class="sec-card-sub">Tag multiple ads</div></div>
-        <div class="sec-card" onclick="clearAll()"><div class="sec-card-ico">🗑</div><div class="sec-card-title">Bulk Delete</div><div class="sec-card-sub">Delete selected ads</div></div>
-        <div class="sec-card" onclick="exportCSV()"><div class="sec-card-ico">📊</div><div class="sec-card-title">Batch Export</div><div class="sec-card-sub">Export in batches</div></div>
-      </div>
     </div>
 
     <!-- ── GRID VIEW ── -->
@@ -995,6 +1068,17 @@ body.neon #page-dashboard .radar{display:block;left:auto;right:22px;top:16px;wid
       <div class="grid-header"><div class="grid-title">List View</div></div>
       <div class="ads-grid list" id="lv-grid"></div>
     </div>
+
+    <!-- ── v6: INSIGHTS ── -->
+    <div class="page" id="page-insights"><div id="v6-ins"></div></div>
+    <!-- ── v6: COMPETITORS ── -->
+    <div class="page" id="page-competitors"><div id="v6-comp"></div></div>
+    <!-- ── v6: MOOD BOARDS ── -->
+    <div class="page" id="page-moodboard"><div id="v6-mood"></div></div>
+    <!-- ── v6: WORK BOARD ── -->
+    <div class="page" id="page-workboard"><div class="v6-mini" style="margin-bottom:12px">Open any ad → “My Work” → choose 💡 Idea / 🎨 Designing / 🚀 Live / ⏭ Skip. Click a card to open the ad.</div><div class="v6-kanban" id="v6-work"></div></div>
+    <!-- ── v6: ACTIVITY ── -->
+    <div class="page" id="page-activity"><div class="grid-header"><div class="grid-title">Activity Log 🕘</div><button class="gc-btn" onclick="V6.loadActivity()">↻ Refresh</button></div><div id="v6-act"></div></div>
 
     <!-- ── PROFILE ── -->
     <div class="page" id="page-profile">
@@ -2109,7 +2193,7 @@ async function clearAll(){
 // ═══════════════════════════════════
 // NAVIGATION
 // ═══════════════════════════════════
-const pageTitles = {dashboard:'Dashboard',search:'Search',totalads:'Total Ads',hotpicks:'Hot Picks',domain:'Domain',archive:'Archive',favorites:'Favorites',select:'Select',backup:'Backup',dupes:'Dupes',batches:'Batches',gridview:'Grid View',listview:'List View',profile:'Profile'};
+const pageTitles = {dashboard:'Dashboard',search:'Search',totalads:'Total Ads',hotpicks:'Hot Picks',domain:'Domain',archive:'Archive',favorites:'Favorites',select:'Select',backup:'Backup',dupes:'Dupes',gridview:'Grid View',listview:'List View',profile:'Profile'};
 function nav(el) {
   document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('on'));
   el.classList.add('on');
@@ -2775,6 +2859,483 @@ function toggleTheme(){
   var b=document.getElementById('themeBtn'); if(b) b.textContent=n?'🎨 Neon':'🎨 Obsidian';
 }
 (function(){var b=document.getElementById('themeBtn'); if(b) b.textContent=document.body.classList.contains('neon')?'🎨 Neon':'🎨 Obsidian';})();
+</script>
+<script>
+/* ═══════════ AdRadar v6 EXTRAS ═══════════
+   Notes, work status, mood boards, comments, insights, competitors, activity,
+   saved searches, blacklist, extra filters, keyboard shortcuts, full backup/restore, mobile menu.
+   Everything here is ADDED on top of the old code — old functions are only wrapped, never changed. */
+(function(){
+  var V6 = window.V6 = { meta:{}, black:[], saved:[], loaded:false, filt:{type:'all',country:'',work:'all'} };
+  var STAT = { idea:{l:'💡 Idea',c:'#f5c542'}, designing:{l:'🎨 Designing',c:'#19e6ff'}, live:{l:'🚀 Live',c:'#22c55e'}, skip:{l:'⏭ Skip',c:'#64748b'} };
+  V6.STAT = STAT;
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function jsq(s){ return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/\n/g,' '); }
+  V6.esc = esc;
+  function tok(){ try{ return getAuthToken(); }catch(e){ return ''; } }
+  function myName(){ try{ return localStorage.getItem('adradar_name') || ''; }catch(e){ return ''; } }
+  async function api(path, opt){
+    opt = opt || {};
+    var h = { 'Authorization':'Bearer '+tok() };
+    if (opt.body !== undefined) h['Content-Type'] = 'application/json';
+    var r = await fetch(path, { method: opt.method||'GET', headers: h, body: opt.body!==undefined ? JSON.stringify(opt.body) : undefined });
+    var j = null; try{ j = await r.json(); }catch(e){}
+    if (!r.ok) throw new Error((j && j.error) || ('HTTP '+r.status));
+    return j;
+  }
+  V6.api = api;
+  function say(m,t){ try{ toast(m,t); }catch(e){} }
+  function adById(id){ for (var i=0;i<ads.length;i++) if (ads[i].id===id) return ads[i]; return null; }
+  function img(a){ return a && a.thumbnailUrl && a.thumbnailUrl.indexOf('placeholder')<0 ? a.thumbnailUrl : ''; }
+  function thumb(a, h){
+    var u = img(a), ini = esc(((a&&a.pageName)||'?').trim().charAt(0).toUpperCase());
+    return '<div class="v6-th" style="height:'+(h||120)+'px">'+(u?'<img src="'+esc(u)+'" loading="lazy" onerror="this.remove()">':'')+'<span>'+ini+'</span></div>';
+  }
+  function dateOf(a){
+    var d = a.firstSeenAt ? new Date(a.firstSeenAt) : (a.startDate && a.startDate!=='—' ? new Date(a.startDate) : null);
+    return d && !isNaN(d) ? d : null;
+  }
+
+  /* ── load server data ── */
+  async function loadAll(){
+    if (!tok()) return;
+    try {
+      var r = await Promise.all([api('/api/admeta'), api('/api/blacklist'), api('/api/saved-searches')]);
+      V6.meta = {}; (r[0].meta||[]).forEach(function(m){ V6.meta[m.ad_id] = m; });
+      V6.black = r[1].items||[]; V6.saved = r[2].items||[];
+      V6.loaded = true;
+      try { updateAll(); } catch(e){}
+      renderSaved(); renderBlackPanel();
+    } catch(e){ console.warn('v6 load', e.message); }
+  }
+  V6.reload = loadAll;
+  setInterval(function(){ if (tok()) loadAll(); }, 60000);
+
+  /* ── blacklist: hide ads of blocked pages / keywords ── */
+  function isBlack(a){
+    for (var i=0;i<V6.black.length;i++){
+      var b = V6.black[i], v = (b.value||'').toLowerCase(); if (!v) continue;
+      if (b.kind==='page' && (a.pageName||'').toLowerCase()===v) return true;
+      if (b.kind==='keyword' && (((a.adText||'')+' '+(a.pageName||'')+' '+(a.title||'')).toLowerCase().indexOf(v)>=0)) return true;
+    }
+    return false;
+  }
+  var _updateAll = updateAll;
+  updateAll = function(){
+    if (V6.black.length && Array.isArray(ads)) ads = ads.filter(function(a){ return !isBlack(a); });
+    var r = _updateAll.apply(this, arguments);
+    if (!V6.loaded && !V6._started && tok()){ V6._started = true; loadAll(); }
+    try { renderCurrent(); } catch(e){ console.warn(e); }
+    return r;
+  };
+
+  /* ── extra filters on Total Ads (type / country / my work status) ── */
+  var _gsf = getSortedFiltered;
+  getSortedFiltered = function(){
+    var f = _gsf.apply(this, arguments), F = V6.filt;
+    if (!Array.isArray(f)) return f;
+    if (F.type!=='all') f = f.filter(function(a){ return (a.creativeType||'Image').toLowerCase().indexOf(F.type)>=0; });
+    if (F.country) { var c = F.country.toLowerCase(); f = f.filter(function(a){ return (a.countries||'').toLowerCase().indexOf(c)>=0; }); }
+    if (F.work!=='all') f = f.filter(function(a){ var m = V6.meta[a.id]; var s = (m&&m.work_status)||''; return F.work==='none' ? !s : s===F.work; });
+    return f;
+  };
+  V6.setFilt = function(k,v){ V6.filt[k]=v; try{ renderGrid('total-grid', getSortedFiltered()); }catch(e){} };
+  function injectFilterRow(){
+    var grid = document.getElementById('total-grid'); if (!grid || document.getElementById('v6-filt')) return;
+    var d = document.createElement('div'); d.className='filter-bar'; d.id='v6-filt';
+    d.innerHTML = '<span class="v6-lbl">More:</span>'+
+      '<select class="filter-select" onchange="V6.setFilt(\'type\',this.value)"><option value="all">Type: All</option><option value="image">🖼 Image</option><option value="video">🎬 Video</option><option value="carousel">🎠 Carousel</option></select>'+
+      '<input class="filter-select" placeholder="Country (US, UK…)" style="width:130px" oninput="V6.setFilt(\'country\',this.value.trim())">'+
+      '<select class="filter-select" onchange="V6.setFilt(\'work\',this.value)"><option value="all">My work: All</option><option value="none">Not started</option><option value="idea">💡 Idea</option><option value="designing">🎨 Designing</option><option value="live">🚀 Live</option><option value="skip">⏭ Skip</option></select>';
+    grid.parentNode.insertBefore(d, grid);
+  }
+
+  /* ── ad card badge: show my work status / board on cards ── */
+  var _cardHTML = cardHTML;
+  cardHTML = function(a){
+    var h = _cardHTML.apply(this, arguments), m = V6.meta[a.id];
+    if (!m || (!m.work_status && !m.board && !m.note)) return h;
+    var s = STAT[m.work_status], tag = '<div class="v6-cardtag">'+(s?'<b style="color:'+s.c+'">'+s.l+'</b>':'')+(m.board?'<i>📌 '+esc(m.board)+'</i>':'')+(m.note?'<i>📝</i>':'')+'</div>';
+    return h.replace('<div class="ad-body">', tag+'<div class="ad-body">');
+  };
+
+  /* ── ad detail popup: My Work (status, board, note) + comments + hide page ── */
+  var _rmc = renderModalContent;
+  renderModalContent = function(){
+    var r = _rmc.apply(this, arguments);
+    try { injectModal(); } catch(e){ console.warn(e); }
+    return r;
+  };
+  function boards(){ var s = {}; Object.keys(V6.meta).forEach(function(k){ var b = V6.meta[k].board; if (b) s[b]=1; }); return Object.keys(s).sort(); }
+  function injectModal(){
+    var a = modalList[modalIndex]; if (!a) return;
+    var box = document.querySelector('#modBody .adv-right-scroll'); if (!box) return;
+    var m = V6.meta[a.id] || {}, id = jsq(a.id);
+    var st = Object.keys(STAT).map(function(k){ return '<button class="v6-st'+(m.work_status===k?' on':'')+'" style="--c:'+STAT[k].c+'" onclick="V6.setMeta(\''+id+'\',{work_status:\''+(m.work_status===k?'':k)+'\'})">'+STAT[k].l+'</button>'; }).join('');
+    var dl = boards().map(function(b){ return '<option value="'+esc(b)+'">'; }).join('');
+    var sec = document.createElement('div'); sec.className='v6-work';
+    sec.innerHTML =
+      '<div class="adv-section-title">🛠 My Work</div><div class="v6-strow">'+st+'</div>'+
+      '<div class="v6-row"><input id="v6-board" list="v6-boards" placeholder="📌 Mood board name (e.g. Dog Mom)" value="'+esc(m.board||'')+'"><datalist id="v6-boards">'+dl+'</datalist>'+
+      '<button class="adv-tag-add" onclick="V6.setMeta(\''+id+'\',{board:document.getElementById(\'v6-board\').value})">Save</button></div>'+
+      '<textarea id="v6-note" rows="3" placeholder="📝 Note — e.g. make this in black + gold, 3 colours">'+esc(m.note||'')+'</textarea>'+
+      '<div class="v6-row" style="justify-content:space-between"><span class="v6-mini">'+(m.updated_by?('Last edit: '+esc(m.updated_by)+' · '+new Date(m.updated_at).toLocaleString()):'')+'</span>'+
+      '<button class="adv-tag-add" onclick="V6.setMeta(\''+id+'\',{note:document.getElementById(\'v6-note\').value})">Save note</button></div>'+
+      '<div class="adv-section-title">💬 Comments</div><div id="v6-cmts" class="v6-cmts"><div class="v6-mini">Loading…</div></div>'+
+      '<div class="v6-row"><input id="v6-cin" placeholder="Write a comment for your partner…" onkeydown="if(event.key===\'Enter\')V6.addCmt(\''+id+'\')"><button class="adv-tag-add" onclick="V6.addCmt(\''+id+'\')">Send</button></div>'+
+      '<div class="v6-row" style="margin-top:6px"><button class="v6-link" onclick="V6.addBlack(\'page\',\''+jsq(a.pageName||'')+'\')">🚫 Hide all ads from “'+esc(a.pageName||'this page')+'”</button></div>'+
+      '<div class="v6-mini" style="margin-top:6px">⌨ Keys: ← → next ad · F favorite · Esc close</div>';
+    var first = box.querySelector('.adv-section-title');
+    if (first) box.insertBefore(sec, first); else box.appendChild(sec);
+    sec.style.marginBottom = '14px';
+    loadCmts(a.id);
+  }
+  V6.setMeta = async function(id, patch){
+    try {
+      var r = await api('/api/admeta/'+encodeURIComponent(id), { method:'PUT', body: patch });
+      V6.meta[id] = r; say('Saved ✓','ok');
+      if ('work_status' in patch) renderModalContent();
+      renderCurrent();
+    } catch(e){ say('Save failed: '+e.message,'err'); }
+  };
+  async function loadCmts(id){
+    var el = document.getElementById('v6-cmts'); if (!el) return;
+    try {
+      var r = await api('/api/comments/'+encodeURIComponent(id)), list = r.comments||[];
+      if (document.getElementById('v6-cmts')!==el) return;
+      el.innerHTML = list.length ? list.map(function(c){
+        return '<div class="v6-cmt"><b>'+esc(c.author||'admin')+'</b><span class="v6-mini"> · '+new Date(c.created_at).toLocaleString()+'</span><span class="v6-x" onclick="V6.delCmt('+c.id+',\''+jsq(id)+'\')">✕</span><div>'+esc(c.body)+'</div></div>';
+      }).join('') : '<div class="v6-mini">No comments yet.</div>';
+    } catch(e){ el.innerHTML = '<div class="v6-mini">Login needed to see comments.</div>'; }
+  }
+  V6.addCmt = async function(id){
+    var i = document.getElementById('v6-cin'), v = i && i.value.trim(); if (!v) return;
+    try { await api('/api/comments/'+encodeURIComponent(id), { method:'POST', body:{ body:v, author: myName() } }); i.value=''; loadCmts(id); }
+    catch(e){ say('Comment failed: '+e.message,'err'); }
+  };
+  V6.delCmt = async function(cid, id){
+    if (!confirm('Delete this comment?')) return;
+    try { await api('/api/comments/'+cid, { method:'DELETE' }); loadCmts(id); } catch(e){ say(e.message,'err'); }
+  };
+
+  /* ── blacklist actions ── */
+  V6.addBlack = async function(kind, value){
+    value = String(value||'').trim(); if (!value) return;
+    if (!confirm((kind==='page'?'Hide every ad from page “':'Hide every ad containing “')+value+'”?\n(You can undo this in Profile → Hidden pages & words)')) return;
+    try {
+      var r = await api('/api/blacklist', { method:'POST', body:{ kind:kind, value:value } });
+      V6.black.unshift(r); document.getElementById('modBg').classList.remove('show');
+      updateAll(); renderBlackPanel(); say('Hidden ✓','ok');
+    } catch(e){ say(e.message,'err'); }
+  };
+  V6.delBlack = async function(bid){
+    try { await api('/api/blacklist/'+bid, { method:'DELETE' }); V6.black = V6.black.filter(function(b){ return b.id!==bid; }); renderBlackPanel(); say('Removed — refreshing ads…','ok'); try{ loadFromDB(true); }catch(e){} }
+    catch(e){ say(e.message,'err'); }
+  };
+  function renderBlackPanel(){
+    var card = document.querySelector('#page-profile .profile-card'); if (!card) return;
+    var p = document.getElementById('v6-black');
+    if (!p){ p = document.createElement('div'); p.id='v6-black'; p.className='profile-card v6-panel'; card.parentNode.insertBefore(p, card.nextSibling); }
+    p.innerHTML = '<div class="v6-h">👤 Your name (shown on comments)</div>'+
+      '<div class="v6-row"><input id="v6-name" placeholder="e.g. Urmi / Plabon" value="'+esc(myName())+'"><button class="adv-tag-add" onclick="localStorage.setItem(\'adradar_name\',document.getElementById(\'v6-name\').value.trim());toast(\'Name saved ✓\',\'ok\')">Save</button></div>'+
+      '<div class="v6-h" style="margin-top:16px">🚫 Hidden pages & words</div>'+
+      '<div class="v6-row"><select id="v6-bk"><option value="keyword">Word</option><option value="page">Page name</option></select><input id="v6-bv" placeholder="e.g. crypto"><button class="adv-tag-add" onclick="V6.addBlack(document.getElementById(\'v6-bk\').value,document.getElementById(\'v6-bv\').value)">+ Hide</button></div>'+
+      (V6.black.length ? V6.black.map(function(b){ return '<span class="v6-chip">'+(b.kind==='page'?'📄 ':'🔤 ')+esc(b.value)+'<span class="v6-x" onclick="V6.delBlack('+b.id+')">✕</span></span>'; }).join('') : '<div class="v6-mini">Nothing hidden.</div>');
+  }
+
+  /* ── saved searches on the Search page ── */
+  function renderSaved(){
+    var grid = document.getElementById('search-grid'); if (!grid) return;
+    var p = document.getElementById('v6-saved');
+    if (!p){ p = document.createElement('div'); p.id='v6-saved'; p.className='v6-panel'; var hdr = grid.previousElementSibling; grid.parentNode.insertBefore(p, hdr||grid); }
+    p.innerHTML = '<div class="v6-h">⭐ Saved searches <button class="adv-tag-add" style="margin-left:10px" onclick="V6.saveSearch()">+ Save current search</button></div>'+
+      (V6.saved.length ? V6.saved.map(function(s){ return '<span class="v6-chip v6-click" onclick="V6.runSaved('+s.id+')">🔍 '+esc(s.name)+(s.country?' · '+esc(s.country):'')+'<span class="v6-x" onclick="event.stopPropagation();V6.delSaved('+s.id+')">✕</span></span>'; }).join('') : '<div class="v6-mini">Type a query above, then press “Save current search”.</div>');
+  }
+  V6.saveSearch = async function(){
+    var q = (document.getElementById('s-qry')||{}).value||''; q = q.trim();
+    if (!q) { say('Type a search query first','err'); return; }
+    var name = prompt('Name for this search:', q); if (name===null) return;
+    try { var r = await api('/api/saved-searches', { method:'POST', body:{ name:name||q, query:q, country:(document.getElementById('s-ctr')||{}).value||'' } }); V6.saved.unshift(r); renderSaved(); say('Search saved ✓','ok'); }
+    catch(e){ say(e.message,'err'); }
+  };
+  V6.runSaved = function(sid){
+    var s = V6.saved.filter(function(x){ return x.id===sid; })[0]; if (!s) return;
+    document.getElementById('s-qry').value = s.query;
+    if (s.country) { var c = document.getElementById('s-ctr'); if (c) c.value = s.country; }
+    if ((document.getElementById('s-tok')||{}).value) fetchAds(); else say('Query filled — add your Access Token and press Fetch','ok');
+  };
+  V6.delSaved = async function(sid){
+    try { await api('/api/saved-searches/'+sid, { method:'DELETE' }); V6.saved = V6.saved.filter(function(x){ return x.id!==sid; }); renderSaved(); } catch(e){ say(e.message,'err'); }
+  };
+
+  /* ── navigation: render new pages when opened ── */
+  Object.assign(pageTitles, { insights:'Insights', competitors:'Competitors', moodboard:'Mood Boards', workboard:'Work Board', activity:'Activity Log' });
+  var _nav = nav;
+  nav = function(el){
+    var r = _nav.apply(this, arguments);
+    var p = el && el.dataset && el.dataset.page;
+    if (p==='activity') loadActivity();
+    if (p==='search') renderSaved();
+    if (p==='profile') renderBlackPanel();
+    closeSidebar();
+    return r;
+  };
+  function curPage(){ var p = document.querySelector('.page.on'); return p ? p.id.replace('page-','') : ''; }
+  function renderCurrent(){
+    injectFilterRow();
+    var p = curPage();
+    if (p==='insights') renderInsights();
+    else if (p==='competitors') renderCompetitors();
+    else if (p==='moodboard') renderMood();
+    else if (p==='workboard') renderWork();
+  }
+
+  /* ── Work Board (kanban) ── */
+  function renderWork(){
+    var el = document.getElementById('v6-work'); if (!el) return;
+    var cols = { idea:[], designing:[], live:[], skip:[] };
+    ads.forEach(function(a){ var m = V6.meta[a.id]; if (m && cols[m.work_status]) cols[m.work_status].push(a); });
+    el.innerHTML = Object.keys(cols).map(function(k){
+      return '<div class="v6-col"><div class="v6-colh" style="--c:'+STAT[k].c+'">'+STAT[k].l+' <span>'+cols[k].length+'</span></div>'+
+        (cols[k].length ? cols[k].map(function(a){ var m = V6.meta[a.id]||{};
+          return '<div class="v6-kcard" onclick="openMod(\''+jsq(a.id)+'\')">'+thumb(a,90)+'<div class="v6-kt">'+esc(a.pageName||'')+'</div>'+(m.note?'<div class="v6-mini">📝 '+esc(m.note.slice(0,60))+'</div>':'')+'</div>';
+        }).join('') : '<div class="v6-mini" style="padding:10px">Empty — open any ad and press '+STAT[k].l+'</div>')+'</div>';
+    }).join('');
+  }
+
+  /* ── Mood Boards ── */
+  V6.moodSel = 'all';
+  function renderMood(){
+    var el = document.getElementById('v6-mood'); if (!el) return;
+    var by = {}; ads.forEach(function(a){ var m = V6.meta[a.id]; if (m && m.board) (by[m.board] = by[m.board]||[]).push(a); });
+    var names = Object.keys(by).sort();
+    if (!names.length) { el.innerHTML = '<div class="empty"><div class="empty-ico">📌</div><h3>No mood boards yet</h3><p>Open any ad → My Work → type a board name (e.g. “Dog Mom”) → Save.</p></div>'; return; }
+    if (V6.moodSel!=='all' && !by[V6.moodSel]) V6.moodSel = 'all';
+    var chips = '<div class="filter-bar"><div class="fb-tag'+(V6.moodSel==='all'?' on':'')+'" onclick="V6.moodSel=\'all\';V6.render()">All boards</div>'+names.map(function(n){ return '<div class="fb-tag'+(V6.moodSel===n?' on':'')+'" onclick="V6.moodSel=\''+jsq(n)+'\';V6.render()">📌 '+esc(n)+' ('+by[n].length+')</div>'; }).join('')+'</div>';
+    var show = V6.moodSel==='all' ? names : [V6.moodSel];
+    el.innerHTML = chips + show.map(function(n){
+      return '<div class="v6-board"><div class="v6-h">📌 '+esc(n)+' <span class="v6-mini">'+by[n].length+' ads</span></div><div class="v6-pal" data-board="'+esc(n)+'"></div>'+
+        '<div class="v6-mgrid">'+by[n].map(function(a){ return '<div class="v6-mtile" onclick="openMod(\''+jsq(a.id)+'\')">'+thumb(a,170)+'<div class="v6-kt">'+esc(a.pageName||'')+'</div></div>'; }).join('')+'</div></div>';
+    }).join('');
+    show.forEach(function(n){ var p = el.querySelector('.v6-pal[data-board="'+CSS.escape(n)+'"]'); palette(by[n], p); });
+  }
+  V6.render = renderCurrent;
+
+  /* ── colour palette from ad images (only our own saved images can be read) ── */
+  var palCache = {};
+  function palette(list, target){
+    if (!target) return;
+    var srcs = list.map(img).filter(function(u){ return u && u.indexOf('/api/img/')===0; }).slice(0, 24);
+    if (!srcs.length) { target.innerHTML = '<span class="v6-mini">Colours appear when ads have saved images.</span>'; return; }
+    var key = srcs.join('|');
+    if (palCache[key]) { target.innerHTML = palCache[key]; return; }
+    target.innerHTML = '<span class="v6-mini">Reading colours…</span>';
+    var buckets = {}, done = 0;
+    srcs.forEach(function(u){
+      var im = new Image();
+      im.onload = function(){
+        try {
+          var c = document.createElement('canvas'); c.width = c.height = 32; var x = c.getContext('2d');
+          x.drawImage(im, 0, 0, 32, 32); var d = x.getImageData(0,0,32,32).data;
+          for (var i=0;i<d.length;i+=4){ var r=d[i],g=d[i+1],b=d[i+2]; var mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+            if (mx>242 && mn>232) continue; if (mx<14) continue;
+            var k = (r>>5)+','+(g>>5)+','+(b>>5); var o = buckets[k] = buckets[k]||{n:0,r:0,g:0,b:0}; o.n++; o.r+=r; o.g+=g; o.b+=b; }
+        } catch(e){}
+        fin();
+      };
+      im.onerror = fin; im.src = u;
+    });
+    function fin(){
+      if (++done < srcs.length) return;
+      var top = Object.keys(buckets).map(function(k){ return buckets[k]; }).sort(function(a,b){ return b.n-a.n; }).slice(0, 8);
+      var html = top.length ? top.map(function(o){ var h = '#'+[o.r/o.n,o.g/o.n,o.b/o.n].map(function(v){ return ('0'+Math.round(v).toString(16)).slice(-2); }).join('');
+        return '<span class="v6-sw" title="Click to copy '+h+'" style="background:'+h+'" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+h+'\');toast(\'Copied '+h+'\',\'ok\')"><i>'+h+'</i></span>'; }).join('') : '<span class="v6-mini">No colours found.</span>';
+      palCache[key] = html; target.innerHTML = html;
+    }
+  }
+
+  /* ── Competitors ── */
+  V6.compQ = ''; V6.compSort = 'ads';
+  function renderCompetitors(){
+    var el = document.getElementById('v6-comp'); if (!el) return;
+    var by = {};
+    ads.forEach(function(a){ var n = a.pageName||'Unknown'; var o = by[n] = by[n]||{ n:n, ads:0, act:0, maxd:0, sumd:0, win:0, last:null, ph:{}, a:a };
+      o.ads++; if (a.isActive) o.act++; var d = a.runningDays||0; o.maxd = Math.max(o.maxd,d); o.sumd += d;
+      if (['HOT','Legend','Cash Cow','Scaling','Winning'].indexOf(a.phase)>=0) o.win++;
+      o.ph[a.phase] = (o.ph[a.phase]||0)+1; var dt = dateOf(a); if (dt && (!o.last || dt>o.last)) o.last = dt;
+      if ((a.score||0) > (o.a.score||0)) o.a = a; });
+    var list = Object.keys(by).map(function(k){ return by[k]; });
+    var q = V6.compQ.toLowerCase(); if (q) list = list.filter(function(o){ return o.n.toLowerCase().indexOf(q)>=0; });
+    var s = V6.compSort; list.sort(function(a,b){ return s==='days' ? b.maxd-a.maxd : s==='win' ? b.win-a.win : b.ads-a.ads; });
+    var rows = list.slice(0, 300).map(function(o, i){
+      var topPh = Object.keys(o.ph).sort(function(a,b){ return o.ph[b]-o.ph[a]; })[0] || '—';
+      return '<tr class="v6-click" onclick="showAllAdsForPage(\''+jsq(o.n)+'\')"><td>'+(i+1)+'</td><td><div class="v6-cname">'+thumb(o.a,34)+'<b>'+esc(o.n)+'</b></div></td><td>'+o.ads+'</td><td>'+o.act+'</td><td>'+o.win+'</td><td>'+o.maxd+'d</td><td>'+Math.round(o.sumd/o.ads)+'d</td><td>'+esc(topPh)+'</td><td>'+(o.last?o.last.toLocaleDateString():'—')+'</td>'+
+        '<td><span class="v6-link" onclick="event.stopPropagation();V6.addBlack(\'page\',\''+jsq(o.n)+'\')">🚫</span></td></tr>';
+    }).join('');
+    el.innerHTML = '<div class="filter-bar"><input class="filter-select" style="width:220px" placeholder="🔍 Find a page…" value="'+esc(V6.compQ)+'" oninput="V6.compQ=this.value;V6.render();this.focus();var v=this.value;this.value=\'\';this.value=v">'+
+      '<span class="v6-lbl" style="margin-left:10px">Sort:</span>'+[['ads','Most ads'],['win','Most winning'],['days','Longest running']].map(function(x){ return '<div class="fb-tag'+(s===x[0]?' on':'')+'" onclick="V6.compSort=\''+x[0]+'\';V6.render()">'+x[1]+'</div>'; }).join('')+
+      '<span class="v6-mini" style="margin-left:auto">'+list.length+' pages · click a row to see all its ads</span></div>'+
+      '<div class="v6-tablewrap"><table class="table"><thead><tr><th>#</th><th>Page</th><th>Ads</th><th>Active</th><th>Winning+</th><th>Longest</th><th>Avg days</th><th>Top phase</th><th>Last seen</th><th>Hide</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+
+  /* ── Insights: trend, rising words, ad-copy words, season calendar, colours, weekly report ── */
+  var STOP = ' the a an and or of to in on for with your you our is are be this that it its at by from as get now shop free just new all my me we us i so not no do can will has have was more out up off over only one per who what when how than then them they their his her he she was were here there these those best gift gifts shirt shirts tee tees t-shirt tshirt order today click link buy amp https http www com '.split(' ').reduce(function(o,w){ o[w]=1; return o; },{});
+  function words(t){ return (t||'').toLowerCase().replace(/https?:\/\/\S+/g,' ').replace(/[^a-z\u00c0-\u024f\s']/g,' ').split(/\s+/).filter(function(w){ return w.length>2 && !STOP[w]; }); }
+  var SEASONS = [
+    ['Valentine\'s Day',2,14,['valentine','love','couple','sweetheart']],["St. Patrick's Day",3,17,['irish','patrick','shamrock','lucky']],
+    ['Easter',4,5,['easter','bunny','egg']],["Mother's Day",5,10,['mom','mother','mama','mommy']],["Father's Day",6,21,['dad','father','papa','daddy']],
+    ['4th of July',7,4,['america','usa','freedom','july','patriot']],['Back to School',8,15,['school','teacher','student','class']],
+    ['Halloween',10,31,['halloween','spooky','witch','pumpkin','ghost']],['Thanksgiving',11,26,['thanksgiving','thankful','turkey','grateful']],
+    ['Black Friday',11,27,['black friday','sale','deal']],['Christmas',12,25,['christmas','xmas','santa','holiday','grinch','merry']]
+  ];
+  function renderInsights(){
+    var el = document.getElementById('v6-ins'); if (!el) return;
+    var now = new Date(), day = 864e5;
+    var dated = ads.map(function(a){ return { a:a, d:dateOf(a) }; }).filter(function(x){ return x.d; });
+    var last7 = dated.filter(function(x){ return now-x.d < 7*day; }), prev7 = dated.filter(function(x){ return now-x.d >= 7*day && now-x.d < 14*day; });
+    var chg = prev7.length ? Math.round((last7.length-prev7.length)/prev7.length*100) : (last7.length?100:0);
+    var winners = ads.filter(function(a){ return ['HOT','Legend','Cash Cow','Scaling','Winning'].indexOf(a.phase)>=0; });
+    // weekly trend (8 weeks)
+    var wk = []; for (var i=7;i>=0;i--) wk.push({ from:new Date(now-(i+1)*7*day), to:new Date(now-i*7*day), n:0 });
+    dated.forEach(function(x){ for (var j=0;j<wk.length;j++) if (x.d>=wk[j].from && x.d<wk[j].to) { wk[j].n++; break; } });
+    var mx = Math.max.apply(null, wk.map(function(w){ return w.n; }).concat([1]));
+    var trend = wk.map(function(w){ return '<div class="v6-bar"><i style="height:'+Math.max(3,w.n/mx*100)+'%"></i><b>'+w.n+'</b><span>'+(w.to.getMonth()+1)+'/'+w.to.getDate()+'</span></div>'; }).join('');
+    // words
+    var cntAll = {}, cnt14 = {}, cntOld = {};
+    ads.forEach(function(a){ var ws = {}; words(a.adText+' '+(a.title||'')).forEach(function(w){ ws[w]=1; }); var d = dateOf(a), recent = d && now-d < 14*day;
+      Object.keys(ws).forEach(function(w){ cntAll[w]=(cntAll[w]||0)+1; if (recent) cnt14[w]=(cnt14[w]||0)+1; else cntOld[w]=(cntOld[w]||0)+1; }); });
+    var top = Object.keys(cntAll).sort(function(a,b){ return cntAll[b]-cntAll[a]; }).slice(0, 30);
+    var nR = Object.keys(cnt14).length ? dated.filter(function(x){ return now-x.d < 14*day; }).length : 0, nO = Math.max(1, ads.length - nR);
+    var rising = Object.keys(cnt14).filter(function(w){ return cnt14[w]>=2; }).map(function(w){ return { w:w, s:(cnt14[w]/Math.max(1,nR)) / ((cntOld[w]||0.5)/nO) }; })
+      .filter(function(x){ return x.s>1.5; }).sort(function(a,b){ return b.s-a.s; }).slice(0, 15);
+    var maxW = top.length ? cntAll[top[0]] : 1;
+    var wordHTML = top.map(function(w){ return '<span class="v6-word v6-click" style="font-size:'+(11+Math.round(cntAll[w]/maxW*10))+'px" onclick="V6.searchWord(\''+jsq(w)+'\')">'+esc(w)+' <i>'+cntAll[w]+'</i></span>'; }).join('') || '<span class="v6-mini">No ad text yet.</span>';
+    var riseHTML = rising.map(function(x){ return '<span class="v6-chip v6-click" onclick="V6.searchWord(\''+jsq(x.w)+'\')">📈 '+esc(x.w)+' <i>×'+x.s.toFixed(1)+'</i></span>'; }).join('') || '<span class="v6-mini">Not enough new ads in the last 14 days yet.</span>';
+    // seasons
+    var seas = SEASONS.map(function(s){
+      var d = new Date(now.getFullYear(), s[1]-1, s[2]); if (d < new Date(now - day)) d = new Date(now.getFullYear()+1, s[1]-1, s[2]);
+      var start = new Date(d - 42*day), left = Math.ceil((d-now)/day), startLeft = Math.ceil((start-now)/day);
+      var n = ads.filter(function(a){ var t = ((a.adText||'')+' '+(a.pageName||'')+' '+(a.title||'')).toLowerCase(); return s[3].some(function(k){ return t.indexOf(k)>=0; }); }).length;
+      return { s:s, d:d, start:start, left:left, startLeft:startLeft, n:n };
+    }).sort(function(a,b){ return a.left-b.left; });
+    var seasHTML = seas.map(function(x){
+      var state = x.startLeft<=0 ? '<b style="color:#ff5c7a">Design NOW</b>' : (x.startLeft<=21 ? '<b style="color:#f5c542">Start in '+x.startLeft+'d</b>' : '<span class="v6-mini">Start in '+x.startLeft+'d</span>');
+      return '<tr class="v6-click" onclick="V6.searchWord(\''+jsq(x.s[3][0])+'\')"><td><b>'+esc(x.s[0])+'</b></td><td>'+x.d.toLocaleDateString()+'</td><td>'+x.left+' days</td><td>'+x.start.toLocaleDateString()+'</td><td>'+state+'</td><td>'+x.n+' ads</td></tr>';
+    }).join('');
+    el.innerHTML =
+      '<div class="v6-kpis">'+
+        '<div class="v6-kpi"><span>New ads · last 7 days</span><b>'+last7.length+'</b><i style="color:'+(chg>=0?'#22c55e':'#ff5c7a')+'">'+(chg>=0?'▲ ':'▼ ')+Math.abs(chg)+'% vs week before</i></div>'+
+        '<div class="v6-kpi"><span>Winning+ ads</span><b>'+winners.length+'</b><i>'+(ads.length?Math.round(winners.length/ads.length*100):0)+'% of all ads</i></div>'+
+        '<div class="v6-kpi"><span>Pages tracked</span><b>'+Object.keys(ads.reduce(function(o,a){ o[a.pageName]=1; return o; },{})).length+'</b><i>see Competitors</i></div>'+
+        '<div class="v6-kpi"><span>In my work board</span><b>'+Object.keys(V6.meta).filter(function(k){ return V6.meta[k].work_status && V6.meta[k].work_status!=='skip'; }).length+'</b><i>💡 🎨 🚀</i></div>'+
+      '</div>'+
+      '<div class="v6-grid2">'+
+        '<div class="ana-card"><div class="ana-title">📊 New ads per week</div><div class="v6-bars">'+trend+'</div></div>'+
+        '<div class="ana-card"><div class="ana-title">📈 Rising words (last 14 days)</div><div class="v6-wrap">'+riseHTML+'</div><div class="v6-mini" style="margin-top:8px">Words showing up much more in new ads than old ones. Click to search.</div></div>'+
+      '</div>'+
+      '<div class="ana-card" style="margin-top:16px"><div class="ana-title">🔤 Most used words in ad copy</div><div class="v6-wrap">'+wordHTML+'</div></div>'+
+      '<div class="ana-card" style="margin-top:16px"><div class="ana-title">🗓 Season calendar — start designs 6 weeks before</div><div class="v6-tablewrap"><table class="table"><thead><tr><th>Event</th><th>Date</th><th>Days left</th><th>Start designing</th><th>Status</th><th>Matching ads</th></tr></thead><tbody>'+seasHTML+'</tbody></table></div></div>'+
+      '<div class="v6-grid2" style="margin-top:16px">'+
+        '<div class="ana-card"><div class="ana-title">🎨 Colours in winning ads</div><div class="v6-pal" id="v6-winpal"></div><div class="v6-mini" style="margin-top:8px">Click a colour to copy its code.</div></div>'+
+        '<div class="ana-card"><div class="ana-title">📝 Weekly report</div><div class="v6-mini" style="margin-bottom:10px">Top 10 new ads of the last 7 days — ready to send to your partner.</div><button class="tb-btn prim" onclick="V6.report()">Make weekly report</button></div>'+
+      '</div>';
+    palette(winners.sort(function(a,b){ return (b.score||0)-(a.score||0); }), document.getElementById('v6-winpal'));
+  }
+  V6.searchWord = function(w){
+    var gi = document.getElementById('globalSearch');
+    if (gi) { gi.value = w; try { runSmartSearch(); } catch(e){ globalSearchFn(); } }
+    window.scrollTo(0,0);
+  };
+  V6.report = function(){
+    var now = new Date(), day = 864e5;
+    var list = ads.filter(function(a){ var d = dateOf(a); return d && now-d < 7*day; }).sort(function(a,b){ return (b.score||0)-(a.score||0); }).slice(0, 10);
+    if (!list.length) list = ads.slice().sort(function(a,b){ return (b.score||0)-(a.score||0); }).slice(0, 10);
+    var txt = 'AdRadar weekly report — '+now.toLocaleDateString()+'\n'+'Total ads: '+ads.length+'\n\nTop '+list.length+' ads:\n' +
+      list.map(function(a,i){ return (i+1)+'. '+(a.pageName||'?')+' — '+(a.phase||'')+' · score '+(a.score||0)+' · '+(a.runningDays||0)+' days'+(a.landingUrl?'\n   https://'+String(a.landingUrl).replace(/^https?:\/\//,''):''); }).join('\n');
+    var bg = document.getElementById('modBg'), body = document.getElementById('modBody');
+    body.innerHTML = '<div style="padding:22px"><div class="v6-h">📝 Weekly report</div><textarea id="v6-rep" rows="16" style="width:100%">'+esc(txt)+'</textarea>'+
+      '<div class="v6-row" style="margin-top:10px"><button class="tb-btn prim" onclick="var t=document.getElementById(\'v6-rep\');t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);toast(\'Copied ✓\',\'ok\')">📋 Copy</button>'+
+      '<button class="tb-btn" onclick="V6.dl(\'adradar-weekly-report.txt\',document.getElementById(\'v6-rep\').value,\'text/plain\')">⬇ Download .txt</button>'+
+      '<button class="tb-btn" onclick="document.getElementById(\'modBg\').classList.remove(\'show\')">Close</button></div></div>';
+    var hd = document.querySelector('#modBg .m-hdr'); if (hd) hd.style.display='none';
+    bg.classList.add('show');
+  };
+  V6.dl = function(name, text, type){ var b = new Blob([text], {type:type||'application/octet-stream'}); var u = URL.createObjectURL(b); var l = document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); }, 500); };
+
+  /* ── Activity log ── */
+  async function loadActivity(){
+    var el = document.getElementById('v6-act'); if (!el) return;
+    el.innerHTML = '<div class="v6-mini">Loading…</div>';
+    try {
+      var r = await api('/api/activity'), items = r.items||[];
+      el.innerHTML = items.length ? '<div class="v6-tablewrap"><table class="table"><thead><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr></thead><tbody>'+
+        items.map(function(x){ var ad = adById(x.detail); return '<tr'+(ad?' class="v6-click" onclick="openMod(\''+jsq(ad.id)+'\')"':'')+'><td>'+new Date(x.at).toLocaleString()+'</td><td><b>'+esc(x.who)+'</b></td><td>'+esc(x.action)+'</td><td class="v6-mini">'+esc(ad?(ad.pageName+' · '+x.detail):x.detail)+'</td></tr>'; }).join('')+'</tbody></table></div>'
+        : '<div class="empty"><div class="empty-ico">🕘</div><h3>No activity yet</h3><p>Deletes, restores, notes, comments and status changes will show here.</p></div>';
+    } catch(e){ el.innerHTML = '<div class="v6-mini">Could not load: '+esc(e.message)+'</div>'; }
+  }
+  V6.loadActivity = loadActivity;
+
+  /* ── Full backup + restore ── */
+  V6.backup = async function(){
+    try { say('Preparing backup…','ok'); var r = await api('/api/backup/export'); V6.dl('adradar-backup-'+new Date().toISOString().slice(0,10)+'.json', JSON.stringify(r), 'application/json'); say('Backup downloaded ✓ ('+r.ads.length+' ads)','ok'); }
+    catch(e){ say('Backup failed: '+e.message,'err'); }
+  };
+  V6.restore = function(){
+    var i = document.createElement('input'); i.type='file'; i.accept='.json,application/json';
+    i.onchange = async function(){
+      var f = i.files[0]; if (!f) return;
+      try {
+        var data = JSON.parse(await f.text());
+        if (!data || data.app!=='AdRadar' || !Array.isArray(data.ads)) { say('This is not an AdRadar backup file','err'); return; }
+        if (!confirm('Restore '+data.ads.length+' ads from this backup?\nAds you already have are NOT changed — only missing ones are added back.')) return;
+        var added = 0, step = 40;
+        for (var k=0; k<data.ads.length; k+=step) {
+          var r = await api('/api/backup/restore', { method:'POST', body:{ ads: data.ads.slice(k, k+step) } }); added += r.added||0;
+          say('Restoring… '+Math.min(k+step, data.ads.length)+' / '+data.ads.length,'ok');
+        }
+        var chunk = function(arr){ var o=[]; for (var q=0;q<(arr||[]).length;q+=150) o.push(arr.slice(q,q+150)); return o; };
+        for (var c1 of chunk(data.meta)) await api('/api/backup/restore', { method:'POST', body:{ meta:c1 } });
+        for (var c2 of chunk(data.comments)) await api('/api/backup/restore', { method:'POST', body:{ comments:c2 } });
+        await api('/api/backup/restore', { method:'POST', body:{ savedSearches:data.savedSearches||[], blacklist:data.blacklist||[], last:true } });
+        say('Restore done ✓ — '+added+' ads added back','ok');
+        loadAll(); try{ loadFromDB(true); }catch(e){}
+      } catch(e){ say('Restore failed: '+e.message,'err'); }
+    };
+    i.click();
+  };
+  function wireBackup(){
+    var cards = document.querySelectorAll('#page-backup .bk-card');
+    cards.forEach(function(c){ var t = (c.querySelector('.bk-title')||{}).textContent||'';
+      if (t.indexOf('Restore Data')>=0 && !c.dataset.v6){ c.dataset.v6=1; c.onclick = V6.restore; c.querySelector('.bk-sub').textContent = 'Load a full backup file (.json)'; } });
+  }
+
+  /* ── keyboard shortcuts in the ad popup ── */
+  document.addEventListener('keydown', function(e){
+    var bg = document.getElementById('modBg'); if (!bg || !bg.classList.contains('show')) return;
+    var tg = (e.target && e.target.tagName)||''; if (/INPUT|TEXTAREA|SELECT/.test(tg)) return;
+    if (!document.querySelector('#modBody .adv-body')) { if (e.key==='Escape') bg.classList.remove('show'); return; }
+    if (e.key==='ArrowLeft') { e.preventDefault(); modalNav(-1); }
+    else if (e.key==='ArrowRight') { e.preventDefault(); modalNav(1); }
+    else if (e.key==='Escape') bg.classList.remove('show');
+    else if ((e.key==='f'||e.key==='F') && !e.ctrlKey && !e.metaKey) { var a = modalList[modalIndex]; if (a) { toggleFav(a.id, null); setTimeout(function(){ renderModalContent(); }, 300); } }
+  });
+
+  /* ── mobile: menu button opens the sidebar ── */
+  function closeSidebar(){ document.body.classList.remove('v6-sbopen'); }
+  V6.toggleSb = function(){ document.body.classList.toggle('v6-sbopen'); };
+  document.addEventListener('click', function(e){
+    if (!document.body.classList.contains('v6-sbopen')) return;
+    if (e.target.closest && (e.target.closest('.sb') || e.target.closest('#v6-burger'))) return;
+    closeSidebar();
+  });
+
+  /* start */
+  function boot(){ wireBackup(); injectFilterRow(); renderSaved(); renderBlackPanel(); if (tok()) loadAll(); }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  var _showApp = window.showApp;
+  if (typeof _showApp==='function') showApp = function(){ var r = _showApp.apply(this, arguments); setTimeout(loadAll, 1500); return r; };
+})();
+
 </script>
 </body>
 </html>
