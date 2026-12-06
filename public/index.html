@@ -718,7 +718,6 @@ body.neon .v6-bar i{background:linear-gradient(180deg,#19e6ff,#ff3df2);box-shado
   <div class="sb-item" data-phase="Scaling" onclick="sbFilterPhase('Scaling',this)"><span class="ico">🚀</span>Scaling<span class="sb-cnt" id="sbp-Scaling">0</span></div>
   <div class="sb-item" data-phase="Winning" onclick="sbFilterPhase('Winning',this)"><span class="ico">✅</span>Winning<span class="sb-cnt" id="sbp-Winning">0</span></div>
   <div class="sb-item" data-phase="Validating" onclick="sbFilterPhase('Validating',this)"><span class="ico">🔬</span>Validating<span class="sb-cnt" id="sbp-Validating">0</span></div>
-  <div class="sb-item" data-phase="Testing" onclick="sbFilterPhase('Testing',this)"><span class="ico">🧪</span>Testing<span class="sb-cnt" id="sbp-Testing">0</span></div>
 
   <div class="sb-sec">Model</div>
   <div class="sb-item on" data-model="all" onclick="sbFilterModel('all',this)"><span class="ico">▦</span>All Models<span class="sb-cnt" id="sbm-all">0</span></div>
@@ -864,12 +863,6 @@ body.neon .v6-bar i{background:linear-gradient(180deg,#19e6ff,#ff3df2);box-shado
       <!-- SMART DATE FILTERS (NEW) -->
       <div class="filter-bar">
         <span style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-right:4px">Date Filters:</span>
-        <select id="weekFilter" class="filter-select" onchange="applyDateFilters()">
-          <option value="all">All Weeks</option>
-          <option value="7">Last 7 days</option>
-          <option value="14">Last 14 days</option>
-          <option value="30">Last 30 days</option>
-        </select>
         <select id="monthFilter" class="filter-select" onchange="applyDateFilters()">
           <option value="all">All Months</option>
           <option value="0">January</option>
@@ -887,9 +880,6 @@ body.neon .v6-bar i{background:linear-gradient(180deg,#19e6ff,#ff3df2);box-shado
         </select>
         <select id="yearFilter" class="filter-select" onchange="applyDateFilters()">
           <option value="all">All Years</option>
-          <option value="2024">2024</option>
-          <option value="2025">2025</option>
-          <option value="2026">2026</option>
         </select>
         <select id="favFilter" class="filter-select" onchange="applyDateFilters()">
           <option value="all">All Ads</option>
@@ -911,7 +901,6 @@ body.neon .v6-bar i{background:linear-gradient(180deg,#19e6ff,#ff3df2);box-shado
       <!-- EXISTING FILTER BARS -->
       <div class="filter-bar">
         <div class="fb-tag on" data-f="all" onclick="filterAll(this)">All</div>
-        <div class="fb-tag" data-f="Testing" onclick="filterPhase(this)">🧪 Testing</div>
         <div class="fb-tag" data-f="Validating" onclick="filterPhase(this)">🔬 Validating</div>
         <div class="fb-tag" data-f="Winning" onclick="filterPhase(this)">✅ Winning</div>
         <div class="fb-tag" data-f="Scaling" onclick="filterPhase(this)">🚀 Scaling</div>
@@ -922,7 +911,8 @@ body.neon .v6-bar i{background:linear-gradient(180deg,#19e6ff,#ff3df2);box-shado
         <div class="fb-tag" data-f="active" onclick="filterQuick(this,'active')">Active Only</div>
         <div class="fb-tag" data-f="shopify" onclick="filterQuick(this,'shopify')">Shopify</div>
         <div style="margin-left:auto;display:flex;gap:6px">
-          <button class="gc-btn" onclick="sortAds('date')">Sort: Date</button>
+          <button class="gc-btn" onclick="sortAds('newest')">Sort: Newest</button>
+          <button class="gc-btn" onclick="sortAds('date')">Sort: Longest running</button>
           <button class="gc-btn" onclick="sortAds('score')">Sort: Score</button>
           <button class="gc-btn" onclick="exportCSV()">Export CSV</button>
         </div>
@@ -945,12 +935,6 @@ body.neon .v6-bar i{background:linear-gradient(180deg,#19e6ff,#ff3df2);box-shado
         <div class="fb-tag" data-age="growing" onclick="filterAge(this)">Growing (15–45d)</div>
         <div class="fb-tag" data-age="established" onclick="filterAge(this)">Established (45–90d)</div>
         <div class="fb-tag" data-age="veteran" onclick="filterAge(this)">Veteran (90d+)</div>
-        <span style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin:0 2px 0 10px">Creatives:</span>
-        <div class="fb-tag on" data-cr="all" onclick="filterCreatives(this)">All</div>
-        <div class="fb-tag" data-cr="1" onclick="filterCreatives(this)">1</div>
-        <div class="fb-tag" data-cr="2-3" onclick="filterCreatives(this)">2–3</div>
-        <div class="fb-tag" data-cr="4-5" onclick="filterCreatives(this)">4–5</div>
-        <div class="fb-tag" data-cr="6+" onclick="filterCreatives(this)">6+</div>
       </div>
       <div class="ads-grid" id="total-grid"></div>
     </div>
@@ -1427,7 +1411,7 @@ async function loadFromDB(silent) {
 // DATE FILTERS (NEW - Core Logic)
 // ═══════════════════════════════════
 function applyDateFilters() {
-  currentWeekFilter = document.getElementById('weekFilter').value;
+  currentWeekFilter = 'all';
   currentMonthFilter = document.getElementById('monthFilter').value;
   currentYearFilter = document.getElementById('yearFilter').value;
   currentFavFilter = document.getElementById('favFilter').value;
@@ -1435,7 +1419,6 @@ function applyDateFilters() {
 }
 
 function resetDateFilters() {
-  document.getElementById('weekFilter').value = 'all';
   document.getElementById('monthFilter').value = 'all';
   document.getElementById('yearFilter').value = 'all';
   document.getElementById('favFilter').value = 'all';
@@ -1617,7 +1600,7 @@ function updateAll() {
 
   document.getElementById('sb-total').textContent = ads.length;
 
-  const phases = ['HOT','Legend','Cash Cow','Scaling','Winning','Validating','Testing'];
+  const phases = ['HOT','Legend','Cash Cow','Scaling','Winning','Validating'];
   const pBars = phases.map(p => {
     const cnt = ads.filter(a=>a.phase===p).length;
     const pct = ads.length ? Math.round(cnt/ads.length*100) : 0;
@@ -3308,6 +3291,35 @@ function toggleTheme(){
     cards.forEach(function(c){ var t = (c.querySelector('.bk-title')||{}).textContent||'';
       if (t.indexOf('Restore Data')>=0 && !c.dataset.v6){ c.dataset.v6=1; c.onclick = V6.restore; c.querySelector('.bk-sub').textContent = 'Load a full backup file (.json)'; } });
   }
+
+
+  /* ── Total Ads fixes: real Shopify detection, Newest sort, only real years ── */
+  function looksShopify(a){
+    var u = String(a.landingUrl||'').toLowerCase();
+    return u.indexOf('myshopify.com')>=0 || /\/products\/|\/collections\//.test(u) || /[?&]variant=\d/.test(u);
+  }
+  function fixYears(){
+    var s = document.getElementById('yearFilter'); if (!s) return;
+    var ys = {}; ads.forEach(function(a){ var d = dateOf(a); if (d) ys[d.getFullYear()] = 1; });
+    var list = Object.keys(ys).sort().reverse(), cur = s.value;
+    var want = 'all|'+list.join('|'), have = Array.prototype.map.call(s.options, function(o){ return o.value; }).join('|');
+    if (want===have) return;
+    s.innerHTML = '<option value="all">All Years</option>'+list.map(function(y){ return '<option value="'+y+'">'+y+'</option>'; }).join('');
+    s.value = list.indexOf(cur)>=0 ? cur : 'all';
+  }
+  var _ua2 = updateAll;
+  updateAll = function(){
+    if (Array.isArray(ads)) ads.forEach(function(a){ if (!a.isShopify && looksShopify(a)) a.isShopify = true; });
+    var r = _ua2.apply(this, arguments);
+    try { fixYears(); } catch(e){}
+    return r;
+  };
+  var _gsf2 = getSortedFiltered;
+  getSortedFiltered = function(){
+    var f = _gsf2.apply(this, arguments);
+    if (currentSort==='newest' && Array.isArray(f)) f.sort(function(a,b){ var x = dateOf(a), y = dateOf(b); return (y?y.getTime():0)-(x?x.getTime():0); });
+    return f;
+  };
 
   /* ── keyboard shortcuts in the ad popup ── */
   document.addEventListener('keydown', function(e){
