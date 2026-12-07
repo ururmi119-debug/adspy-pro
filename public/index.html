@@ -785,6 +785,41 @@ body.neon .v6-season.soon{background:linear-gradient(90deg,rgba(25,230,255,.12),
 .v6-season.now{border-color:rgba(34,197,94,.5);background:linear-gradient(90deg,rgba(34,197,94,.15),rgba(34,197,94,.03) 60%)}
 .v6-season.now .v6-se-s{color:#4ade80}
 body.neon .v6-season.now{background:linear-gradient(90deg,rgba(34,197,94,.15),rgba(6,14,34,.72) 60%);border-color:rgba(34,197,94,.5)}
+
+/* ═══ v6.9: EMERALD buttons (Neon theme) — option D ═══ */
+body.neon{--em1:#22c55e;--em2:#a3e635;--emt:#04130a;--emglow:rgba(74,222,128,.42);--emb1:rgba(74,222,128,.55);--emb2:rgba(163,230,53,.18)}
+body.neon .tb-btn,body.neon .gc-btn,body.neon .adv-btn,body.neon .v6-exp,body.neon .v6-sortbar .v6-exp{
+  border:1px solid transparent;border-radius:11px;color:#e9f7ee;
+  background:linear-gradient(rgba(8,16,26,.94),rgba(8,16,26,.94)) padding-box,linear-gradient(120deg,var(--emb1),var(--emb2)) border-box;box-shadow:none;transition:all .15s}
+body.neon .tb-btn:hover,body.neon .gc-btn:hover,body.neon .adv-btn:hover,body.neon .v6-exp:hover{color:#fff;transform:translateY(-1px);
+  background:linear-gradient(rgba(12,26,22,.96),rgba(12,26,22,.96)) padding-box,linear-gradient(120deg,var(--em1),var(--em2)) border-box;box-shadow:0 4px 16px rgba(34,197,94,.22)}
+body.neon .tb-btn.prim,body.neon .adv-btn.prim,body.neon .adv-tag-add{color:var(--emt);font-weight:700;border:1px solid transparent;
+  background:linear-gradient(115deg,var(--em1),var(--em2)) padding-box,linear-gradient(115deg,var(--em1),var(--em2)) border-box;box-shadow:0 6px 20px var(--emglow)}
+body.neon .tb-btn.prim:hover,body.neon .adv-btn.prim:hover,body.neon .adv-tag-add:hover{filter:brightness(1.08);box-shadow:0 8px 26px rgba(74,222,128,.55)}
+body.neon .adv-btn.prim .adv-counter{color:rgba(4,19,10,.55)}
+/* filter chips */
+body.neon .fb-tag{border-radius:30px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#aab3c8;box-shadow:none}
+body.neon .fb-tag:hover{border-color:rgba(74,222,128,.45);color:#fff;background:rgba(34,197,94,.08);box-shadow:none}
+body.neon .fb-tag.on,body.neon .gc-btn.on{color:var(--emt);font-weight:700;border-color:transparent;background:linear-gradient(115deg,var(--em1),var(--em2));box-shadow:0 0 14px var(--emglow)}
+/* sort segment */
+body.neon .v6-seg .v6-sb.on{background:linear-gradient(115deg,var(--em1),var(--em2));color:var(--emt);box-shadow:0 0 14px var(--emglow)}
+body.neon .v6-seg .v6-sb:not(.on):hover{background:rgba(34,197,94,.08)}
+/* ad popup action colours */
+body.neon .adv-btn[onclick*="toggleFav"]{color:#4ade80!important}
+body.neon .adv-btn[onclick*="openDesignRecipeModal"]{color:#d8b4fe}
+body.neon .adv-btn.block{color:#fbbf24}
+body.neon .adv-btn.danger{color:#ff7a90}
+body.neon .adv-btn[onclick*="toggleFav"]:hover{background:linear-gradient(rgba(10,30,18,.96),rgba(10,30,18,.96)) padding-box,linear-gradient(120deg,#22c55e,#4ade80) border-box}
+body.neon .adv-btn[onclick*="openDesignRecipeModal"]:hover{background:linear-gradient(rgba(24,14,40,.96),rgba(24,14,40,.96)) padding-box,linear-gradient(120deg,#a855f7,#d8b4fe) border-box;box-shadow:0 4px 16px rgba(168,85,247,.25)}
+body.neon .adv-btn.block:hover{background:linear-gradient(rgba(34,24,6,.96),rgba(34,24,6,.96)) padding-box,linear-gradient(120deg,#f59e0b,#fde68a) border-box;box-shadow:0 4px 16px rgba(245,158,11,.25)}
+body.neon .adv-btn.danger:hover{background:linear-gradient(rgba(36,8,14,.96),rgba(36,8,14,.96)) padding-box,linear-gradient(120deg,#f43f5e,#fb7185) border-box;box-shadow:0 4px 16px rgba(244,63,94,.28)}
+/* small card action buttons */
+body.neon .aact{border-radius:9px;background:rgba(8,16,26,.9);border:1px solid rgba(74,222,128,.25)}
+body.neon .aact:hover{border-color:#4ade80;box-shadow:0 0 10px rgba(74,222,128,.35);color:#fff}
+/* selection checkbox + toast accents */
+body.neon .sel-item:hover{background:rgba(34,197,94,.1)}
+body.neon #loginScreen button{background:linear-gradient(115deg,#22c55e,#a3e635) !important;color:#04130a !important;font-weight:700 !important;box-shadow:0 6px 24px rgba(74,222,128,.45) !important}
+body.neon .v6-sb:not(.on):not(.v6-exp){color:#c9d4e3}
 </style>
 </head>
 <body>
