@@ -772,6 +772,14 @@ body.neon .v6-pw,body.neon .v6-rw{background:rgba(6,14,34,.6);border-color:rgba(
 @media (max-width:1250px){.v6-pwrow{grid-template-columns:repeat(3,1fr)}.v6-pw:nth-child(n+4){display:none}.v6-dx3{grid-template-columns:1fr 1fr}.v6-btgrid4{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){.v6-dx3{grid-template-columns:1fr}.v6-season{flex-wrap:wrap}}
 .v6-btgrid4 .v6-bt{padding:10px 9px 9px}.v6-btgrid4 .v6-bt-ic{width:20px;height:20px;font-size:11px}.v6-btgrid4 .v6-bt-k{font-size:10.5px}.v6-btgrid4 .v6-bt-p{font-size:9px}.v6-btgrid4 .v6-bt-top{gap:5px}
+
+/* v6.7: season banner — opportunity colours instead of error-red */
+.v6-season.now{border-color:rgba(245,166,35,.5);background:linear-gradient(90deg,rgba(245,166,35,.16),rgba(245,166,35,.03) 60%)}
+.v6-season.now .v6-se-s{color:#ffb347}
+.v6-season.soon{border-color:rgba(25,230,255,.45);background:linear-gradient(90deg,rgba(25,230,255,.12),rgba(25,230,255,.02) 60%)}
+.v6-season.soon .v6-se-s{color:#5eeaff}
+body.neon .v6-season.now{background:linear-gradient(90deg,rgba(245,166,35,.16),rgba(6,14,34,.72) 60%);border-color:rgba(245,166,35,.5)}
+body.neon .v6-season.soon{background:linear-gradient(90deg,rgba(25,230,255,.12),rgba(6,14,34,.72) 60%);border-color:rgba(25,230,255,.45)}
 </style>
 </head>
 <body>
@@ -3529,7 +3537,7 @@ function toggleTheme(){
   function renderSeason(){
     var el = document.getElementById('v6-season'); if (!el) return;
     var x = nextSeason(), startLeft = x.left - 42;
-    var state = startLeft<=0 ? ['now','Design NOW — selling window is open'] : (startLeft<=21 ? ['soon','Start designing in '+startLeft+' days'] : ['later','Start designing in '+startLeft+' days']);
+    var state = startLeft<=0 ? ['now','🔥 Best time to design & launch now'] : (startLeft<=21 ? ['soon','Start designing in '+startLeft+' days'] : ['later','Start designing in '+startLeft+' days']);
     el.className = 'v6-season '+state[0];
     el.innerHTML = '<span class="v6-se-ic">'+(SEASON_IC[x.s[0]]||'🗓')+'</span><div class="v6-se-t"><b>'+esc(x.s[0])+'</b> in <b>'+x.left+' days</b> <span class="v6-se-d">('+x.d.toLocaleDateString()+')</span><div class="v6-se-s">'+state[1]+'</div></div>'+
       '<div class="v6-se-n v6-click" onclick="V6.searchWord(\''+x.s[3][0]+'\')"><b>'+x.n+'</b><span>matching ads →</span></div>'+
