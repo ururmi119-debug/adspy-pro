@@ -768,7 +768,7 @@ body.neon .cflow .ad-card.cf0::before{opacity:.55}
   <div class="sb-item" data-page="hotpicks" onclick="nav(this)"><span class="ico">🔥</span>Hot Picks<span class="sb-cnt" id="sb-hot" style="background:rgba(239,68,68,.15);color:#ef4444">0</span></div>
 
   <div class="sb-sec">Phase</div>
-  <div class="sb-item on" data-phase="all" onclick="sbFilterPhase('all',this)"><span class="ico">▤</span>All Phases<span class="sb-cnt" id="sbp-all">0</span></div>
+  <div class="sb-item" data-phase="all" onclick="sbFilterPhase('all',this)"><span class="ico">▤</span>All Phases<span class="sb-cnt" id="sbp-all">0</span></div>
   <div class="sb-item" data-phase="HOT" onclick="sbFilterPhase('HOT',this)"><span class="ico">🔥</span>HOT<span class="sb-cnt" id="sbp-HOT">0</span></div>
   <div class="sb-item" data-phase="Cash Cow" onclick="sbFilterPhase('Cash Cow',this)"><span class="ico">💰</span>Cash Cow<span class="sb-cnt" id="sbp-CashCow">0</span></div>
   <div class="sb-item" data-phase="Scaling" onclick="sbFilterPhase('Scaling',this)"><span class="ico">🚀</span>Scaling<span class="sb-cnt" id="sbp-Scaling">0</span></div>
@@ -776,7 +776,7 @@ body.neon .cflow .ad-card.cf0::before{opacity:.55}
   <div class="sb-item" data-phase="Validating" onclick="sbFilterPhase('Validating',this)"><span class="ico">🔬</span>Validating<span class="sb-cnt" id="sbp-Validating">0</span></div>
 
   <div class="sb-sec">Model</div>
-  <div class="sb-item on" data-model="all" onclick="sbFilterModel('all',this)"><span class="ico">▦</span>All Models<span class="sb-cnt" id="sbm-all">0</span></div>
+  <div class="sb-item" data-model="all" onclick="sbFilterModel('all',this)"><span class="ico">▦</span>All Models<span class="sb-cnt" id="sbm-all">0</span></div>
   <div class="sb-item" data-model="POD" onclick="sbFilterModel('POD',this)"><span class="ico">🎁</span>POD<span class="sb-cnt" id="sbm-POD">0</span></div>
   <div class="sb-item" data-model="Dropship" onclick="sbFilterModel('Dropship',this)"><span class="ico">📦</span>Dropship<span class="sb-cnt" id="sbm-Dropship">0</span></div>
   <div class="sb-item" data-model="Jewelry" onclick="sbFilterModel('Jewelry',this)"><span class="ico">💎</span>Jewelry<span class="sb-cnt" id="sbm-Jewelry">0</span></div>
@@ -3418,6 +3418,21 @@ function toggleTheme(){
   V6.bdModel = function(k){ var el = document.querySelector('.sb-item[data-model="'+k+'"]'); if (el) el.click(); };
   var _ua3 = updateAll;
   updateAll = function(){ var r = _ua3.apply(this, arguments); try { renderBreakdown(BD.phase,'V6.bdPhase'); renderBreakdown(BD.model,'V6.bdModel'); } catch(e){ console.warn(e); } return r; };
+
+
+  /* ── v6.5: only ONE sidebar item is highlighted — the one you opened ── */
+  V6.sbActive = document.querySelector('.sb-item[data-page="dashboard"]');
+  function sbOnly(){ document.querySelectorAll('.sb-item.on').forEach(function(i){ if (i!==V6.sbActive) i.classList.remove('on'); }); if (V6.sbActive) V6.sbActive.classList.add('on'); }
+  function wrapSb(name, pick){
+    var orig = window[name]; if (typeof orig!=='function') return;
+    window[name] = function(){ var r = orig.apply(this, arguments); var el = pick.apply(this, arguments); if (el) V6.sbActive = el; sbOnly(); return r; };
+  }
+  wrapSb('nav', function(el){ return el && el.classList && el.classList.contains('sb-item') ? el : null; });
+  wrapSb('sbFilterPhase', function(ph, el){ return el; });
+  wrapSb('sbFilterModel', function(m, el){ return el; });
+  wrapSb('navToPage', function(page){ return document.querySelector('.sb-item[data-page="'+page+'"]'); });
+  wrapSb('syncSidebarPhaseState', function(){ var pg = document.querySelector('.page.on'); return pg && pg.id==='page-totalads' ? document.querySelector('.sb-item[data-page="totalads"]') : null; });
+  sbOnly();
 
   /* ── keyboard shortcuts in the ad popup ── */
   document.addEventListener('keydown', function(e){
