@@ -1309,6 +1309,28 @@ app.post('/api/backup/restore', authMiddleware, async (req, res) => {
     res.json({ added });
   } catch (err) { console.error('restore error:', err.message); res.status(500).json({ error: 'Restore failed: ' + err.message }); }
 });
+
+// image fingerprints (for "same design on many pages")
+(async () => {
+  try { await queryWithRetry('CREATE TABLE IF NOT EXISTS img_hash (ad_id TEXT PRIMARY KEY, hash TEXT, created_at TIMESTAMP DEFAULT NOW())'); }
+  catch (err) { console.error('❌ img_hash table failed:', err.message); }
+})();
+app.get('/api/imghash', authMiddleware, async (req, res) => {
+  try { const r = await queryWithRetry('SELECT ad_id, hash FROM img_hash'); res.json({ items: r.rows }); }
+  catch (err) { res.status(500).json({ error: 'Failed to load fingerprints' }); }
+});
+app.post('/api/imghash', authMiddleware, async (req, res) => {
+  try {
+    const items = Array.isArray(req.body?.items) ? req.body.items.slice(0, 500) : [];
+    let saved = 0;
+    for (const it of items) {
+      if (!it || !it.ad_id || !/^[0-9a-f]{22}$/.test(String(it.hash || ''))) continue;
+      await pool.query('INSERT INTO img_hash (ad_id, hash) VALUES ($1,$2) ON CONFLICT (ad_id) DO UPDATE SET hash=$2', [String(it.ad_id), it.hash]);
+      saved++;
+    }
+    res.json({ saved });
+  } catch (err) { res.status(500).json({ error: 'Failed to save fingerprints' }); }
+});
 // ═══ end v6 EXTRAS ═══
 
 app.get('/api/health', (req, res) => {
