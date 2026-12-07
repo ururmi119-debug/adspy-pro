@@ -896,9 +896,7 @@ body.neon .v6-sb:not(.on):not(.v6-exp){color:#c9d4e3}
   <div class="sb-item" data-page="insights" onclick="nav(this)"><span class="ico">📈</span>Insights</div>
   <div class="sb-item" data-page="competitors" onclick="nav(this)"><span class="ico">🏪</span>Competitors</div>
   <div class="sb-item" data-page="domain" onclick="nav(this)"><span class="ico">🌐</span>Domain</div>
-  <div class="sb-item" data-page="archive" onclick="nav(this)"><span class="ico">📦</span>Archive</div>
   <div class="sb-item" data-page="favorites" onclick="nav(this)"><span class="ico">⭐</span>Favorites<span class="sb-cnt" id="sb-fav">0</span></div>
-  <div class="sb-item" data-page="dupes" onclick="nav(this)"><span class="ico">🔁</span>Dupes</div>
       <div class="sb-item" data-page="bin" onclick="nav(this)"><span class="ico">🗑️</span>Recycle Bin<span class="sb-cnt" id="sb-bin">0</span></div>
 
   <div class="sb-sec">Views</div>
@@ -906,7 +904,6 @@ body.neon .v6-sb:not(.on):not(.v6-exp){color:#c9d4e3}
   <div class="sb-item" data-page="listview" onclick="nav(this)"><span class="ico">☰</span>List View</div>
 
   <div class="sb-sec">Account</div>
-  <div class="sb-item" data-page="select" onclick="nav(this)"><span class="ico">✓</span>Select</div>
   <div class="sb-item" data-page="backup" onclick="nav(this)"><span class="ico">💾</span>Backup</div>
   <div class="sb-item" data-page="activity" onclick="nav(this)"><span class="ico">🕘</span>Activity Log</div>
   <div class="sb-item" data-page="profile" onclick="nav(this)"><span class="ico">👤</span>Profile</div>
@@ -1132,16 +1129,6 @@ body.neon .v6-sb:not(.on):not(.v6-exp){color:#c9d4e3}
       </div>
     </div>
 
-    <!-- ── ARCHIVE ── -->
-    <div class="page" id="page-archive">
-      <div class="filter-bar">
-        <div class="fb-tag on" onclick="this.classList.add('on')">All Archived</div>
-        <div class="fb-tag" onclick="">Expired Ads</div>
-        <div class="fb-tag" onclick="">Old Campaigns</div>
-      </div>
-      <div class="ads-grid" id="archive-grid"></div>
-    </div>
-    
     <!-- ── RECYCLE BIN ── -->
     <div class="page" id="page-bin">
       <div class="grid-header"><div class="grid-title">Recycle Bin 🗑️</div></div>
@@ -1163,21 +1150,6 @@ body.neon .v6-sb:not(.on):not(.v6-exp){color:#c9d4e3}
       </div>
     </div>
 
-    <!-- ── SELECT ── -->
-    <div class="page" id="page-select">
-      <div style="background:var(--s1);border:1px solid var(--b1);border-radius:10px;padding:16px;margin-bottom:16px">
-        <div style="font-size:13px;font-weight:600;margin-bottom:10px">Bulk Actions</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="tb-btn" onclick="selectAll()">✓ Select All</button>
-          <button class="tb-btn" onclick="deselectAll()">✗ Deselect All</button>
-          <button class="tb-btn" onclick="exportSelected()">📊 Export Selected</button>
-          <button class="tb-btn" onclick="deleteSelected()" style="color:var(--hot);border-color:rgba(239,68,68,.3)">🗑 Delete Selected</button>
-          <span style="font-size:11px;color:var(--t3);align-self:center;margin-left:4px" id="sel-count">0 selected</span>
-        </div>
-      </div>
-      <div class="ads-grid" id="select-grid"></div>
-    </div>
-
     <!-- ── BACKUP ── -->
     <div class="page" id="page-backup">
       <div class="grid-header"><div class="grid-title">Backup & Export</div></div>
@@ -1196,12 +1168,6 @@ body.neon .v6-sb:not(.on):not(.v6-exp){color:#c9d4e3}
         <div style="font-size:11px;color:var(--t3)">Total ads collected: <strong style="color:var(--tx)" id="bk-count">0</strong></div>
         <div style="font-size:11px;color:var(--t3);margin-top:4px">Last updated: <strong style="color:var(--tx)" id="bk-date">—</strong></div>
       </div>
-    </div>
-
-    <!-- ── DUPES ── -->
-    <div class="page" id="page-dupes">
-      <div class="grid-header"><div class="grid-title">Duplicate Ads</div></div>
-      <div class="ads-grid" id="dupes-grid"></div>
     </div>
 
     <!-- ── GRID VIEW ── -->
@@ -1798,8 +1764,6 @@ function updateAll() {
   renderGrid('hot-grid', ads.filter(a=>['HOT','Legend','Cash Cow','Scaling','Winning'].includes(a.phase)));
   renderGrid('gv-grid', ads, gridMode);
   renderGrid('lv-grid', ads, 'list');
-  renderGrid('archive-grid', ads.filter(a=>!a.isActive));
-  renderGrid('dupes-grid', ads.filter(a=>(a.duplicateCount||1)>1));
   renderGrid('select-grid', ads, 'normal', true);
 
   setTxt('sbp-all', ads.length);
@@ -1990,11 +1954,10 @@ function setGridMode(mode, btn) {
 
 function toggleSelect(id) {
   if(selectedIds.has(id)) selectedIds.delete(id); else selectedIds.add(id);
-  document.getElementById('sel-count').textContent = `${selectedIds.size} selected`;
-  renderGrid('select-grid', ads, 'normal', true);
+  (document.getElementById('sel-count')||{}).textContent = `${selectedIds.size} selected`;
 }
-function selectAll() { ads.forEach(a=>selectedIds.add(a.id)); document.getElementById('sel-count').textContent=`${selectedIds.size} selected`; renderGrid('select-grid',ads,'normal',true); }
-function deselectAll() { selectedIds.clear(); document.getElementById('sel-count').textContent='0 selected'; renderGrid('select-grid',ads,'normal',true); }
+function selectAll() { ads.forEach(a=>selectedIds.add(a.id)); (document.getElementById('sel-count')||{}).textContent=`${selectedIds.size} selected`; renderGrid('select-grid',ads,'normal',true); }
+function deselectAll() { selectedIds.clear(); (document.getElementById('sel-count')||{}).textContent='0 selected'; renderGrid('select-grid',ads,'normal',true); }
 function exportSelected() { const sel=ads.filter(a=>selectedIds.has(a.id)); if(!sel.length){toast('Select some ads first!','err');return;} exportData(sel,'csv'); }
 async function deleteSelected() {
   if(!selectedIds.size){toast('Select some ads first!','err');return;}
