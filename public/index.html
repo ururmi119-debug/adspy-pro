@@ -710,6 +710,12 @@ body:not(.neon) .v6-seg .v6-sb.on{background:linear-gradient(90deg,var(--gold),v
 body.neon .v6-bt-n{text-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent)}
 body.neon .v6-tot{background:rgba(25,230,255,.08);border-color:rgba(25,230,255,.25);color:#8ff4ff}
 @media (max-width:1300px){.v6-btgrid{grid-template-columns:repeat(2,1fr)}}
+
+/* ═══ v6.4: softer light behind the Recent Ads cards ═══ */
+body.neon .cflow .ad-card{-webkit-box-reflect:none;border-color:rgba(25,230,255,.28);box-shadow:0 10px 30px rgba(0,0,0,.55)}
+body.neon .cflow .ad-card.cf0{border-color:rgba(25,230,255,.55);box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 16px rgba(25,230,255,.18)}
+body.neon .cflow .ad-card .ad-img::after{background:linear-gradient(180deg,rgba(25,230,255,.05),transparent 45%,rgba(255,61,242,.06))}
+body.neon .cflow .ad-card.cf0::before{opacity:.55}
 </style>
 </head>
 <body>
