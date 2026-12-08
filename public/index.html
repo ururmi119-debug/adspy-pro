@@ -820,6 +820,74 @@ body.neon .aact:hover{border-color:#4ade80;box-shadow:0 0 10px rgba(74,222,128,.
 body.neon .sel-item:hover{background:rgba(34,197,94,.1)}
 body.neon #loginScreen button{background:linear-gradient(115deg,#22c55e,#a3e635) !important;color:#04130a !important;font-weight:700 !important;box-shadow:0 6px 24px rgba(74,222,128,.45) !important}
 body.neon .v6-sb:not(.on):not(.v6-exp){color:#c9d4e3}
+
+/* ═══ v7: Design Trends ═══ */
+.v7-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:start}
+.v7-side{display:flex;flex-direction:column;gap:16px}
+.v7-rising{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-bottom:10px}
+.v7-head,.v7-row{display:grid;grid-template-columns:24px 26px minmax(110px,1.2fr) 70px 1fr 40px 62px minmax(90px,.9fr);align-items:center;gap:8px}
+.v7-head{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:0 8px 6px;border-bottom:1px solid var(--b1);margin-bottom:4px}
+.v7-row{padding:7px 8px;border-radius:10px}
+.v7-row:hover{background:rgba(255,255,255,.04)}
+.v7-rk{font:700 11px 'Space Mono',monospace,'Noto Color Emoji';color:var(--t3)}
+.v7-row:nth-child(-n+5) .v7-rk{color:#4ade80}
+.v7-ic{font-size:16px;text-align:center}
+.v7-nm{font-size:12.5px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v7-up{font:700 10px 'Space Mono',monospace,'Noto Color Emoji';color:#4ade80;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);border-radius:20px;padding:2px 6px;text-align:center}
+.v7-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.v7-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#22c55e,#a3e635)}
+.v7-n{font:700 12px 'Space Mono',monospace,'Noto Color Emoji';color:var(--tx);text-align:right}
+.v7-w{font-size:10.5px;color:var(--t2);text-align:right}
+.v7-p{font-size:10.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v7-pt{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:10px}
+.v7-pt:hover{background:rgba(255,255,255,.04)}
+.v7-ptn{font-size:12px;font-weight:600;color:var(--tx);margin-bottom:5px}
+.v7-ptc{text-align:right;min-width:62px}.v7-ptc b{display:block;font:700 14px 'Space Mono',monospace,'Noto Color Emoji';color:var(--tx)}.v7-ptc span{font-size:10px;color:var(--t3)}
+.v7-pv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v7-pvc{border-radius:12px;padding:12px;background:var(--c12);border:1px solid var(--c30);display:flex;flex-direction:column;gap:3px}
+.v7-pvc span{font-size:11px;color:var(--t2)}.v7-pvc b{font:700 24px 'Space Mono',monospace,'Noto Color Emoji';color:var(--c)}.v7-pvc i{font-style:normal;font-size:11px;color:var(--t3)}
+.v7-split{height:8px;border-radius:8px;background:rgba(148,163,184,.35);overflow:hidden;margin-top:12px}.v7-split i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635)}
+.v7-dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:12px}
+.v7-dg{position:relative;cursor:pointer;border-radius:14px;overflow:hidden;border:1px solid var(--b1);background:var(--s2);transition:transform .15s}
+.v7-dg:hover{transform:translateY(-3px);border-color:#4ade80}
+.v7-dg .v6-th{border-radius:0}
+.v7-ai a{color:#4ade80}
+body.neon .v7-dg{background:rgba(6,14,34,.6);border-color:rgba(25,230,255,.18)}
+@media (max-width:1200px){.v7-grid{grid-template-columns:1fr}}
+@media (max-width:700px){.v7-head{display:none}.v7-row{grid-template-columns:22px 24px 1fr 40px 60px}.v7-row .v7-up,.v7-row .v7-bar,.v7-row .v7-p{display:none}}
+
+/* ═══ v8 ═══ */
+body.neon #page-dashboard.on{grid-template-areas:"hero hero" "newbar newbar" "season season" "phase model" "dx dx"!important}
+body.neon #page-dashboard #v8-newbar{grid-area:newbar}
+@media (max-width:1100px){body.neon #page-dashboard.on{grid-template-areas:"hero" "newbar" "season" "phase" "model" "dx"!important}}
+.v8-newbar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:16px;border:1px solid var(--b1);background:var(--s1);margin-bottom:16px;font-size:14px;color:var(--tx)}
+.v8-newbar.has{border-color:rgba(74,222,128,.45);background:linear-gradient(90deg,rgba(34,197,94,.13),rgba(34,197,94,.02) 60%)}
+.v8-newbar .v6-exp{margin-left:auto}
+.v8-nb-ic{font-size:22px}
+body.neon .v8-newbar{background-color:rgba(6,14,34,.72)}
+.v8-newtag{position:absolute;top:8px;right:54px;z-index:3;font:800 9px 'Space Mono',monospace,'Noto Color Emoji';letter-spacing:.1em;color:#04130a;background:linear-gradient(115deg,#22c55e,#a3e635);padding:3px 7px;border-radius:6px;box-shadow:0 0 12px rgba(74,222,128,.55)}
+.v8-newchk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);cursor:pointer;padding:0 6px}
+.v8-newchk input{accent-color:#22c55e;width:15px;height:15px}
+.v8-imgbtns{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:4}
+.v8-imgbtns button{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.6);color:#fff;font-size:15px;cursor:pointer;backdrop-filter:blur(6px)}
+.v8-imgbtns button:hover{border-color:#4ade80;background:rgba(10,30,18,.85)}
+.v8-lb{position:fixed;inset:0;z-index:2000;background:rgba(2,6,14,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px 20px;backdrop-filter:blur(6px)}
+.v8-lb.show{display:flex}
+.v8-lb img{max-width:96vw;max-height:calc(100vh - 100px);object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.v8-lb-bar{position:absolute;top:14px;left:20px;right:20px;display:flex;align-items:center;gap:12px;color:#fff}
+.v8-lb-bar .v6-exp{margin-left:auto}
+.v8-bulk{border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);margin:4px 0;padding:6px 4px}
+.v8-bulk-h{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;padding:4px 8px}
+.v8-bulk-row{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:2px 6px 6px}
+.v8-bulk-row button{border:1px solid var(--c30);background:var(--c12);color:var(--tx);border-radius:8px;padding:6px 4px;font-size:11px;cursor:pointer}
+.v8-bulk-row button:hover{border-color:var(--c)}
+.v8-views{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:-4px 0 12px}
+.v8-views .v6-lbl{margin-right:8px}
+.v8-addview{border:1px dashed rgba(74,222,128,.45)!important;border-radius:20px!important;padding:5px 12px!important;font-size:11.5px!important}
+.v6-col.v8-over{outline:2px dashed #4ade80;outline-offset:-4px;background:rgba(34,197,94,.06)}
+.v6-kcard.v8-drag{opacity:.45}
+.v6-kcard[draggable=true]{cursor:grab}
+.v8-more{grid-column:1/-1;text-align:center;padding:18px;color:var(--t3);font-size:12px}
 </style>
 </head>
 <body>
@@ -894,6 +962,7 @@ body.neon .v6-sb:not(.on):not(.v6-exp){color:#c9d4e3}
 
   <div class="sb-sec">Tools</div>
   <div class="sb-item" data-page="insights" onclick="nav(this)"><span class="ico">📈</span>Insights</div>
+  <div class="sb-item" data-page="trends" onclick="nav(this)"><span class="ico">🎨</span>Design Trends</div>
   <div class="sb-item" data-page="competitors" onclick="nav(this)"><span class="ico">🏪</span>Competitors</div>
   <div class="sb-item" data-page="domain" onclick="nav(this)"><span class="ico">🌐</span>Domain</div>
   <div class="sb-item" data-page="favorites" onclick="nav(this)"><span class="ico">⭐</span>Favorites<span class="sb-cnt" id="sb-fav">0</span></div>
@@ -1189,6 +1258,8 @@ body.neon .v6-sb:not(.on):not(.v6-exp){color:#c9d4e3}
 
     <!-- ── v6: INSIGHTS ── -->
     <div class="page" id="page-insights"><div id="v6-ins"></div></div>
+    <!-- ── v7: DESIGN TRENDS ── -->
+    <div class="page" id="page-trends"><div id="v7-trends"></div></div>
     <!-- ── v6: COMPETITORS ── -->
     <div class="page" id="page-competitors"><div id="v6-comp"></div></div>
     <!-- ── v6: MOOD BOARDS ── -->
@@ -3187,7 +3258,7 @@ function toggleTheme(){
   };
 
   /* ── navigation: render new pages when opened ── */
-  Object.assign(pageTitles, { insights:'Insights', competitors:'Competitors', moodboard:'Mood Boards', workboard:'Work Board', activity:'Activity Log' });
+  Object.assign(pageTitles, { insights:'Insights', competitors:'Competitors', moodboard:'Mood Boards', workboard:'Work Board', activity:'Activity Log', trends:'Design Trends' });
   var _nav = nav;
   nav = function(el){
     var r = _nav.apply(this, arguments);
@@ -3206,6 +3277,7 @@ function toggleTheme(){
     else if (p==='competitors') renderCompetitors();
     else if (p==='moodboard') renderMood();
     else if (p==='workboard') renderWork();
+    else if (p==='trends') renderTrends();
   }
 
   /* ── Work Board (kanban) ── */
@@ -3575,6 +3647,400 @@ function toggleTheme(){
   }
   var _ua4 = updateAll;
   updateAll = function(){ var r = _ua4.apply(this, arguments); try { renderNiche(); renderSeason(); renderDx(); } catch(e){ console.warn('dx', e); } return r; };
+
+
+  /* ═══ v7: DESIGN TRENDS — dog breeds, product types, personalized vs regular, same design on many pages ═══ */
+  var BREEDS = [
+    ['Goldendoodle','🐕','goldendoodle|golden doodle'],['Labradoodle','🐕','labradoodle'],['Bernedoodle','🐕','bernedoodle'],['Sheepadoodle','🐕','sheepadoodle'],['Aussiedoodle','🐕','aussiedoodle'],['Cockapoo','🐕','cockapoo'],['Cavapoo','🐕','cavapoo'],
+    ['Golden Retriever','🦮','golden retriever|goldens\\b|goldie'],['Labrador','🦮','labrador|black lab|yellow lab|chocolate lab|lab mom|lab dad|lab mama'],
+    ['German Shepherd','🐕‍🦺','german shepherd|\\bgsd\\b'],['Belgian Malinois','🐕‍🦺','malinois'],['French Bulldog','🐶','french bulldog|frenchie'],['English Bulldog','🐶','english bulldog|(?<!french )bulldog'],
+    ['Poodle','🐩','(?<!doodle )poodle'],['Beagle','🐶','beagle'],['Dachshund','🌭','dachshund|doxie|wiener dog|weiner dog|sausage dog'],['Corgi','🐶','corgi'],['Husky','🐺','husky|huskies'],
+    ['Pit Bull','🐶','pit ?bull|pittie|pitty|staffy|amstaff|staffordshire'],['Rottweiler','🐶','rottweiler|rottie'],['Boxer','🥊','boxer dog|boxer mom|boxer dad|\\bboxers?\\b'],['Chihuahua','🐶','chihuahua'],
+    ['Shih Tzu','🐶','shih ?tzu'],['Yorkie','🐶','yorkie|yorkshire terrier'],['Pug','🐶','\\bpugs?\\b'],['Border Collie','🐑','border collie'],['Australian Shepherd','🐑','australian shepherd|\\baussie\\b'],
+    ['Great Dane','🐶','great dane'],['Doberman','🐶','doberman|dobie'],['Schnauzer','🐶','schnauzer'],['Cavalier King Charles','🐶','cavalier'],['Maltese','🐶','maltese'],['Pomeranian','🐶','pomeranian'],
+    ['Bernese Mountain Dog','🏔','bernese|berner'],['Basset Hound','🐶','basset'],['Shiba Inu','🐕','shiba'],['Greyhound','🐕','greyhound'],['Bichon Frise','🐶','bichon'],['Boston Terrier','🐶','boston terrier'],
+    ['Cocker Spaniel','🐶','cocker spaniel'],['Springer Spaniel','🐶','springer'],['Westie','🐶','westie|west highland'],['Jack Russell','🐶','jack russell'],['Sheltie','🐑','sheltie|shetland sheepdog'],
+    ['Akita','🐕','akita'],['Bloodhound','🐶','bloodhound'],['Weimaraner','🐶','weimaraner'],['Vizsla','🐶','vizsla'],['Saint Bernard','🐶','saint bernard|st\\.? bernard'],['Newfoundland','🐶','newfoundland|newfie'],
+    ['Samoyed','🐺','samoyed'],['Cane Corso','🐶','cane corso'],['Dalmatian','🐶','dalmatian'],['Havanese','🐶','havanese'],['Whippet','🐕','whippet'],['Bull Terrier','🐶','bull terrier'],['Mastiff','🐶','mastiff'],
+    ['Lhasa Apso','🐶','lhasa'],['Papillon','🦋','papillon']
+  ].map(function(b){ return { name:b[0], ic:b[1], re:new RegExp('(?:^|[^a-z])(?:'+b[2]+')', 'i') }; });
+  var PRODUCTS = [
+    ['Christmas Sweater','🧶','ugly sweater|christmas sweater|\\bsweaters?\\b'],['Hoodie / Sweatshirt','🧥','hoodie|sweatshirt|crewneck|pullover'],['T-Shirt','👕','t-?shirts?|\\btees?\\b|\\bshirts?\\b'],
+    ['Mug / Tumbler','☕','\\bmugs?\\b|tumbler|\\bcups?\\b'],['Ornament','🎄','ornament'],['Blanket','🛋','blanket|\\bthrow\\b'],['Canvas / Poster','🖼','canvas|poster|wall art|wall decor'],
+    ['Pillow','🛏','pillow|cushion'],['Hat / Cap','🧢','\\bhats?\\b|\\bcaps?\\b|beanie'],['Socks','🧦','\\bsocks?\\b'],['Phone Case','📱','phone case|iphone case'],['Tote Bag','👜','\\btote|\\bbags?\\b'],
+    ['Doormat','🚪','doormat|door mat'],['Jewelry','💍','necklace|bracelet|jewelry|jewellery|\\brings?\\b|earring'],['Sticker / Decal','🏷','sticker|decal'],['Flag','🚩','\\bflags?\\b'],
+    ['Keychain','🔑','keychain|key chain'],['Pet Bandana / Collar','🐾','bandana|\\bcollars?\\b|\\bleash']
+  ].map(function(b){ return { name:b[0], ic:b[1], re:new RegExp('(?:^|[^a-z])(?:'+b[2]+')', 'i') }; });
+  var PERS_RE = /personali[sz]ed|custom(?:i[sz]ed|i[sz]e)?\b|your (?:dog'?s? |pet'?s? |own )?(?:name|photo|picture|pic)|add (?:your )?name|name on|upload (?:your )?(?:photo|picture)|from (?:your )?photo/i;
+  function adText(a){ return ((a.adText||'')+' '+(a.title||'')+' '+(a.pageName||'')+' '+String(a.landingUrl||'').replace(/[-_/]+/g,' ')).toLowerCase(); }
+  var WINNING = ['HOT','Legend','Cash Cow','Scaling','Winning'];
+  V6.tr = { occ:'all', win:false, period:'all' };
+  V6.trSet = function(k, v){ V6.tr[k] = v; renderTrends(); };
+  function trendAds(){
+    var now = new Date(), day = 864e5, T = V6.tr, list = ads;
+    if (T.period!=='all') { var n = +T.period; list = list.filter(function(a){ var d = dateOf(a); return d && now-d < n*day; }); }
+    if (T.occ!=='all') { var s = SEASONS.filter(function(x){ return x[0]===T.occ; })[0]; if (s) list = list.filter(function(a){ var t = adText(a); return s[3].some(function(k){ return t.indexOf(k)>=0; }); }); }
+    if (T.win) list = list.filter(function(a){ return WINNING.indexOf(a.phase)>=0; });
+    return list;
+  }
+  function tally(list, defs){
+    var now = new Date(), day = 864e5, out = defs.map(function(d){ return { d:d, n:0, w:0, n7:0, old:0, prod:{} }; });
+    var n7tot = 0;
+    list.forEach(function(a){
+      var t = adText(a), dt = dateOf(a), rec = dt && now-dt < 7*day; if (rec) n7tot++;
+      var isWin = WINNING.indexOf(a.phase)>=0, prodOf = null;
+      if (defs===BREEDS) { for (var q=0;q<PRODUCTS.length;q++) if (PRODUCTS[q].re.test(t)) { prodOf = PRODUCTS[q].name; break; } }
+      for (var i=0;i<defs.length;i++) {
+        if (!defs[i].re.test(t)) continue;
+        var o = out[i]; o.n++; if (isWin) o.w++; if (rec) o.n7++; else o.old++;
+        if (prodOf) o.prod[prodOf] = (o.prod[prodOf]||0)+1;
+        if (defs===BREEDS) break; // one breed per ad (most specific first)
+      }
+    });
+    var nOld = Math.max(1, list.length-n7tot);
+    out.forEach(function(o){ o.rise = o.n7>=2 ? (o.n7/Math.max(1,n7tot))/((o.old||.5)/nOld) : 0; });
+    return out.filter(function(o){ return o.n>0; }).sort(function(a,b){ return b.n-a.n; });
+  }
+  function pctTxt(a,b){ return b ? Math.round(a/b*100)+'%' : '—'; }
+  function renderTrends(){
+    var el = document.getElementById('v7-trends'); if (!el) return;
+    var T = V6.tr, list = trendAds();
+    var occOpts = '<option value="all">🗓 All occasions</option>'+SEASONS.map(function(s){ return '<option value="'+esc(s[0])+'"'+(T.occ===s[0]?' selected':'')+'>'+(SEASON_IC[s[0]]||'')+' '+esc(s[0])+'</option>'; }).join('');
+    var bar = '<div class="v6-sortbar"><div class="v6-seg"><span class="v6-lbl">Period</span>'+[['all','All time'],['30','30 days'],['7','7 days']].map(function(x){ return '<button class="v6-sb'+(T.period===x[0]?' on':'')+'" onclick="V6.trSet(\'period\',\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>'+
+      '<select class="filter-select" style="height:38px" onchange="V6.trSet(\'occ\',this.value)">'+occOpts+'</select>'+
+      '<div class="v6-seg"><button class="v6-sb'+(T.win?'':' on')+'" onclick="V6.trSet(\'win\',false)">All ads</button><button class="v6-sb'+(T.win?' on':'')+'" onclick="V6.trSet(\'win\',true)">🏆 Winning only</button></div>'+
+      '<div class="v6-count">'+list.length.toLocaleString()+' ads</div></div>';
+    // breeds
+    var br = tally(list, BREEDS), mx = br.length ? br[0].n : 1, dogAds = br.reduce(function(s,o){ return s+o.n; },0);
+    var brHTML = br.length ? br.slice(0, 20).map(function(o,i){
+      var topProd = Object.keys(o.prod).sort(function(a,b){ return o.prod[b]-o.prod[a]; })[0];
+      return '<div class="v7-row v6-click" onclick="V6.searchWord(\''+jsq(o.d.name.toLowerCase())+'\')"><span class="v7-rk">'+(i+1)+'</span><span class="v7-ic">'+o.d.ic+'</span><b class="v7-nm">'+esc(o.d.name)+'</b>'+
+        (o.rise>1.4?'<span class="v7-up">📈 ×'+o.rise.toFixed(1)+'</span>':'<span></span>')+
+        '<div class="v7-bar"><i style="width:'+(o.n/mx*100)+'%"></i></div><span class="v7-n">'+o.n+'</span><span class="v7-w" title="Winning rate">'+pctTxt(o.w,o.n)+' win</span><span class="v7-p">'+(topProd?esc(topProd):'—')+'</span></div>';
+    }).join('') : '<div class="v6-mini">No dog breeds found in these ads.</div>';
+    var rising = br.filter(function(o){ return o.rise>1.4; }).sort(function(a,b){ return b.rise-a.rise; }).slice(0,5);
+    // products
+    var pr = tally(list, PRODUCTS), pmx = pr.length ? pr[0].n : 1;
+    var prHTML = pr.length ? pr.slice(0, 12).map(function(o){ return '<div class="v7-pt v6-click" onclick="V6.searchWord(\''+jsq(o.d.name.split(' ')[0].toLowerCase())+'\')"><span class="v7-ic">'+o.d.ic+'</span><div style="flex:1;min-width:0"><div class="v7-ptn">'+esc(o.d.name)+'</div><div class="v7-bar"><i style="width:'+(o.n/pmx*100)+'%"></i></div></div><div class="v7-ptc"><b>'+o.n+'</b><span>'+pctTxt(o.w,o.n)+' win</span></div></div>'; }).join('') : '<div class="v6-mini">No product types found.</div>';
+    // personalized
+    var pers = list.filter(function(a){ return PERS_RE.test(adText(a)); }), reg = list.filter(function(a){ return !PERS_RE.test(adText(a)); });
+    var pw = pers.filter(function(a){ return WINNING.indexOf(a.phase)>=0; }).length, rw = reg.filter(function(a){ return WINNING.indexOf(a.phase)>=0; }).length;
+    var pShare = list.length ? Math.round(pers.length/list.length*100) : 0;
+    var persHTML = '<div class="v7-pv"><div class="v7-pvc" style="'+cvars('#22c55e')+'"><span>✍️ Personalized</span><b>'+pers.length+'</b><i>'+pctTxt(pw,pers.length)+' winning</i></div>'+
+      '<div class="v7-pvc" style="'+cvars('#94a3b8')+'"><span>👕 Regular</span><b>'+reg.length+'</b><i>'+pctTxt(rw,reg.length)+' winning</i></div></div>'+
+      '<div class="v7-split"><i style="width:'+pShare+'%"></i></div><div class="v6-mini" style="margin-top:6px">'+pShare+'% of these ads are personalized (custom name / photo).'+
+      (pers.length && reg.length ? (pw/pers.length > rw/reg.length ? ' <b style="color:#4ade80">Personalized ads win more often.</b>' : ' Regular ads win as often or more.') : '')+'</div>';
+    el.innerHTML = bar +
+      '<div class="v7-grid">'+
+        '<div class="ana-card v7-breeds"><div class="ana-title">🐶 Dog breeds<span class="v6-tot">'+dogAds+' dog ads</span></div>'+
+          (rising.length ? '<div class="v7-rising">'+rising.map(function(o){ return '<span class="v6-chip v6-click" onclick="V6.searchWord(\''+jsq(o.d.name.toLowerCase())+'\')">📈 '+esc(o.d.name)+' <i>×'+o.rise.toFixed(1)+'</i></span>'; }).join('')+'<span class="v6-mini">rising this week</span></div>' : '')+
+          '<div class="v7-head"><span>#</span><span></span><span>Breed</span><span></span><span></span><span>Ads</span><span>Win rate</span><span>Top product</span></div>'+brHTML+'</div>'+
+        '<div class="v7-side">'+
+          '<div class="ana-card"><div class="ana-title">👕 Product types</div>'+prHTML+'</div>'+
+          '<div class="ana-card"><div class="ana-title">✍️ Personalized vs regular</div>'+persHTML+'</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="ana-card" style="margin-top:16px"><div class="ana-title">🔁 Same design on many pages<span class="v6-tot">image fingerprint</span></div><div id="v7-dupes"></div></div>'+
+      '<div class="ana-card v7-ai" style="margin-top:16px"><div class="ana-title">🤖 Coming with AI key</div><div class="v6-mini">Font style (Script / Retro / Distressed / Varsity…), layout type (badge, text-on-top, photo + name…), slogans written on the image and a real Design Recipe need an AI that can look at images. Get a key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio (Gemini)</a> or <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a> and send it to set up.</div></div>';
+    renderDupes();
+  }
+  V6.renderTrends = renderTrends;
+
+  /* ── image fingerprints (dHash) → groups of the same design used by different pages ── */
+  V6.hashes = null; V6.scan = { busy:false, done:0, total:0 };
+  async function loadHashes(){ if (V6.hashes) return V6.hashes; try { var r = await api('/api/imghash'); V6.hashes = {}; (r.items||[]).forEach(function(x){ V6.hashes[x.ad_id] = x.hash; }); } catch(e){ V6.hashes = {}; } return V6.hashes; }
+  function dhash(url){
+    return new Promise(function(res){
+      var im = new Image();
+      im.onload = function(){ try { var c = document.createElement('canvas'); c.width = 9; c.height = 8; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 9, 8);
+        var d = x.getImageData(0,0,9,8).data, bits = '', g = []; for (var i=0;i<72;i++) g.push(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114);
+        for (var r=0;r<8;r++) for (var k=0;k<8;k++) bits += g[r*9+k] > g[r*9+k+1] ? '1' : '0';
+        var hex = ''; for (var b=0;b<64;b+=4) hex += parseInt(bits.substr(b,4),2).toString(16);
+        var c2 = document.createElement('canvas'); c2.width = c2.height = 1; var x2 = c2.getContext('2d'); x2.drawImage(im, 0, 0, 1, 1); var px = x2.getImageData(0,0,1,1).data;
+        hex += [px[0],px[1],px[2]].map(function(v){ return ('0'+v.toString(16)).slice(-2); }).join(''); res(hex); } catch(e){ res(null); } };
+      im.onerror = function(){ res(null); }; im.src = url;
+    });
+  }
+  V6.scanImages = async function(){
+    if (V6.scan.busy) return; await loadHashes();
+    var todo = ads.filter(function(a){ var u = img(a); return u && u.indexOf('/api/img/')===0 && !V6.hashes[a.id]; });
+    if (!todo.length) { say('All images already scanned ✓','ok'); renderDupes(); return; }
+    V6.scan = { busy:true, done:0, total:todo.length }; renderDupes();
+    var batch = [];
+    for (var i=0;i<todo.length;i++) {
+      var h = await dhash(img(todo[i])); if (h) { V6.hashes[todo[i].id] = h; batch.push({ ad_id:todo[i].id, hash:h }); }
+      V6.scan.done = i+1;
+      if (batch.length>=40 || i===todo.length-1) { try { if (batch.length) await api('/api/imghash', { method:'POST', body:{ items:batch } }); } catch(e){} batch = []; renderDupes(); }
+    }
+    V6.scan.busy = false; renderDupes(); say('Image scan finished ✓','ok');
+  };
+  var POP = []; for (var pi=0;pi<16;pi++) POP[pi] = (pi&1)+((pi>>1)&1)+((pi>>2)&1)+((pi>>3)&1);
+  function same(a,b){
+    if (!a || !b || a.length<22 || b.length<22) return false;
+    if (ham(a,b) > 5) return false;
+    var d = 0; for (var i=0;i<3;i++) { var x = parseInt(a.substr(16+i*2,2),16)-parseInt(b.substr(16+i*2,2),16); d += x*x; }
+    return Math.sqrt(d) < 40;
+  }
+  function ham(a,b){ var d = 0; for (var i=0;i<16;i++) d += POP[parseInt(a[i],16) ^ parseInt(b[i],16)]; return d; }
+  async function renderDupes(){
+    var el = document.getElementById('v7-dupes'); if (!el) return;
+    await loadHashes(); if (!document.getElementById('v7-dupes')) return;
+    var withImg = ads.filter(function(a){ var u = img(a); return u && u.indexOf('/api/img/')===0; });
+    var have = withImg.filter(function(a){ return V6.hashes[a.id]; });
+    var S = V6.scan, head = '<div class="v6-row" style="margin-top:0"><button class="v6-sb v6-exp" style="margin-left:0" onclick="V6.scanImages()"'+(S.busy?' disabled':'')+'>'+(S.busy?'⏳ Scanning '+S.done+' / '+S.total:'🔍 Scan new images')+'</button>'+
+      '<span class="v6-mini">'+have.length+' of '+withImg.length+' images scanned. Each image is scanned once; the result is saved.</span></div>';
+    if (!have.length) { el.innerHTML = head+'<div class="v6-mini" style="margin-top:8px">Press “Scan new images” to find designs that several pages are running.</div>'; return; }
+    // group (hamming ≤ 6)
+    var used = {}, groups = [];
+    for (var i=0;i<have.length;i++) {
+      if (used[i]) continue; var g = [have[i]]; used[i] = 1;
+      for (var j=i+1;j<have.length;j++) if (!used[j] && same(V6.hashes[have[i].id], V6.hashes[have[j].id])) { g.push(have[j]); used[j] = 1; }
+      var pages = {}; g.forEach(function(a){ pages[a.pageName||'?'] = 1; });
+      if (Object.keys(pages).length >= 2) groups.push({ ads:g, pages:Object.keys(pages) });
+    }
+    groups.sort(function(a,b){ return b.pages.length-a.pages.length || b.ads.length-a.ads.length; });
+    el.innerHTML = head + (groups.length ? '<div class="v7-dgrid">'+groups.slice(0, 24).map(function(gr){
+      var a0 = gr.ads.slice().sort(function(a,b){ return (b.runningDays||0)-(a.runningDays||0); })[0];
+      return '<div class="v7-dg" onclick="openMod(\''+jsq(a0.id)+'\')">'+thumb(a0,150)+'<span class="v6-rank">'+gr.pages.length+' pages</span><div class="v6-pw-b"><div class="v6-kt">'+esc(gr.pages.slice(0,3).join(', '))+(gr.pages.length>3?' +'+(gr.pages.length-3):'')+'</div><div class="v6-pw-d">'+gr.ads.length+' ads · longest <b>'+(a0.runningDays||0)+'d</b></div></div></div>';
+    }).join('')+'</div>' : '<div class="v6-mini" style="margin-top:8px">No design is shared by different pages yet.</div>');
+  }
+
+
+  /* ═══════════ v8: easier daily work ═══════════
+     NEW badges · live running days · clean ad text · search-keyword niche filter · image viewer + download ·
+     bulk status / mood board · saved filter views · drag & drop work board · faster big grids · hide placeholder recipe */
+
+  /* ── 1. clean the old messy ad text (Facebook page words that the old extension saved) ── */
+  var JUNK = [
+    /~?[\d,.]+\s*results?[^.]*?(?:keyword search\.?|\.)/gi, /These results include ads[^.]*\./gi,
+    /\b(?:Active|Inactive)\b(?=\s*Library ID)/gi, /Library ID:?\s*\d+/gi, /Started running on\s+[A-Za-z]+\s+\d{1,2},?\s*\d{4}/gi,
+    /Total active time\s*[\d\s\w]*?(?=\s[A-Z]|$)/g, /\bPlatforms?\b/g, /Open Drop-?down/gi, /This ad has multiple versions/gi,
+    /See (?:ad|summary) details/gi, /\d+\s+ads?\s+use(?:s)?\s+this creative and text\.?/gi, /\bSponsored\b/g,
+    /\bFilters?\b(?=\s*Sort|\s*$)/g, /\bSort by\b/gi, /\bSort\b(?=\s*[A-Z~])/g, /\bSee ad details\b/gi
+  ];
+  function cleanText(t){
+    t = String(t||''); if (!t) return '';
+    JUNK.forEach(function(re){ t = t.replace(re, ' '); });
+    t = t.replace(/\s{2,}/g, ' ').replace(/^[\s·•|,.:-]+/, '').trim();
+    return t.length < 3 ? '' : t;
+  }
+  V6.cleanText = cleanText;
+
+  /* ── 2. extra data from server: real start date + the search keyword the ad was found with ── */
+  V6.extra = {};
+  async function loadExtra(){ try { var r = await api('/api/adextra'); V6.extra = {}; (r.items||[]).forEach(function(x){ V6.extra[x.id] = x; }); V6.extraLoaded = true; try { updateAll(); } catch(e){} } catch(e){} }
+  V6.loadExtra = loadExtra;
+  setInterval(function(){ if (tok()) loadExtra(); }, 120000);
+  function daysSince(iso){ var d = new Date(iso+'T00:00:00'); return isNaN(d) ? null : Math.max(0, Math.floor((Date.now()-d.getTime())/864e5)); }
+
+  /* ── 3. NEW since last visit ── */
+  var LV_KEY = 'adradar_lastvisit';
+  V6.lastVisit = 0;
+  try { V6.lastVisit = parseInt(localStorage.getItem(LV_KEY)||'0',10) || 0; localStorage.setItem(LV_KEY, String(Date.now())); } catch(e){}
+  function isNew(a){ if (!V6.lastVisit) return false; var d = a.firstSeenAt ? new Date(a.firstSeenAt) : null; return !!(d && d.getTime() > V6.lastVisit); }
+  V6.isNew = isNew;
+  V6.markSeen = function(){ V6.lastVisit = Date.now(); try { localStorage.setItem(LV_KEY, String(V6.lastVisit)); } catch(e){} V6.filt.newOnly = false; updateAll(); say('All ads marked as seen ✓','ok'); };
+  V6.showNew = function(){ V6.filt.newOnly = true; var t = document.querySelector('[data-page="totalads"]'); if (t) nav(t); try { sortAds('newest'); } catch(e){} };
+  function renderNewBar(){
+    var el = document.getElementById('v8-newbar'); if (!el) return;
+    var n = ads.filter(isNew).length;
+    if (!V6.lastVisit) { el.style.display='none'; return; }
+    el.style.display = '';
+    el.className = 'v8-newbar'+(n?' has':'');
+    el.innerHTML = n ? '<span class="v8-nb-ic">🆕</span><div><b>'+n+' new ads</b> since your last visit <span class="v6-mini">('+new Date(V6.lastVisit).toLocaleString()+')</span></div>'+
+        '<button class="v6-sb v6-exp" onclick="V6.showNew()">Show new ads</button><button class="v6-sb" onclick="V6.markSeen()">✓ Mark as seen</button>'
+      : '<span class="v8-nb-ic">✅</span><div>No new ads since your last visit <span class="v6-mini">('+new Date(V6.lastVisit).toLocaleString()+')</span></div>';
+  }
+
+  /* apply extra data + clean text + live days BEFORE everything else renders */
+  var _ua8 = updateAll;
+  updateAll = function(){
+    if (Array.isArray(ads)) ads.forEach(function(a){
+      if (a._v8c === undefined) { a._v8c = 1; a.adText = cleanText(a.adText); }
+      var x = V6.extra[a.id];
+      if (x) {
+        if (x.search_keyword) a.searchKeyword = x.search_keyword;
+        if (x.started_at) { a.startedAt = x.started_at; var d = daysSince(x.started_at); if (d !== null && a.isActive !== false) a.runningDays = d; }
+      }
+    });
+    var r = _ua8.apply(this, arguments);
+    try { renderNewBar(); injectKwFilter(); } catch(e){ console.warn(e); }
+    if (!V6._extraStarted && tok()) { V6._extraStarted = true; loadExtra(); }
+    return r;
+  };
+
+  /* NEW badge on cards + start date */
+  var _card8 = cardHTML;
+  cardHTML = function(a){
+    var h = _card8.apply(this, arguments);
+    if (isNew(a)) h = h.replace('<div class="ad-body">', '<span class="v8-newtag">NEW</span><div class="ad-body">');
+    return h;
+  };
+
+  /* ── 4. search keyword filter ("niche from keyword", saved by the extension) + new-only filter ── */
+  function injectKwFilter(){
+    var row = document.getElementById('v6-filt'); if (!row) return;
+    var sel = document.getElementById('v8-kw');
+    var cnt = {}; ads.forEach(function(a){ if (a.searchKeyword) cnt[a.searchKeyword] = (cnt[a.searchKeyword]||0)+1; });
+    var keys = Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; });
+    var html = '<option value="all">🔑 Search keyword: All</option>'+keys.map(function(k){ return '<option value="'+esc(k)+'">'+esc(k)+' ('+cnt[k]+')</option>'; }).join('');
+    if (!sel) { sel = document.createElement('select'); sel.id='v8-kw'; sel.className='filter-select'; sel.onchange = function(){ V6.setFilt('kw', this.value); }; row.appendChild(sel);
+      var nb = document.createElement('label'); nb.className='v8-newchk'; nb.innerHTML='<input type="checkbox" id="v8-newonly" onchange="V6.setFilt(\'newOnly\',this.checked)"> 🆕 New only'; row.appendChild(nb); }
+    if (sel.dataset.h !== html) { var cur = V6.filt.kw||'all'; sel.innerHTML = html; sel.dataset.h = html; sel.value = keys.indexOf(cur)>=0 ? cur : 'all'; }
+    var nc = document.getElementById('v8-newonly'); if (nc) nc.checked = !!V6.filt.newOnly;
+    sel.title = keys.length ? 'Keyword you searched on Facebook Ad Library when this ad was saved' : 'Keywords appear after you collect ads with the updated extension';
+  }
+  var _gsf8 = getSortedFiltered;
+  getSortedFiltered = function(){
+    var f = _gsf8.apply(this, arguments), F = V6.filt;
+    if (!Array.isArray(f)) return f;
+    if (F.kw && F.kw!=='all') f = f.filter(function(a){ return a.searchKeyword===F.kw; });
+    if (F.newOnly) f = f.filter(isNew);
+    return f;
+  };
+
+  /* ── 5. image viewer (click the big picture in an ad) + download single image ── */
+  V6.openImg = function(){
+    var a = modalList[modalIndex]; var u = img(a); if (!u) { say('This ad has no saved image','err'); return; }
+    var lb = document.getElementById('v8-lb');
+    if (!lb) { lb = document.createElement('div'); lb.id='v8-lb'; lb.className='v8-lb'; lb.onclick = function(e){ if (e.target===lb) lb.classList.remove('show'); }; document.body.appendChild(lb); }
+    lb.innerHTML = '<div class="v8-lb-bar"><b>'+esc(a.pageName||'')+'</b><span class="v6-mini">'+(a.runningDays||0)+' days running'+(a.startedAt?' · started '+new Date(a.startedAt+'T00:00:00').toLocaleDateString():'')+'</span>'+
+      '<button class="v6-sb v6-exp" onclick="V6.dlImg()">⬇ Download image</button><button class="v6-sb" onclick="document.getElementById(\'v8-lb\').classList.remove(\'show\')">✕ Close</button></div>'+
+      '<img src="'+esc(u)+'" alt="">';
+    lb.classList.add('show');
+  };
+  V6.dlImg = async function(){
+    var a = modalList[modalIndex]; var u = img(a); if (!u) return;
+    var name = ((a.pageName||'ad')+' '+(a.id||'')).replace(/[^a-z0-9 _-]+/gi,'').trim().replace(/\s+/g,'_').slice(0,90);
+    try { var r = await fetch(u); if (!r.ok) throw 0; var b = await r.blob(); var ext = (b.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+      var l = document.createElement('a'); l.href = URL.createObjectURL(b); l.download = name+'.'+ext; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(l.href); l.remove(); }, 800); say('Image downloaded ✓','ok'); }
+    catch(e){ window.open(u, '_blank'); }
+  };
+  var _rmc8 = renderModalContent;
+  renderModalContent = function(){
+    var r = _rmc8.apply(this, arguments);
+    try {
+      var a = modalList[modalIndex], left = document.querySelector('#modBody .adv-left');
+      if (left && img(a)) { var im = left.querySelector('img'); if (im) { im.style.cursor='zoom-in'; im.onclick = V6.openImg; }
+        left.insertAdjacentHTML('beforeend','<div class="v8-imgbtns"><button onclick="V6.openImg()" title="View large">🔍</button><button onclick="V6.dlImg()" title="Download image">⬇</button></div>'); }
+      if (a && a.startedAt) { var cells = document.querySelectorAll('#modBody .adv-stat-cell'); cells.forEach(function(c){ var k = c.querySelector('.adv-stat-key'); if (k && /Days Running/i.test(k.textContent)) c.querySelector('.adv-stat-val').innerHTML = (a.runningDays||0)+'d <span class="v6-mini">since '+new Date(a.startedAt+'T00:00:00').toLocaleDateString()+'</span>'; }); }
+      if (a && a.searchKeyword) { var b = document.querySelector('#modBody .adv-badges'); if (b) b.insertAdjacentHTML('beforeend','<span class="adv-badge">🔑 '+esc(a.searchKeyword)+'</span>'); }
+    } catch(e){}
+    return r;
+  };
+  document.addEventListener('keydown', function(e){ if (e.key==='Escape') { var lb = document.getElementById('v8-lb'); if (lb && lb.classList.contains('show')) { lb.classList.remove('show'); e.stopImmediatePropagation(); } } }, true);
+
+  /* ── 6. bulk actions in the header Select menu ── */
+  function addBulkMenu(){
+    var m = document.querySelector('.sel-menu-in'); if (!m || document.getElementById('v8-bulk')) return;
+    var d = document.createElement('div'); d.id='v8-bulk'; d.className='v8-bulk';
+    d.innerHTML = '<div class="v8-bulk-h">🛠 Selected → My work</div><div class="v8-bulk-row">'+
+      Object.keys(STAT).map(function(k){ return '<button style="'+cvars(STAT[k].c)+'" onclick="V6.bulk({work_status:\''+k+'\'})">'+STAT[k].l+'</button>'; }).join('')+'</div>'+
+      '<div class="sel-item" onclick="V6.bulkBoard()">📌 Add selected to mood board…</div>';
+    var del = m.querySelector('.sel-item.danger'); m.insertBefore(d, del||null);
+  }
+  V6.bulk = async function(patch){
+    var ids = Array.from(selectedIds||[]).filter(function(id){ return String(id).indexOf('demo_')!==0; });
+    if (!ids.length) { say('Select some ads first!','err'); return; }
+    try { var r = await api('/api/admeta-bulk', { method:'PUT', body:{ ids:ids, patch:patch } }); (r.meta||[]).forEach(function(m){ V6.meta[m.ad_id] = m; }); say('Updated '+r.updated+' ads ✓','ok'); renderCurrent(); try { renderGrid('total-grid', getSortedFiltered()); } catch(e){} }
+    catch(e){ say('Bulk update failed: '+e.message,'err'); }
+  };
+  V6.bulkBoard = function(){
+    var n = (selectedIds && selectedIds.size)||0; if (!n) { say('Select some ads first!','err'); return; }
+    var bs = boards(); var name = prompt('Mood board name for '+n+' ads'+(bs.length?'\n(existing: '+bs.join(', ')+')':'')+':', bs[0]||''); if (!name) return;
+    V6.bulk({ board:name.trim() });
+  };
+
+  /* ── 7. saved filter views (Total Ads) ── */
+  var VIEW_KEY = 'adradar_views';
+  function getViews(){ try { return JSON.parse(localStorage.getItem(VIEW_KEY)||'[]'); } catch(e){ return []; } }
+  function setViews(v){ try { localStorage.setItem(VIEW_KEY, JSON.stringify(v)); } catch(e){} }
+  function snapshot(){
+    var g = function(id){ var e = document.getElementById(id); return e ? e.value : 'all'; };
+    return { phase:currentPhaseFilter, quick:currentQuickFilter, model:currentModelFilter, niche:currentNicheFilter, age:currentAgeRangeFilter, sort:currentSort,
+      month:g('monthFilter'), year:g('yearFilter'), fav:g('favFilter'), collected:g('collectedFilter'), v6:JSON.parse(JSON.stringify(V6.filt)) };
+  }
+  V6.saveView = function(){
+    var name = prompt('Name for this filter view (e.g. "Christmas dogs – winning"):'); if (!name) return;
+    var v = getViews().filter(function(x){ return x.name!==name; }); v.unshift({ name:name.trim().slice(0,50), s:snapshot() }); setViews(v.slice(0,20)); renderViews(); say('View saved ✓','ok');
+  };
+  V6.delView = function(i){ var v = getViews(); v.splice(i,1); setViews(v); renderViews(); };
+  V6.applyView = function(i){
+    var v = getViews()[i]; if (!v) return; var s = v.s;
+    currentPhaseFilter = s.phase||'all'; currentQuickFilter = s.quick||null; currentModelFilter = s.model||'all'; currentNicheFilter = s.niche||'all'; currentAgeRangeFilter = s.age||'all'; currentSort = s.sort||'date';
+    var setSel = function(id,val){ var e = document.getElementById(id); if (e && val!==undefined) e.value = val; };
+    setSel('monthFilter', s.month); setSel('yearFilter', s.year); setSel('favFilter', s.fav); setSel('collectedFilter', s.collected==='pick'?'all':s.collected);
+    try { currentMonthFilter = document.getElementById('monthFilter').value; currentYearFilter = document.getElementById('yearFilter').value; currentFavFilter = document.getElementById('favFilter').value; currentCollectedFilter = document.getElementById('collectedFilter').value; } catch(e){}
+    V6.filt = Object.assign({ type:'all', country:'', work:'all' }, s.v6||{});
+    var P = '#page-totalads ';
+    document.querySelectorAll(P+'.fb-tag[data-f]').forEach(function(t){ var f = t.dataset.f; t.classList.toggle('on', s.quick ? f===s.quick : (f===(s.phase||'all'))); });
+    document.querySelectorAll(P+'.fb-tag[data-niche]').forEach(function(t){ t.classList.toggle('on', t.dataset.niche===(s.niche||'all')); });
+    document.querySelectorAll(P+'.fb-tag[data-age]').forEach(function(t){ t.classList.toggle('on', t.dataset.age===(s.age||'all')); });
+    var fr = document.getElementById('v6-filt'); if (fr) { var se = fr.querySelectorAll('select'), inp = fr.querySelector('input:not([type=checkbox])'); if (se[0]) se[0].value = V6.filt.type; if (inp) inp.value = V6.filt.country||''; if (se[1]) se[1].value = V6.filt.work; if (document.getElementById('v8-kw')) document.getElementById('v8-kw').value = V6.filt.kw||'all'; }
+    var t = document.querySelector('[data-page="totalads"]'); if (t && !document.getElementById('page-totalads').classList.contains('on')) nav(t);
+    try { sortAds(currentSort); } catch(e){ renderGrid('total-grid', getSortedFiltered()); }
+    say('View “'+v.name+'” applied','ok');
+  };
+  function renderViews(){
+    var bar = document.querySelector('#page-totalads .v6-sortbar'); if (!bar) return;
+    var box = document.getElementById('v8-views');
+    if (!box) { box = document.createElement('div'); box.id='v8-views'; box.className='v8-views'; bar.parentNode.insertBefore(box, bar.nextSibling); }
+    var v = getViews();
+    box.innerHTML = '<span class="v6-lbl">⭐ My views</span>'+v.map(function(x,i){ return '<span class="v6-chip v6-click" onclick="V6.applyView('+i+')">'+esc(x.name)+'<span class="v6-x" onclick="event.stopPropagation();V6.delView('+i+')">✕</span></span>'; }).join('')+
+      '<button class="v6-sb v8-addview" onclick="V6.saveView()">+ Save current filters</button>';
+  }
+
+  /* ── 8. Work Board: drag cards between columns ── */
+  var _rw8 = renderWork;
+  renderWork = function(){
+    _rw8.apply(this, arguments);
+    var el = document.getElementById('v6-work'); if (!el) return;
+    var keys = ['idea','designing','live','skip'];
+    el.querySelectorAll('.v6-col').forEach(function(col, ci){
+      col.dataset.st = keys[ci];
+      col.ondragover = function(e){ e.preventDefault(); col.classList.add('v8-over'); };
+      col.ondragleave = function(){ col.classList.remove('v8-over'); };
+      col.ondrop = function(e){ e.preventDefault(); col.classList.remove('v8-over'); var id = e.dataTransfer.getData('text/plain'); if (id && (V6.meta[id]||{}).work_status!==col.dataset.st) V6.setMeta(id, { work_status: col.dataset.st }); };
+    });
+    el.querySelectorAll('.v6-kcard').forEach(function(c){
+      var m = /openMod\('((?:[^'\\]|\\.)*)'\)/.exec(c.getAttribute('onclick')||''); if (!m) return;
+      c.draggable = true; c.ondragstart = function(e){ e.dataTransfer.setData('text/plain', m[1].replace(/\\'/g,"'")); c.classList.add('v8-drag'); };
+      c.ondragend = function(){ c.classList.remove('v8-drag'); };
+    });
+  };
+
+  /* ── 9. faster big grids: show 120 cards first, load more while scrolling ── */
+  var _rg8 = renderGrid;
+  renderGrid = function(cid, list, mode, selectable){
+    if (!Array.isArray(list) || list.length <= 160 || mode==='list') return _rg8.apply(this, arguments);
+    var r = _rg8.call(this, cid, list.slice(0, 120), mode, selectable);
+    var el = document.getElementById(cid); if (!el) return r;
+    if (cid==='total-grid') { var c = document.getElementById('v6-count'); if (c) c.textContent = list.length+' ads'; }
+    var pos = 120, token = (el._v8tok = (el._v8tok||0)+1);
+    var sen = document.createElement('div'); sen.className='v8-more'; sen.innerHTML='<span>Loading more ads… ('+pos+' / '+list.length+')</span>'; el.appendChild(sen);
+    var STRONG = ['HOT','Legend','Cash Cow','Scaling','Winning','Validating'];
+    function more(){
+      if (el._v8tok!==token) return;
+      var chunk = list.slice(pos, pos+120).filter(function(a){ return STRONG.indexOf(a.phase)>=0 || (a.thumbnailUrl && a.thumbnailUrl.indexOf('placeholder')<0); });
+      pos += 120;
+      sen.insertAdjacentHTML('beforebegin', chunk.map(function(a){ return cardHTML(a, mode||'normal', !!selectable); }).join(''));
+      try { updateSelUI(); } catch(e){}
+      if (pos >= list.length) { io.disconnect(); sen.remove(); } else sen.querySelector('span').textContent = 'Loading more ads… ('+pos+' / '+list.length+')';
+    }
+    var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting) more(); }, { rootMargin:'900px' });
+    io.observe(sen);
+    return r;
+  };
+
+  /* ── 10. hide the placeholder "View Recipe" until the AI version exists ── */
+  (function(){ var st = document.createElement('style'); st.textContent = '.adv-btn[onclick*="openDesignRecipeModal"]{display:none!important}'; document.head.appendChild(st); })();
+
+  /* dashboard slot for the NEW bar + menus */
+  (function(){
+    var s = document.getElementById('v6-season');
+    if (s && !document.getElementById('v8-newbar')) { var d = document.createElement('div'); d.id='v8-newbar'; d.style.display='none'; s.parentNode.insertBefore(d, s); }
+    addBulkMenu(); renderViews();
+  })();
 
   /* ── keyboard shortcuts in the ad popup ── */
   document.addEventListener('keydown', function(e){
