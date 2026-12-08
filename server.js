@@ -234,12 +234,20 @@ app.use(helmet({
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// v11: 18+ / sexual / romance-story / dating ads are not our business — never stored or shown
+const BLOCKED_CONTENT_RE = /(?:^|[^a-z0-9])(?:18\+|adults? only|xxx(?!l)|nsfw|nudes|nude (?:photos?|pics|pictures|women|girls|models?)|naked|lingerie|onlyfans|only fans|erotic|erotica|porn\w*|sex ?toys?|sexy|sexual|sexting|kinky|fetish|bdsm|dildo|vibrator|stripper|strip club|milf|hook ?ups?|escort|horny|seduc\w*|one night stand|hot (?:singles|girls|wife)|naughty (?:pics|photos|videos|girls|chat)|romance (?:novels?|story|stories|books?|app)|love story app|dating (?:app|site)|singles near|find (?:love|a date) (?:near|tonight)|billionaire (?:romance|husband|ceo|'s)|werewolf|lycan|alpha king|mafia (?:boss|romance)|contract marriage|forced marriage|forbidden (?:love|lover|romance)|steamy|spicy (?:books?|romance|reads?|stories))(?![a-z])/i;
+function isBlockedContent(ad) {
+  const t = [ad && ad.adText, ad && ad.title, ad && ad.pageName, ad && ad.landingUrl].filter(Boolean).join(' ').replace(/[-_/]+/g, ' ');
+  return BLOCKED_CONTENT_RE.test(t);
+}
+
 // ═══ v6 EXTRAS (middleware) — added Dec 2026, existing routes untouched ═══
 // 1) Login protection: max 5 wrong tries per IP in 15 minutes
 const loginFails = new Map();
 app.use('/api/login', (req, res, next) => {
   if (req.method !== 'POST') return next();
-  const ip = req.ip || 'x';
+  // Render sits behind a proxy: use the real visitor address, not the proxy's (else one wrong password locks everyone)
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || 'x';
   const now = Date.now();
   const rec = loginFails.get(ip) || { n: 0, t: now };
   if (now - rec.t > 15 * 60 * 1000) { rec.n = 0; rec.t = now; }
@@ -269,6 +277,8 @@ function v6User(req) {
 async function v6Log(who, action, detail) {
   try { await pool.query('INSERT INTO activity_log (who, action, detail) VALUES ($1,$2,$3)', [who || 'admin', action, String(detail || '').slice(0, 500)]); } catch (e) {}
 }
+// 5) v11: the Favorite feature was removed — its old server links are closed (saved data stays in the database, nothing deleted)
+app.use('/api/favorites', (req, res) => res.status(410).json({ error: 'Favorites feature was removed' }));
 // 4) v8: after an extension sync, store start date, search keyword and clean ad text (new extension sends them)
 app.use('/api/extension/sync', (req, res, next) => {
   if (req.method !== 'POST') return next();
@@ -724,10 +734,12 @@ app.post('/api/extension/sync', authMiddleware, async (req, res) => {
 
   // Safety net: 'Testing' ads are never stored, even if an old extension version
   // sends them. Every other phase is accepted.
-  const BLOCKED_SYNC_PHASES = ['Testing'];
+  // v10: Testing ads are now accepted — the website keeps them on their own Testing page only
+  const BLOCKED_SYNC_PHASES = [];
 
   for (const ad of ads) {
     if (BLOCKED_SYNC_PHASES.includes(ad.phase)) { skipped++; continue; }
+    if (isBlockedContent(ad)) { skipped++; continue; } // v11: 18+ / romance-story ads are never stored
     try {
       const advertiserDomain = extractDomain(ad.landingUrl);
       const titleValue = ad.title || ad.pageName || null;
@@ -802,7 +814,7 @@ setInterval(autoArchiveStaleAds, 24 * 60 * 60 * 1000);
 // ─── DASHBOARD: GET ADS FROM DATABASE ──────────────────────────────────────
 // ✅ FIX: Remove restrictive thumbnail filter that causes 0 results
 // Also add retry logic for cold start issues
-app.get('/api/ads/db', async (req, res) => {
+app.get('/api/ads/db', authMiddleware, async (req, res) => {
   try {
     const statusFilter = req.query.status || 'active';
 
@@ -1090,6 +1102,7 @@ app.get('/api/images/download-all', async (req, res) => {
       const qParams = [];
       if (idsParam.length) { qParams.push(idsParam); filters.push('i.id = ANY($' + qParams.length + '::text[])'); }
       if (onlyNew) filters.push('i.downloaded_at IS NULL');
+      if (!idsParam.length) filters.push("COALESCE(a.phase, '') <> 'Testing'"); // Testing ads are not part of All / New downloads
 
       const list = await queryWithRetry(`
         SELECT i.id, i.content_type,
@@ -1391,6 +1404,38 @@ app.put('/api/admeta-bulk', authMiddleware, async (req, res) => {
     const r = await queryWithRetry('SELECT ad_id, note, work_status, board, updated_by, updated_at FROM ad_meta WHERE ad_id = ANY($1::text[])', [ids]);
     res.json({ updated: n, meta: r.rows });
   } catch (err) { console.error('bulk meta error:', err.message); res.status(500).json({ error: 'Bulk update failed' }); }
+});
+
+// v9: our own store sales (imported from a CSV export) — real sales, kept apart from ad data
+(async () => {
+  try { await queryWithRetry('CREATE TABLE IF NOT EXISTS store_sales (id SERIAL PRIMARY KEY, sold_at DATE, title TEXT, qty INTEGER DEFAULT 1, revenue NUMERIC, created_by TEXT, created_at TIMESTAMP DEFAULT NOW())'); }
+  catch (err) { console.error('❌ store_sales table failed:', err.message); }
+})();
+app.get('/api/store-sales', authMiddleware, async (req, res) => {
+  try { const r = await queryWithRetry("SELECT to_char(sold_at,'YYYY-MM-DD') AS d, title, qty, revenue FROM store_sales ORDER BY sold_at DESC NULLS LAST LIMIT 50000"); res.json({ items: r.rows }); }
+  catch (err) { res.status(500).json({ error: 'Failed to load sales' }); }
+});
+app.post('/api/store-sales', authMiddleware, async (req, res) => {
+  try {
+    const who = v6User(req);
+    const rows = Array.isArray(req.body?.rows) ? req.body.rows.slice(0, 500) : [];
+    if (req.body?.replace) await pool.query('DELETE FROM store_sales');
+    let n = 0;
+    for (const r of rows) {
+      const title = String(r?.title || '').trim().slice(0, 300); if (!title) continue;
+      const d = /^\d{4}-\d{2}-\d{2}$/.test(String(r.d || '')) ? r.d : null;
+      const qty = Math.max(1, Math.min(10000, parseInt(r.qty, 10) || 1));
+      const rev = isFinite(parseFloat(r.revenue)) ? parseFloat(r.revenue) : null;
+      await pool.query('INSERT INTO store_sales (sold_at, title, qty, revenue, created_by) VALUES ($1,$2,$3,$4,$5)', [d, title, qty, rev, who]);
+      n++;
+    }
+    if (req.body?.last) v6Log(who, 'Imported store sales CSV', '');
+    res.json({ saved: n });
+  } catch (err) { console.error('store sales error:', err.message); res.status(500).json({ error: 'Import failed' }); }
+});
+app.delete('/api/store-sales', authMiddleware, async (req, res) => {
+  try { const r = await queryWithRetry('DELETE FROM store_sales'); v6Log(v6User(req), 'Cleared store sales', r.rowCount + ' rows'); res.json({ deleted: r.rowCount }); }
+  catch (err) { res.status(500).json({ error: 'Failed to clear' }); }
 });
 // ═══ end v6 EXTRAS ═══
 
