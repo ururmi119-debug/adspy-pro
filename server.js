@@ -269,6 +269,26 @@ function v6User(req) {
 async function v6Log(who, action, detail) {
   try { await pool.query('INSERT INTO activity_log (who, action, detail) VALUES ($1,$2,$3)', [who || 'admin', action, String(detail || '').slice(0, 500)]); } catch (e) {}
 }
+// 4) v8: after an extension sync, store start date, search keyword and clean ad text (new extension sends them)
+app.use('/api/extension/sync', (req, res, next) => {
+  if (req.method !== 'POST') return next();
+  res.on('finish', async () => {
+    if (res.statusCode >= 400) return;
+    const list = Array.isArray(req.body?.ads) ? req.body.ads : [];
+    for (const ad of list) {
+      if (!ad || !ad.id) continue;
+      const started = /^\d{4}-\d{2}-\d{2}$/.test(String(ad.startedAt || '')) ? ad.startedAt : null;
+      const kw = ad.searchKeyword ? String(ad.searchKeyword).trim().toLowerCase().slice(0, 80) : null;
+      const text = Number(ad.textVersion) >= 2 && ad.adText ? String(ad.adText).slice(0, 1000) : null;
+      if (!started && !kw && !text) continue;
+      try {
+        await pool.query('UPDATE ads SET started_at = COALESCE($2::date, started_at), search_keyword = COALESCE($3, search_keyword), ad_text = COALESCE($4, ad_text) WHERE id = $1 AND deleted_at IS NULL', [ad.id, started, kw, text]);
+      } catch (e) {}
+    }
+  });
+  next();
+});
+
 app.use((req, res, next) => {
   const map = {
     'DELETE /api/ads/db': 'Deleted ads', 'POST /api/bin/restore': 'Restored ads',
@@ -1330,6 +1350,47 @@ app.post('/api/imghash', authMiddleware, async (req, res) => {
     }
     res.json({ saved });
   } catch (err) { res.status(500).json({ error: 'Failed to save fingerprints' }); }
+});
+
+// v8: start date + search keyword columns, extra data endpoint, bulk work status / mood board
+(async () => {
+  try {
+    await queryWithRetry('ALTER TABLE ads ADD COLUMN IF NOT EXISTS started_at DATE');
+    await queryWithRetry('ALTER TABLE ads ADD COLUMN IF NOT EXISTS search_keyword TEXT');
+    // 1st: read the real date from the saved text ("Started running on Jan 25, 2023")
+    try {
+      await queryWithRetry("UPDATE ads SET started_at = to_date(substring(ad_text from 'Started running on ([A-Za-z]{3} [0-9]{1,2}, [0-9]{4})'), 'Mon DD, YYYY') WHERE started_at IS NULL AND ad_text ~ 'Started running on [A-Za-z]{3} [0-9]{1,2}, [0-9]{4}'");
+    } catch (e) { console.error('start date from text skipped:', e.message); }
+    // 2nd: for the rest, last seen date minus running days
+    const r = await queryWithRetry("UPDATE ads SET started_at = (COALESCE(last_seen_at, first_seen_at, NOW())::date - COALESCE(running_days, 0)) WHERE started_at IS NULL AND running_days > 0");
+    console.log('✅ v8 columns ready (started_at, search_keyword); start dates filled for', r.rowCount, 'ads');
+  } catch (err) { console.error('❌ v8 migration failed:', err.message); }
+})();
+app.get('/api/adextra', authMiddleware, async (req, res) => {
+  try {
+    const r = await queryWithRetry("SELECT id, to_char(started_at, 'YYYY-MM-DD') AS started_at, search_keyword FROM ads WHERE deleted_at IS NULL");
+    res.json({ items: r.rows });
+  } catch (err) { res.status(500).json({ error: 'Failed to load extra data' }); }
+});
+app.put('/api/admeta-bulk', authMiddleware, async (req, res) => {
+  try {
+    const who = v6User(req);
+    const ids = Array.isArray(req.body?.ids) ? req.body.ids.slice(0, 2000).map(String) : [];
+    const p = req.body?.patch || {};
+    const ws = p.work_status !== undefined ? String(p.work_status) : null;
+    if (ws !== null && !V6_STATUSES.includes(ws)) return res.status(400).json({ error: 'Bad status' });
+    const board = p.board !== undefined ? String(p.board).trim().slice(0, 60) : null;
+    if (!ids.length || (ws === null && board === null)) return res.status(400).json({ error: 'Nothing to change' });
+    let n = 0;
+    for (const id of ids) {
+      await pool.query(`INSERT INTO ad_meta (ad_id, work_status, board, updated_by, updated_at) VALUES ($1, COALESCE($2,''), COALESCE($3,''), $4, NOW())
+        ON CONFLICT (ad_id) DO UPDATE SET work_status = COALESCE($2, ad_meta.work_status), board = COALESCE($3, ad_meta.board), updated_by = $4, updated_at = NOW()`, [id, ws, board, who]);
+      n++;
+    }
+    v6Log(who, ws !== null ? 'Bulk status → ' + (ws || 'none') : 'Bulk mood board → ' + (board || 'none'), n + ' ads');
+    const r = await queryWithRetry('SELECT ad_id, note, work_status, board, updated_by, updated_at FROM ad_meta WHERE ad_id = ANY($1::text[])', [ids]);
+    res.json({ updated: n, meta: r.rows });
+  } catch (err) { console.error('bulk meta error:', err.message); res.status(500).json({ error: 'Bulk update failed' }); }
 });
 // ═══ end v6 EXTRAS ═══
 
