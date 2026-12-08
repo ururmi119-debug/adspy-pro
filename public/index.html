@@ -920,6 +920,46 @@ body.neon .ad-card:hover{transform:translateY(-4px)}
 .v10-note{font-size:12px;color:var(--t2);background:rgba(148,163,184,.08);border:1px dashed rgba(148,163,184,.4);border-radius:12px;padding:10px 14px;margin-bottom:14px;line-height:1.6}
 .sb-item .v10-cnt{background:rgba(148,163,184,.15);color:#cbd5e1}
 #testing-grid .ad-card{border-style:dashed}
+
+/* v11.1: Phase and Niche boxes look the same — both 2 rows of tiles that fill the box */
+.analytics-grid .ana-card{display:flex;flex-direction:column}
+#phase-bars,#model-bars{flex:1;display:flex;flex-direction:column}
+#phase-bars .v6-btgrid,#model-bars .v6-btgrid{flex:1;grid-auto-rows:1fr;grid-template-columns:repeat(3,1fr)}
+#model-bars .v6-btgrid.v6-btgrid4{grid-template-columns:repeat(4,1fr)}
+#phase-bars .v6-bt,#model-bars .v6-bt{display:flex;flex-direction:column;justify-content:space-between;min-height:96px}
+#phase-bars .v6-bt-n,#model-bars .v6-bt-n{font-size:22px}
+@media (max-width:1100px){#phase-bars .v6-btgrid{grid-template-columns:repeat(3,1fr)}#model-bars .v6-btgrid.v6-btgrid4{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:700px){#phase-bars .v6-btgrid,#model-bars .v6-btgrid.v6-btgrid4{grid-template-columns:repeat(2,1fr)}}
+
+/* v11.2: 3D activity chart + list */
+.v9-3d{max-height:360px}
+.v9-3d .v9-rib{transition:opacity .2s}
+.v9-3d:hover .v9-rib{opacity:.45}
+.v9-3d .v9-rib:hover{opacity:1}
+.v9-ahead,.v9-arow{display:grid;grid-template-columns:minmax(120px,1.2fr) 80px 80px 80px 90px 100px;gap:10px;align-items:center}
+.v9-ahead{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:10px 8px 6px;border-bottom:1px solid var(--b1);margin-top:8px}
+.v9-arow{padding:8px;border-radius:10px;font-size:12.5px;color:var(--t2)}
+.v9-arow:hover{background:rgba(255,255,255,.04)}
+.v9-arow>span:nth-child(2){font:700 13px 'Space Mono',monospace,'Noto Color Emoji';color:var(--tx)}
+.v9-spark{width:90px;height:24px}
+@media (max-width:700px){.v9-ahead,.v9-arow{grid-template-columns:1fr 60px 60px 70px}.v9-ahead span:nth-child(4),.v9-arow>span:nth-child(4),.v9-ahead span:nth-child(6),.v9-arow .v9-spark{display:none}}
+
+/* v11.3: smooth area chart */
+.v9-actbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.v9-actbar .v9-legend{flex:1;margin:0}
+.v9-lg.off{opacity:.35;text-decoration:line-through}
+.v9-tabs{display:inline-flex;border:1px solid var(--b1);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.02)}
+.v9-tabs button{background:transparent;border:none;border-right:1px solid var(--b1);color:var(--t2);font-size:12px;font-weight:600;padding:6px 12px;cursor:pointer;font-family:inherit}
+.v9-tabs button:last-child{border-right:none}
+.v9-tabs button.on{background:rgba(59,130,246,.22);color:#fff}
+body.neon .v9-tabs button.on{background:rgba(34,197,94,.2);color:#fff}
+.v9-chartwrap{position:relative}
+.v9-smooth{max-height:320px}
+.v9-tip{display:none;position:absolute;min-width:150px;background:rgba(14,20,38,.96);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;font-size:12px;color:var(--t2)}
+.v9-tip b{display:block;font-size:15px;color:#fff;margin-bottom:2px}
+.v9-tip div{display:flex;align-items:center;gap:6px;margin-top:4px}
+.v9-tip div i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.v9-tip div span{margin-left:auto;font-weight:700;color:var(--tx)}
 </style>
 </head>
 <body>
@@ -4150,41 +4190,137 @@ function toggleTheme(){
     });
     return list.sort(function(a,b){ return b.score-a.score || b.n-a.n; });
   }
-  /* trending 2–3 word phrases in ad copy */
+  /* trending 2–3 word DESIGN phrases in ad copy (v11.4)
+     – Ad Library labels + sales words are removed
+     – a phrase must contain a design word (niche / people / animal / holiday / hobby / style)
+     – counted by different stores (pages), so one store repeating the same ad can't flood the list */
+  function wset(s){ return s.split(/\s+/).filter(Boolean).reduce(function(o,w){ o[w]=1; return o; },{}); }
+  var DESIGN_W = wset('mom mama mommy mother mothers dad daddy papa father fathers grandma grandpa nana granny gigi mimi grandmother grandfather wife husband sister brother daughter son aunt auntie uncle niece nephew kid kids baby boy boys girl girls bride groom bestie besties friend friends family cousin cousins twin twins '+
+    'teacher teachers teaching nurse nurses nursing doctor firefighter firefighters police cop sheriff veteran veterans military army navy marine marines soldier engineer trucker truckers farmer farmers farm mechanic electrician plumber welder lineman chef baker barber hairstylist lawyer pilot pharmacist dentist paramedic therapist coach principal librarian accountant programmer gamer gamers realtor '+
+    'dog dogs doggy doggo puppy pup cat cats kitten kitty horse horses cow cows chicken chickens goat pig bear deer duck fish bird owl wolf frog bee unicorn dinosaur dragon paw paws corgi pitbull retriever labrador dachshund husky poodle chihuahua bulldog shepherd beagle frenchie '+
+    'christmas xmas santa reindeer snowman elf grinch halloween spooky witch pumpkin ghost skeleton thanksgiving turkey easter bunny valentine valentines patrick irish july independence memorial birthday anniversary wedding graduation graduate senior summer winter fall autumn holiday holidays '+
+    'fishing hunting camping hiking golf football basketball baseball softball soccer hockey volleyball tennis pickleball bowling cycling bike biker motorcycle running yoga gym fitness gaming reading book books coffee wine beer whiskey bourbon tea garden gardening plant plants cooking baking quilting knitting crochet sewing music guitar drum piano dance cheer racing car cars truck trucks jeep tractor boat beach ocean mountain mountains lake camper travel '+
+    'retro vintage groovy distressed floral flower flowers leopard cheetah cowboy cowgirl western rodeo boho hippie minimalist typography skull rose roses sunflower butterfly rainbow heart hearts cute funny sarcastic sarcasm humor hilarious joke jokes pun puns quote quotes saying sayings slogan motivational inspirational faith jesus god christian bible blessed pray prayer cross church muslim islamic patriotic america american usa flag eagle freedom country southern texas life lover lovers club squad crew team tribe era vibes vibe mode legend personalized custom name names nickname nicknames initials photo portrait cartoon illustration watercolor sketch doodle design designs pattern graphic logo mascot neon glitter tie dye introvert nap sassy');
+  var JUNK_W = wset('shirt shirts tee tees tshirt tshirts hoodie hoodies sweatshirt sweatshirts mug mugs tumbler tumblers tank tanks apparel clothing outfit outfits merch product products item items stock limited grab hot deal deals inside miss don dont sale sales discount discounts off shipping ship ships shipped worldwide order orders ordering now today hurry left offer offers price prices save saving quality premium cotton fabric soft comfortable comfy fit fits size sizes sizing available colors colour colours material shop store click link buy purchase checkout cart code coupon promo bundle fast delivery guaranteed guarantee money back return returns refund '+
+    'impression impressions count transparency eu active inactive library ad ads sponsored started running platforms versions details dropdown id ideal perfect great someone loves loved ones special everyone anyone wear wearing worn makes make made unique high printed printing website visit tap swipe learn sign exclusive collection arrival arrivals trending viral customer customers review reviews satisfaction');
+  var EMOJI_W = wset('fire heart hearts red orange yellow green blue purple black white sparkles sparkle star stars check mark point pointing right left down up backhand index smiling face eyes hands raising clapping party popper wrapped tree crown hundred');
+  var WEAK_W = wset('heart hearts crew team club squad tribe life mode vibe vibes era legend lover lovers design designs graphic pattern cute');
+  var META_RE = /(low impression count|eu transparency|library id[:\s]*\d*|started running on[^.\n]*|see ad details|see summary details|this ad has multiple versions|sponsored|open drop-?down|platforms)/gi;
   function phrases(t){
-    var w = String(t||'').toLowerCase().replace(/https?:\/\/\S+/g,' ').replace(/[^a-z'\s]/g,' ').split(/\s+/).filter(Boolean), out = {};
-    for (var i=0;i<w.length;i++) for (var L=2;L<=3;L++) { var p = w.slice(i,i+L); if (p.length<L) continue;
-      if (STOP[p[0]] || STOP[p[L-1]] || p.some(function(x){ return x.length<2; })) continue; out[p.join(' ')] = 1; }
+    var out = {}, segs = String(t||'').toLowerCase().replace(/https?:\/\/\S+/g,' ').replace(META_RE,' . ').split(/[.!?,;:\n\r|()\[\]"“”•\-–—#]+|[^\x00-\x7F]+/);
+    segs.forEach(function(seg){
+      var w = seg.replace(/[^a-z'\s]/g,' ').replace(/'s\b/g,'').split(/\s+/).filter(Boolean);
+      for (var i=0;i<w.length;i++) for (var L=2;L<=3;L++) { var p = w.slice(i,i+L); if (p.length<L) continue;
+        if (STOP[p[0]] || STOP[p[L-1]] || p.some(function(x){ return x.length<2 || JUNK_W[x.replace(/'/g,'')]; })) continue;
+        if (p.every(function(x){ return EMOJI_W[x]; })) continue;
+        if (p.indexOf('fire')>=0 && p.indexOf('heart')>=0) continue;
+        if (!p.some(function(x){ return !WEAK_W[x] && (DESIGN_W[x] || DESIGN_W[x.replace(/s$/,'')]); })) continue;
+        out[p.join(' ')] = 1; }
+    });
     return Object.keys(out);
   }
+  function dedupe(list, key){ var keep = []; list.forEach(function(x){ var p = key(x); if (!keep.some(function(k){ var q = key(k); return (' '+q+' ').indexOf(' '+p+' ')>=0 || (' '+p+' ').indexOf(' '+q+' ')>=0; })) keep.push(x); }); return keep; }
   function phraseStats(){
-    var now = Date.now(), day = 864e5, all = {}, rec = {}, old = {}, nR = 0, pn = {};
+    var now = Date.now(), day = 864e5, all = {}, rec = {}, old = {}, pn = {}, recPages = {}, oldPages = {};
     ads.forEach(function(a){ pn[String(a.pageName||'').toLowerCase()] = 1; });
-    ads.forEach(function(a){ var d = dateOf(a), r = d && now-d < 14*day; if (r) nR++;
-      phrases(a.adText).forEach(function(p){ all[p] = (all[p]||0)+1; if (r) rec[p] = (rec[p]||0)+1; else old[p] = (old[p]||0)+1; }); });
-    var nO = Math.max(1, ads.length-nR);
-    var keys = Object.keys(all).filter(function(p){ return all[p]>=3 && !pn[p]; });
-    var top = keys.slice().sort(function(a,b){ return all[b]-all[a]; }).slice(0, 18);
-    var rising = keys.filter(function(p){ return (rec[p]||0)>=2; }).map(function(p){ return { p:p, n:rec[p], s:(rec[p]/Math.max(1,nR))/((old[p]||.5)/nO) }; })
-      .filter(function(x){ return x.s>1.5; }).sort(function(a,b){ return b.s-a.s; }).slice(0, 14);
-    return { top:top, all:all, rising:rising };
+    ads.forEach(function(a){ var d = dateOf(a), r = d && now-d < 14*day, pg = String(a.pageName||a.id||'').toLowerCase();
+      (r ? recPages : oldPages)[pg] = 1;
+      phrases(a.adText).forEach(function(p){ (all[p] = all[p]||{})[pg] = 1; if (r) (rec[p] = rec[p]||{})[pg] = 1; else (old[p] = old[p]||{})[pg] = 1; }); });
+    var cnt = function(o){ return o ? Object.keys(o).length : 0; }, nR = Math.max(1, cnt(recPages)), nO = Math.max(1, cnt(oldPages)), A = {};
+    Object.keys(all).forEach(function(p){ A[p] = cnt(all[p]); });
+    var keys = Object.keys(A).filter(function(p){ return A[p]>=2 && !pn[p]; });
+    var top = dedupe(keys.slice().sort(function(a,b){ return A[b]-A[a] || b.split(' ').length-a.split(' ').length; }), function(p){ return p; }).slice(0, 24);
+    var rising = dedupe(keys.filter(function(p){ return cnt(rec[p])>=2; }).map(function(p){ var n = cnt(rec[p]); return { p:p, n:n, s:(n/nR)/((cnt(old[p])||.5)/nO) }; })
+      .filter(function(x){ return x.s>1.5; }).sort(function(a,b){ return b.s-a.s || b.n-a.n; }), function(x){ return x.p; }).slice(0, 14);
+    return { top:top, all:A, rising:rising };
   }
   /* ad activity per niche type: ads saved per week (last 10 weeks) — SVG line chart */
-  function activityChart(){
-    var now = new Date(), day = 864e5, W = 10, weeks = [];
-    for (var i=W-1;i>=0;i--) weeks.push({ from:new Date(now-(i+1)*7*day), to:new Date(now-i*7*day) });
-    var series = {}; NICHE_TYPES.forEach(function(n){ series[n] = weeks.map(function(){ return 0; }); });
-    ads.forEach(function(a){ var d = dateOf(a); if (!d) return; for (var j=0;j<W;j++) if (d>=weeks[j].from && d<weeks[j].to) { series[nicheOf(a)][j]++; break; } });
-    var tops = NICHE_TYPES.filter(function(n){ return n!=='General'; }).sort(function(a,b){ return series[b].reduce(function(s,x){return s+x;},0)-series[a].reduce(function(s,x){return s+x;},0); }).slice(0,5);
+  /* ── Ad activity chart: smooth area chart (default) or 3D ribbons, with 7D / 30D / 90D / 1Y ── */
+  V6.nr.period = V6.nr.period || '90'; V6.nr.view = V6.nr.view || 'smooth'; V6.nr.hide = V6.nr.hide || {};
+  function actBuckets(){
+    var P = V6.nr.period, now = new Date(), day = 864e5, b = [], i;
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (P==='7' || P==='30') { var n = +P; for (i=n-1;i>=0;i--) { var f = new Date(today - i*day); b.push({ from:f, to:new Date(f.getTime()+day), lab: P==='7' ? f.toLocaleDateString(undefined,{weekday:'short'}) : (f.getMonth()+1)+'/'+f.getDate() }); } }
+    else if (P==='90') { for (i=12;i>=0;i--) { var t = new Date(today.getTime()+day - i*7*day); b.push({ from:new Date(t-7*day), to:t, lab:(new Date(t-day).getMonth()+1)+'/'+new Date(t-day).getDate() }); } }
+    else { for (i=11;i>=0;i--) { var m0 = new Date(now.getFullYear(), now.getMonth()-i, 1), m1 = new Date(now.getFullYear(), now.getMonth()-i+1, 1); b.push({ from:m0, to:m1, lab:m0.toLocaleDateString(undefined,{month:'short'}) }); } }
+    var series = {}; NICHE_TYPES.forEach(function(nn){ series[nn] = b.map(function(){ return 0; }); });
+    ads.forEach(function(a){ var d = dateOf(a); if (!d) return; for (var j=0;j<b.length;j++) if (d>=b[j].from && d<b[j].to) { series[nicheOf(a)][j]++; break; } });
+    var tot = function(nn){ return series[nn].reduce(function(s,x){ return s+x; },0); };
+    var tops = NICHE_TYPES.filter(function(nn){ return nn!=='General' && tot(nn)>0; }).sort(function(x,y){ return tot(y)-tot(x); }).slice(0,6);
+    return { b:b, series:series, tops:tops, tot:tot };
+  }
+  function smoothPath(pts, floorY){
+    if (pts.length<2) return '';
+    var d = 'M'+pts[0][0]+','+pts[0][1];
+    for (var i=0;i<pts.length-1;i++) { var p0 = pts[i-1]||pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2]||p2;
+      var c1x = p1[0]+(p2[0]-p0[0])/6, c1y = Math.min(floorY, p1[1]+(p2[1]-p0[1])/6), c2x = p2[0]-(p3[0]-p1[0])/6, c2y = Math.min(floorY, p2[1]-(p3[1]-p1[1])/6);
+      d += ' C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+' '+p2[0]+','+p2[1]; }
+    return d;
+  }
+  function smoothChart(A){
+    var shown = A.tops.filter(function(n){ return !V6.nr.hide[n]; }), N = A.b.length;
+    var max = Math.max.apply(null, shown.map(function(n){ return Math.max.apply(null, A.series[n]); }).concat([1]));
+    max = Math.max(3, Math.ceil(max*1.15/3)*3);
+    var w = 900, h = 300, pl = 40, pr = 16, pt = 14, pb = 30, cw = w-pl-pr, ch = h-pt-pb;
+    var x = function(i){ return pl + (N===1 ? cw/2 : i*cw/(N-1)); }, y = function(v){ return pt + ch - v/max*ch; }, floor = pt+ch;
+    var defs = '<defs>'+A.tops.map(function(n,k){ return '<linearGradient id="v9s'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+NCOL[n]+'" stop-opacity=".32"/><stop offset="1" stop-color="'+NCOL[n]+'" stop-opacity="0"/></linearGradient>'; }).join('')+'</defs>';
+    var grid = ''; for (var t=0;t<=3;t++){ var v = Math.round(max*t/3), yy = y(v); grid += '<line x1="'+pl+'" x2="'+(w-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="rgba(255,255,255,.07)"/><text x="'+(pl-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#8592ab">'+v+'</text>'; }
+    var step = Math.ceil(N/8), xl = A.b.map(function(bk,i){ return (i%step && i!==N-1) ? '' : '<text x="'+x(i)+'" y="'+(h-8)+'" text-anchor="middle" font-size="11" fill="#8592ab">'+bk.lab+'</text>'; }).join('');
+    var layers = A.tops.map(function(n,k){ if (V6.nr.hide[n]) return '';
+      var pts = A.series[n].map(function(v,i){ return [x(i).toFixed(1)*1, y(v).toFixed(1)*1]; }), line = smoothPath(pts, floor);
+      return '<path d="'+line+' L'+pts[pts.length-1][0]+','+floor+' L'+pts[0][0]+','+floor+' Z" fill="url(#v9s'+k+')"/><path d="'+line+'" fill="none" stroke="'+NCOL[n]+'" stroke-width="2.4" stroke-linecap="round"/>'; }).join('');
+    V6._act = { A:A, x:x, y:y, pl:pl, cw:cw, N:N, w:w, h:h, pt:pt, floor:floor };
+    return '<div class="v9-chartwrap"><svg viewBox="0 0 '+w+' '+h+'" class="v9-svg v9-smooth" id="v9-smooth" role="img" aria-label="Ads saved per period by niche">'+defs+grid+xl+layers+
+      '<line id="v9-cross" x1="0" x2="0" y1="'+pt+'" y2="'+floor+'" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 3" style="display:none"/><g id="v9-dots"></g>'+
+      '<rect x="'+pl+'" y="'+pt+'" width="'+cw+'" height="'+ch+'" fill="transparent" id="v9-hit"/></svg><div class="v9-tip" id="v9-tip"></div></div>';
+  }
+  V6.bindAct = function(){
+    var svg = document.getElementById('v9-smooth'); if (!svg || !V6._act) return;
+    var S = V6._act, hit = document.getElementById('v9-hit'), tip = document.getElementById('v9-tip'), cross = document.getElementById('v9-cross'), dots = document.getElementById('v9-dots');
+    hit.onmousemove = function(e){
+      var r = svg.getBoundingClientRect(), sx = (e.clientX-r.left)/r.width*S.w, i = Math.round((sx-S.pl)/(S.cw/Math.max(1,S.N-1))); i = Math.max(0, Math.min(S.N-1, i));
+      var px = S.x(i); cross.setAttribute('x1',px); cross.setAttribute('x2',px); cross.style.display='';
+      var shown = S.A.tops.filter(function(n){ return !V6.nr.hide[n]; }).sort(function(a,b){ return S.A.series[b][i]-S.A.series[a][i]; });
+      dots.innerHTML = shown.map(function(n){ return '<circle cx="'+px+'" cy="'+S.y(S.A.series[n][i])+'" r="4.5" fill="#0b1224" stroke="'+NCOL[n]+'" stroke-width="2.4"/>'; }).join('');
+      var bk = S.A.b[i], sum = shown.reduce(function(s,n){ return s+S.A.series[n][i]; },0);
+      tip.innerHTML = '<b>'+sum+' ads</b><span class="v6-mini">'+bk.lab+(V6.nr.period==='90'?' (week)':'')+'</span>'+shown.map(function(n){ return '<div><i style="background:'+NCOL[n]+'"></i>'+nicheLabel(n)+'<span>'+S.A.series[n][i]+'</span></div>'; }).join('');
+      tip.style.display = 'block'; var left = px/S.w*r.width; tip.style.left = Math.min(r.width-170, Math.max(0, left+14))+'px'; tip.style.top = '10px';
+    };
+    hit.onmouseleave = function(){ cross.style.display='none'; dots.innerHTML=''; tip.style.display='none'; };
+  };
+  function threeDChart(A){
+    var tops = A.tops, W = A.b.length, series = A.series, D = tops.length;
     var max = Math.max.apply(null, tops.map(function(n){ return Math.max.apply(null, series[n]); }).concat([1]));
-    var w = 640, h = 220, pl = 34, pb = 26, pt = 10, pr = 10, cw = w-pl-pr, ch = h-pt-pb;
-    var x = function(i){ return pl + i*(cw/(W-1)); }, y = function(v){ return pt + ch - v/max*ch; };
-    var grid = ''; for (var t=0;t<=4;t++){ var v = Math.round(max*t/4), yy = y(v); grid += '<line x1="'+pl+'" x2="'+(w-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="rgba(255,255,255,.07)"/><text x="'+(pl-6)+'" y="'+(yy+3)+'" text-anchor="end" font-size="9" fill="#7f8ba3">'+v+'</text>'; }
-    var xl = weeks.map(function(wk,i){ return i%2 ? '' : '<text x="'+x(i)+'" y="'+(h-8)+'" text-anchor="middle" font-size="9" fill="#7f8ba3">'+(wk.to.getMonth()+1)+'/'+wk.to.getDate()+'</text>'; }).join('');
-    var lines = tops.map(function(n){ var c = NCOL[n], pts = series[n].map(function(v,i){ return x(i)+','+y(v); }).join(' ');
-      return '<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'+series[n].map(function(v,i){ return '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="2.6" fill="'+c+'"><title>'+nicheLabel(n)+': '+v+' ads (week to '+weeks[i].to.toLocaleDateString()+')</title></circle>'; }).join(''); }).join('');
-    var legend = tops.map(function(n){ return '<span class="v9-lg"><i style="background:'+NCOL[n]+'"></i>'+nicheLabel(n)+'</span>'; }).join('');
-    return '<svg viewBox="0 0 '+w+' '+h+'" class="v9-svg" role="img" aria-label="Ads saved per week by niche">'+grid+xl+lines+'</svg><div class="v9-legend">'+legend+'</div>';
+    var dx = 30, dy = 18, pl = 40, pb = 34, pt = 16 + (D-1)*dy, cw = 600, ch = 190, w = pl + cw + (D-1)*dx + 120, h = pt + ch + pb;
+    var x = function(i, d){ return pl + i*(cw/Math.max(1,W-1)) + d*dx; }, y = function(v, d){ return pt + ch - v/max*ch - d*dy; }, base = function(d){ return pt + ch - d*dy; };
+    var defs = '<defs>'+tops.map(function(n,k){ var c = NCOL[n]; return '<linearGradient id="v9g'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c+'" stop-opacity=".12"/></linearGradient>'; }).join('')+'</defs>';
+    var B = D-1, floor = '<polygon points="'+x(0,0)+','+base(0)+' '+x(W-1,0)+','+base(0)+' '+x(W-1,B)+','+base(B)+' '+x(0,B)+','+base(B)+'" fill="rgba(25,230,255,.05)" stroke="rgba(25,230,255,.22)"/>';
+    for (var i2=0;i2<W;i2++) floor += '<line x1="'+x(i2,0)+'" y1="'+base(0)+'" x2="'+x(i2,B)+'" y2="'+base(B)+'" stroke="rgba(255,255,255,.07)"/>';
+    for (var t=0;t<=4;t++){ var v = Math.round(max*t/4); floor += '<line x1="'+x(0,B)+'" x2="'+x(W-1,B)+'" y1="'+y(v,B)+'" y2="'+y(v,B)+'" stroke="rgba(255,255,255,.06)"/><text x="'+(x(0,0)-6)+'" y="'+(y(v,0)+3)+'" text-anchor="end" font-size="9" fill="#7f8ba3">'+v+'</text>'; }
+    var step = Math.ceil(W/10), xl = A.b.map(function(bk,i){ return (i%step && i!==W-1) ? '' : '<text x="'+x(i,0)+'" y="'+(base(0)+16)+'" text-anchor="middle" font-size="9" fill="#7f8ba3">'+bk.lab+'</text>'; }).join('');
+    var ribbons = '';
+    for (var k=0;k<D;k++) { var d = D-1-k, n = tops[k], c = NCOL[n], s = series[n];
+      var top = s.map(function(v,i){ return x(i,d)+','+y(v,d); }), back = s.map(function(v,i){ return (x(i,d)+dx*.55)+','+(y(v,d)-dy*.55); });
+      ribbons += '<g class="v9-rib"><polygon points="'+top.join(' ')+' '+back.slice().reverse().join(' ')+'" fill="'+c+'" fill-opacity=".35" stroke="'+c+'" stroke-opacity=".5" stroke-width=".6"/>'+
+        '<polygon points="'+top.join(' ')+' '+x(W-1,d)+','+base(d)+' '+x(0,d)+','+base(d)+'" fill="url(#v9g'+k+')"/><polyline points="'+top.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linejoin="round"/>'+
+        '<text x="'+(x(W-1,d)+dx*.55+8)+'" y="'+(y(s[W-1],d)-dy*.3)+'" font-size="11" font-weight="700" fill="'+c+'">'+nicheLabel(n)+'</text></g>'; }
+    return '<svg viewBox="0 0 '+w+' '+h+'" class="v9-svg v9-3d" role="img" aria-label="3D chart of ads by niche">'+defs+floor+xl+ribbons+'</svg>';
+  }
+  function activityChart(){
+    var A = actBuckets(); if (!A.tops.length) return '<div class="v6-mini">No dated ads in this period.</div>';
+    var P = V6.nr.period, unit = P==='90' ? 'week' : P==='365' ? 'month' : 'day';
+    var ctrl = '<div class="v9-actbar"><div class="v9-legend">'+A.tops.map(function(n){ return '<span class="v9-lg v6-click'+(V6.nr.hide[n]?' off':'')+'" onclick="V6.nr.hide[\''+n+'\']=!V6.nr.hide[\''+n+'\'];V6.renderNiche9()"><i style="background:'+NCOL[n]+'"></i>'+nicheLabel(n)+'</span>'; }).join('')+'</div>'+
+      '<div class="v9-tabs">'+[['7','7D'],['30','30D'],['90','90D'],['365','1Y']].map(function(x){ return '<button class="'+(P===x[0]?'on':'')+'" onclick="V6.nrSet(\'period\',\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>'+
+      '<div class="v9-tabs">'+[['smooth','〰 Smooth'],['3d','🧊 3D']].map(function(x){ return '<button class="'+(V6.nr.view===x[0]?'on':'')+'" onclick="V6.nrSet(\'view\',\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div></div>';
+    var chart = V6.nr.view==='3d' ? threeDChart(A) : smoothChart(A);
+    var N = A.b.length, all = NICHE_TYPES.filter(function(n){ return A.tot(n)>0; }).sort(function(a,b){ return A.tot(b)-A.tot(a); });
+    var rows = all.map(function(n){
+      var s = A.series[n], tw = s[N-1], lw = s[N-2]||0, ch2 = lw ? Math.round((tw-lw)/lw*100) : (tw?100:0), smx = Math.max.apply(null, s.concat([1]));
+      var spark = '<svg viewBox="0 0 90 24" class="v9-spark"><polyline points="'+s.map(function(v,i){ return (i*90/Math.max(1,N-1)).toFixed(1)+','+(22-v/smx*20).toFixed(1); }).join(' ')+'" fill="none" stroke="'+NCOL[n]+'" stroke-width="1.8"/></svg>';
+      var arrow = tw>lw ? '<b style="color:#4ade80">▲ '+Math.abs(ch2)+'%</b>' : (tw<lw ? '<b style="color:#ff7a90">▼ '+Math.abs(ch2)+'%</b>' : '<b style="color:var(--t3)">— 0%</b>');
+      return '<div class="v9-arow v6-click" onclick="V6.bdNiche(\''+n+'\')"><span class="v9-sn"><i style="background:'+NCOL[n]+'"></i>'+nicheLabel(n)+'</span><span>'+A.tot(n)+'</span><span>'+tw+'</span><span>'+lw+'</span><span>'+arrow+'</span>'+spark+'</div>';
+    }).join('');
+    return ctrl+chart+'<div class="v9-ahead"><span>Niche</span><span>Total</span>'+(unit==='day' ? '<span>Today</span><span>Yesterday</span>' : '<span>This '+unit+'</span><span>Last '+unit+'</span>')+'<span>Change</span><span>Trend</span></div>'+rows;
   }
   /* our real store sales (from CSV) */
   async function loadSales(){ try { var r = await api('/api/store-sales'); V6.nr.sales = r.items||[]; } catch(e){ V6.nr.sales = []; } renderNiche9(); }
@@ -4248,20 +4384,21 @@ function toggleTheme(){
         '<span>'+o.n+'</span><span>'+o.w+'</span><span>'+Math.round(o.wr*100)+'%</span><span>'+o.med+'d</span><span>'+(o.rise>1.4?'<span class="v7-up">📈 ×'+o.rise.toFixed(1)+'</span>':'—')+'</span></div>';
     }).join('') : '<div class="v6-mini" style="padding:10px">'+(V6.nr.by==='kw' ? 'No search keywords yet — collect ads with the updated extension (v5.4) and they appear here.' : 'No ads yet.')+'</div>';
     var ph = phraseStats();
-    var riseHTML = ph.rising.length ? ph.rising.map(function(x){ return '<span class="v6-chip v6-click" onclick="V6.searchWord(\''+jsq(x.p)+'\')">📈 '+esc(x.p)+' <i>×'+x.s.toFixed(1)+' · '+x.n+' new</i></span>'; }).join('') : '<span class="v6-mini">Not enough new ads in the last 14 days.</span>';
-    var topHTML = ph.top.map(function(p){ return '<span class="v6-chip v6-click" onclick="V6.searchWord(\''+jsq(p)+'\')">'+esc(p)+' <i>'+ph.all[p]+'</i></span>'; }).join('') || '<span class="v6-mini">No phrases yet.</span>';
+    var riseHTML = ph.rising.length ? ph.rising.map(function(x){ return '<span class="v6-chip v6-click" title="Used by '+x.n+' different stores in the last 14 days" onclick="V6.searchWord(\''+jsq(x.p)+'\')">📈 '+esc(x.p)+' <i>×'+x.s.toFixed(1)+' · '+x.n+' stores</i></span>'; }).join('') : '<span class="v6-mini">No design phrase is rising across 2+ stores in the last 14 days yet.</span>';
+    var topHTML = ph.top.map(function(p){ return '<span class="v6-chip v6-click" title="Used by '+ph.all[p]+' different stores" onclick="V6.searchWord(\''+jsq(p)+'\')">'+esc(p)+' <i>'+ph.all[p]+' stores</i></span>'; }).join('') || '<span class="v6-mini">No phrases yet.</span>';
     el.innerHTML =
       '<div class="v9-note">ℹ️ Everything on this page is built from the <b>'+ads.length.toLocaleString()+' ads AdRadar collected</b> from your own searches — a sample, not the whole Meta market. Ad activity is <b>not</b> proof of sales; only the “Our store sales” box shows real sales.</div>'+
       '<div class="ana-card"><div class="ana-title">🏆 Niche ranking<span class="v6-tot">score = win rate 40% · running days 30% · size 20% · rising 10%</span></div>'+
         '<div class="v6-seg" style="margin-bottom:10px"><span class="v6-lbl">Group by</span><button class="v6-sb'+(V6.nr.by==='type'?' on':'')+'" onclick="V6.nrSet(\'by\',\'type\')">Niche type</button><button class="v6-sb'+(V6.nr.by==='kw'?' on':'')+'" onclick="V6.nrSet(\'by\',\'kw\')">🔑 Search keyword ('+kwCount+' ads)</button></div>'+
         '<div class="v9-head"><span>#</span><span>Niche</span><span>Score</span><span></span><span>Ads</span><span>Winning</span><span>Win %</span><span>Median days</span><span>Rising</span></div>'+rankHTML+'</div>'+
-      '<div class="v6-grid2" style="margin-top:16px">'+
-        '<div class="ana-card"><div class="ana-title">🔥 Trending phrases (last 14 days)</div><div class="v6-wrap">'+riseHTML+'</div>'+
-          '<div class="ana-title" style="margin-top:14px">💬 Most used phrases</div><div class="v6-wrap">'+topHTML+'</div>'+
-          '<div class="v6-mini" style="margin-top:10px">From the ad text we collected. Search volume is <b>not shown</b> — it needs Google Trends / Keyword Planner access. Slogans printed on the images need the AI step.</div></div>'+
-        '<div class="ana-card"><div class="ana-title">📊 Ad activity by niche — ads saved per week</div>'+activityChart()+'<div class="v9-tag">Ad activity · NOT sales</div></div>'+
+      '<div style="margin-top:16px">'+
+        '<div class="ana-card"><div class="ana-title">🎨 Trending design phrases (last 14 days)</div><div class="v6-wrap">'+riseHTML+'</div>'+
+          '<div class="ana-title" style="margin-top:14px">🎨 Most used design phrases</div><div class="v6-wrap">'+topHTML+'</div>'+
+          '<div class="v6-mini" style="margin-top:10px">Only phrases with a design word (niche, people, animals, holidays, hobbies, style) are shown. Sales words (deal, stock, shipping…) and Ad Library labels (impressions, EU transparency…) are removed. Numbers = how many <b>different stores</b> use the phrase. Search volume is <b>not shown</b> — it needs Google Trends / Keyword Planner access. Slogans printed on the images need the AI step.</div></div>'+
       '</div>'+
+      '<div class="ana-card" style="margin-top:16px"><div class="ana-title">📊 Ad activity by niche<span class="v9-tag" style="margin:0 0 0 auto">Ad activity · NOT sales</span></div>'+activityChart()+'</div>'+
       '<div class="ana-card" style="margin-top:16px"><div class="ana-title">💰 Our store sales — real data</div>'+salesBlock()+'</div>';
+    try { V6.bindAct(); } catch(e){}
   }
   V6.renderNiche9 = renderNiche9;
   var _rc9 = renderCurrent;
