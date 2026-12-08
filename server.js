@@ -1271,7 +1271,7 @@ app.get('/api/blacklist', authMiddleware, async (req, res) => {
 });
 app.post('/api/blacklist', authMiddleware, async (req, res) => {
   try {
-    const kind = req.body?.kind === 'page' ? 'page' : 'keyword';
+    const kind = ['page', 'ad'].includes(req.body?.kind) ? req.body.kind : 'keyword';
     const value = String(req.body?.value || '').trim().slice(0, 120);
     if (!value) return res.status(400).json({ error: 'Value required' });
     const r = await queryWithRetry('INSERT INTO blacklist (kind, value) VALUES ($1,$2) RETURNING *', [kind, value]);
