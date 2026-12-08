@@ -888,6 +888,38 @@ body.neon .v8-newbar{background-color:rgba(6,14,34,.72)}
 .v6-kcard.v8-drag{opacity:.45}
 .v6-kcard[draggable=true]{cursor:grab}
 .v8-more{grid-column:1/-1;text-align:center;padding:18px;color:var(--t3);font-size:12px}
+
+/* ═══ v9: Niche Research ═══ */
+.v9-note{font-size:12px;color:var(--t2);background:rgba(34,197,94,.07);border:1px solid rgba(74,222,128,.28);border-radius:12px;padding:10px 14px;margin-bottom:16px;line-height:1.6}
+.v9-head,.v9-row{display:grid;grid-template-columns:26px minmax(120px,1.4fr) 1fr 40px 56px 64px 56px 86px 84px;gap:8px;align-items:center}
+.v9-head{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:0 8px 6px;border-bottom:1px solid var(--b1);margin-bottom:4px}
+.v9-row{padding:7px 8px;border-radius:10px;font-size:12px;color:var(--t2)}
+.v9-row:hover{background:rgba(255,255,255,.04)}
+.v9-row:nth-child(-n+3) .v7-rk{color:#4ade80}
+.v9-sc{font:700 12px 'Space Mono',monospace,'Noto Color Emoji';color:var(--tx)}
+.v9-dot,.v9-sn i,.v9-lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:middle}
+.v9-svg{width:100%;height:auto;display:block}
+.v9-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.v9-lg{font-size:11px;color:var(--t2)}
+.v9-tag{display:inline-block;margin-top:10px;font:700 10px 'Space Mono',monospace,'Noto Color Emoji';letter-spacing:.06em;color:#fbbf24;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.08);padding:3px 9px;border-radius:20px}
+.v9-sales{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.v9-srow{display:grid;grid-template-columns:120px 1fr 70px 80px minmax(100px,1fr);gap:10px;align-items:center;font-size:12px;color:var(--t2);padding:5px 4px}
+.v9-srow b{color:var(--tx);font-family:'Space Mono',monospace,'Noto Color Emoji';font-size:12px}
+.v9-sn{color:var(--tx);font-weight:600}
+.v9-map{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--s2);border:1px solid var(--b1);border-radius:12px;padding:12px;margin-top:8px;font-size:12px;color:var(--t2)}
+.v9-map label{display:flex;flex-direction:column;gap:4px;font-size:11px}
+.v9-map select{background:var(--s1);border:1px solid var(--b1);color:var(--tx);border-radius:8px;padding:6px 8px}
+@media (max-width:900px){.v9-head{display:none}.v9-row{grid-template-columns:22px 1fr 40px 50px 56px}.v9-row>.v7-bar,.v9-row>span:nth-child(8),.v9-row>span:nth-child(9),.v9-row>span:nth-child(6){display:none}.v9-srow{grid-template-columns:100px 1fr 60px}}
+
+/* v9.1: no blurry text when hovering cards (no 3D tilt) + Hot Picks menu removed (same as PHASE items) */
+body.neon .ad-card:hover{transform:translateY(-4px)}
+.ad-card{backface-visibility:hidden;-webkit-font-smoothing:antialiased}
+.sb-item[data-page="hotpicks"]{display:none!important}
+
+/* ═══ v10: Testing page ═══ */
+.v10-note{font-size:12px;color:var(--t2);background:rgba(148,163,184,.08);border:1px dashed rgba(148,163,184,.4);border-radius:12px;padding:10px 14px;margin-bottom:14px;line-height:1.6}
+.sb-item .v10-cnt{background:rgba(148,163,184,.15);color:#cbd5e1}
+#testing-grid .ad-card{border-style:dashed}
 </style>
 </head>
 <body>
@@ -937,6 +969,7 @@ body.neon .v8-newbar{background-color:rgba(6,14,34,.72)}
   <div class="sb-item on" data-page="dashboard" onclick="nav(this)"><span class="ico">📊</span>Dashboard<span class="sb-cnt" id="sb-total">0</span></div>
   <div class="sb-item" data-page="search" onclick="nav(this)"><span class="ico">🔍</span>Search</div>
   <div class="sb-item" data-page="totalads" onclick="nav(this)"><span class="ico">📋</span>Total Ads<span class="sb-cnt" id="sb-ads">0</span></div>
+  <div class="sb-item" data-page="testing" onclick="nav(this)"><span class="ico">🧪</span>Testing Ads<span class="sb-cnt v10-cnt" id="sb-testing">0</span></div>
   <div class="sb-item" data-page="hotpicks" onclick="nav(this)"><span class="ico">🔥</span>Hot Picks<span class="sb-cnt" id="sb-hot" style="background:rgba(239,68,68,.15);color:#ef4444">0</span></div>
 
   <div class="sb-sec">Phase</div>
@@ -952,15 +985,13 @@ body.neon .v8-newbar{background-color:rgba(6,14,34,.72)}
   <div class="sb-item" data-model="POD" onclick="sbFilterModel('POD',this)"><span class="ico">🎁</span>POD<span class="sb-cnt" id="sbm-POD">0</span></div>
   <div class="sb-item" data-model="Dropship" onclick="sbFilterModel('Dropship',this)"><span class="ico">📦</span>Dropship<span class="sb-cnt" id="sbm-Dropship">0</span></div>
   <div class="sb-item" data-model="Jewelry" onclick="sbFilterModel('Jewelry',this)"><span class="ico">💎</span>Jewelry<span class="sb-cnt" id="sbm-Jewelry">0</span></div>
-  <div class="sb-item" data-model="Digital" onclick="sbFilterModel('Digital',this)"><span class="ico">⚡</span>Digital<span class="sb-cnt" id="sbm-Digital">0</span></div>
-  <div class="sb-item" data-model="Amazon" onclick="sbFilterModel('Amazon',this)"><span class="ico">🛒</span>Amazon<span class="sb-cnt" id="sbm-Amazon">0</span></div>
-  <div class="sb-item" data-model="Sub Box" onclick="sbFilterModel('Sub Box',this)"><span class="ico">📬</span>Sub Box<span class="sb-cnt" id="sbm-SubBox">0</span></div>
 
   <div class="sb-sec">Folders</div>
   <div class="sb-item" data-page="moodboard" onclick="nav(this)"><span class="ico">📌</span>Mood Boards</div>
   <div class="sb-item" data-page="workboard" onclick="nav(this)"><span class="ico">🛠</span>Work Board</div>
 
   <div class="sb-sec">Tools</div>
+  <div class="sb-item" data-page="niche" onclick="nav(this)"><span class="ico">🎯</span>Niche Research</div>
   <div class="sb-item" data-page="insights" onclick="nav(this)"><span class="ico">📈</span>Insights</div>
   <div class="sb-item" data-page="trends" onclick="nav(this)"><span class="ico">🎨</span>Design Trends</div>
   <div class="sb-item" data-page="competitors" onclick="nav(this)"><span class="ico">🏪</span>Competitors</div>
@@ -1258,6 +1289,10 @@ body.neon .v8-newbar{background-color:rgba(6,14,34,.72)}
 
     <!-- ── v6: INSIGHTS ── -->
     <div class="page" id="page-insights"><div id="v6-ins"></div></div>
+    <!-- ── v10: TESTING ADS (separate) ── -->
+    <div class="page" id="page-testing"><div id="v10-testing"></div></div>
+    <!-- ── v9: NICHE RESEARCH ── -->
+    <div class="page" id="page-niche"><div id="v9-niche"></div></div>
     <!-- ── v7: DESIGN TRENDS ── -->
     <div class="page" id="page-trends"><div id="v7-trends"></div></div>
     <!-- ── v6: COMPETITORS ── -->
@@ -3103,6 +3138,7 @@ function toggleTheme(){
   function isBlack(a){
     for (var i=0;i<V6.black.length;i++){
       var b = V6.black[i], v = (b.value||'').toLowerCase(); if (!v) continue;
+      if (b.kind==='ad' && String(a.id).toLowerCase()===v) return true;
       if (b.kind==='page' && (a.pageName||'').toLowerCase()===v) return true;
       if (b.kind==='keyword' && (((a.adText||'')+' '+(a.pageName||'')+' '+(a.title||'')).toLowerCase().indexOf(v)>=0)) return true;
     }
@@ -3165,7 +3201,7 @@ function toggleTheme(){
     var sec = document.createElement('div'); sec.className='v6-work';
     sec.innerHTML =
       '<div class="adv-section-title">🛠 My Work</div><div class="v6-strow">'+st+'</div>'+
-      '<div class="v6-row"><input id="v6-board" list="v6-boards" placeholder="📌 Mood board name (e.g. Dog Mom)" value="'+esc(m.board||'')+'"><datalist id="v6-boards">'+dl+'</datalist>'+
+      '<div class="v6-row"><input id="v6-board" list="v6-boards" placeholder="📌 Mood board name (e.g. Dog Mom) — press Enter or Save" value="'+esc(m.board||'')+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();V6.setMeta(\''+id+'\',{board:this.value})}"><datalist id="v6-boards">'+dl+'</datalist>'+
       '<button class="adv-tag-add" onclick="V6.setMeta(\''+id+'\',{board:document.getElementById(\'v6-board\').value})">Save</button></div>'+
       '<textarea id="v6-note" rows="3" placeholder="📝 Note — e.g. make this in black + gold, 3 colours">'+esc(m.note||'')+'</textarea>'+
       '<div class="v6-row" style="justify-content:space-between"><span class="v6-mini">'+(m.updated_by?('Last edit: '+esc(m.updated_by)+' · '+new Date(m.updated_at).toLocaleString()):'')+'</span>'+
@@ -3173,7 +3209,7 @@ function toggleTheme(){
       '<div class="adv-section-title">💬 Comments</div><div id="v6-cmts" class="v6-cmts"><div class="v6-mini">Loading…</div></div>'+
       '<div class="v6-row"><input id="v6-cin" placeholder="Write a comment for your partner…" onkeydown="if(event.key===\'Enter\')V6.addCmt(\''+id+'\')"><button class="adv-tag-add" onclick="V6.addCmt(\''+id+'\')">Send</button></div>'+
       '<div class="v6-row" style="margin-top:6px"><button class="v6-link" onclick="V6.addBlack(\'page\',\''+jsq(a.pageName||'')+'\')">🚫 Hide all ads from “'+esc(a.pageName||'this page')+'”</button></div>'+
-      '<div class="v6-mini" style="margin-top:6px">⌨ Keys: ← → next ad · F favorite · Esc close</div>';
+      '<div class="v6-mini" style="margin-top:6px">⌨ Keys: ← → next ad · Esc close</div>';
     var first = box.querySelector('.adv-section-title');
     if (first) box.insertBefore(sec, first); else box.appendChild(sec);
     sec.style.marginBottom = '14px';
@@ -3218,6 +3254,8 @@ function toggleTheme(){
     } catch(e){ say(e.message,'err'); }
   };
   V6.delBlack = async function(bid){
+    var bb = V6.black.filter(function(b){ return b.id===bid; })[0];
+    if (bb && bb.kind==='ad') { try { var L = getBlockedIds().filter(function(x){ return String(x)!==String(bb.value); }); localStorage.setItem('adradar_blocked', JSON.stringify(L)); } catch(e){} }
     try { await api('/api/blacklist/'+bid, { method:'DELETE' }); V6.black = V6.black.filter(function(b){ return b.id!==bid; }); renderBlackPanel(); say('Removed — refreshing ads…','ok'); try{ loadFromDB(true); }catch(e){} }
     catch(e){ say(e.message,'err'); }
   };
@@ -3227,9 +3265,9 @@ function toggleTheme(){
     if (!p){ p = document.createElement('div'); p.id='v6-black'; p.className='profile-card v6-panel'; card.parentNode.insertBefore(p, card.nextSibling); }
     p.innerHTML = '<div class="v6-h">👤 Your name (shown on comments)</div>'+
       '<div class="v6-row"><input id="v6-name" placeholder="e.g. Urmi / Plabon" value="'+esc(myName())+'"><button class="adv-tag-add" onclick="localStorage.setItem(\'adradar_name\',document.getElementById(\'v6-name\').value.trim());toast(\'Name saved ✓\',\'ok\')">Save</button></div>'+
-      '<div class="v6-h" style="margin-top:16px">🚫 Hidden pages & words</div>'+
+      '<div class="v6-mini" style="margin-top:10px">🔞 '+(V6.hiddenAdult||0)+' ads with 18+ / romance-story content are hidden automatically.</div>'+'<div class="v6-h" style="margin-top:16px">🚫 Hidden pages & words</div>'+
       '<div class="v6-row"><select id="v6-bk"><option value="keyword">Word</option><option value="page">Page name</option></select><input id="v6-bv" placeholder="e.g. crypto"><button class="adv-tag-add" onclick="V6.addBlack(document.getElementById(\'v6-bk\').value,document.getElementById(\'v6-bv\').value)">+ Hide</button></div>'+
-      (V6.black.length ? V6.black.map(function(b){ return '<span class="v6-chip">'+(b.kind==='page'?'📄 ':'🔤 ')+esc(b.value)+'<span class="v6-x" onclick="V6.delBlack('+b.id+')">✕</span></span>'; }).join('') : '<div class="v6-mini">Nothing hidden.</div>');
+      (V6.black.length ? V6.black.map(function(b){ return '<span class="v6-chip">'+(b.kind==='page'?'📄 ':b.kind==='ad'?'🖼 Ad ':'🔤 ')+esc(b.kind==='ad'?((adById(b.value)||{}).pageName||b.value):b.value)+'<span class="v6-x" onclick="V6.delBlack('+b.id+')">✕</span></span>'; }).join('') : '<div class="v6-mini">Nothing hidden.</div>');
   }
 
   /* ── saved searches on the Search page ── */
@@ -3816,7 +3854,9 @@ function toggleTheme(){
     /\b(?:Active|Inactive)\b(?=\s*Library ID)/gi, /Library ID:?\s*\d+/gi, /Started running on\s+[A-Za-z]+\s+\d{1,2},?\s*\d{4}/gi,
     /Total active time\s*[\d\s\w]*?(?=\s[A-Z]|$)/g, /\bPlatforms?\b/g, /Open Drop-?down/gi, /This ad has multiple versions/gi,
     /See (?:ad|summary) details/gi, /\d+\s+ads?\s+use(?:s)?\s+this creative and text\.?/gi, /\bSponsored\b/g,
-    /\bFilters?\b(?=\s*Sort|\s*$)/g, /\bSort by\b/gi, /\bSort\b(?=\s*[A-Z~])/g, /\bSee ad details\b/gi
+    /\bFilters?\b(?=\s*Sort|\s*$)/g, /\bSort by\b/gi, /\bSort\b(?=\s*[A-Z~])/g, /\bSee ad details\b/gi,
+    /A restriction period is in effect[^.]*\.?/gi, /Active status:?\s*(?:Active|Inactive|All)?\s*(?:ads)?/gi, /\bSave search\b/gi,
+    /\bRemove\s*Alerts?\b/gi, /\bAlerts?\b(?=\s*A restriction|\s*$)/g, /\bClear all\b/gi, /\b(?:Ad category|Media type|Impressions by date)\b:?/gi, /^\s*Sort\b/i
   ];
   function cleanText(t){
     t = String(t||''); if (!t) return '';
@@ -4012,6 +4052,7 @@ function toggleTheme(){
   /* ── 9. faster big grids: show 120 cards first, load more while scrolling ── */
   var _rg8 = renderGrid;
   renderGrid = function(cid, list, mode, selectable){
+    if (Array.isArray(list)) { list.forEach(safeAd); list = list.filter(function(a){ return !isBlockedContent(a); }); arguments[1] = list; }
     if (!Array.isArray(list) || list.length <= 160 || mode==='list') return _rg8.apply(this, arguments);
     var r = _rg8.call(this, cid, list.slice(0, 120), mode, selectable);
     var el = document.getElementById(cid); if (!el) return r;
@@ -4042,6 +4083,293 @@ function toggleTheme(){
     addBulkMenu(); renderViews();
   })();
 
+
+  /* ═══ v8.1: everyone sees the same ads ═══
+     1) the list is refreshed from the server every time (ads deleted / restored by your partner update on your screen too)
+     2) "Block" is saved on the server, so a blocked ad is hidden for both of you (old browser-only blocks are moved to the server once) */
+  loadFromDB = async function(silent){
+    if (!silent) setApiSt('connecting','Loading synced ads...');
+    try {
+      var r = await fetch(window.location.origin+'/api/ads/db?status=all&limit=200', { headers: { 'Authorization':'Bearer '+getAuthToken() } });
+      var d = await r.json(); if (d.error) throw new Error(d.error);
+      var list = d.ads||[], blocked = new Set(getBlockedIds()), before = new Set(ads.map(function(a){ return a.id; }));
+      var demo = ads.filter(function(a){ return String(a.id).indexOf('demo_')===0; });
+      var fresh = list.filter(function(a){ return !blocked.has(a.id); });
+      var added = fresh.filter(function(a){ return !before.has(a.id); }).length;
+      var removed = ads.filter(function(a){ return String(a.id).indexOf('demo_')!==0; }).length - (fresh.length - added);
+      ads = demo.concat(fresh);
+      setApiSt('ok','Connected · '+ads.length+' ads');
+      updateAll();
+      if (!silent) toast(list.length+' synced ads loaded!','ok');
+      else if (added>0 && before.size) toast(added+' new ad'+(added>1?'s':'')+' synced','ok');
+      else if (removed>0 && before.size) toast(removed+' ad'+(removed>1?'s':'')+' removed by your partner','ok');
+    } catch(e) { if (!silent) { setApiSt('err','Error'); toast(String(e.message).slice(0,60),'err'); } }
+  };
+  var _blockAd = blockAd;
+  blockAd = function(id){
+    _blockAd.apply(this, arguments);
+    api('/api/blacklist', { method:'POST', body:{ kind:'ad', value:String(id) } }).then(function(r){ V6.black.unshift(r); renderBlackPanel(); }).catch(function(){});
+  };
+  V6.migrateBlocks = async function(){
+    try {
+      if (localStorage.getItem('adradar_blocked_moved')==='1') return;
+      var ids = getBlockedIds(); if (!V6.loaded) return;
+      var have = new Set(V6.black.filter(function(b){ return b.kind==='ad'; }).map(function(b){ return String(b.value); }));
+      for (var i=0;i<ids.length;i++) if (!have.has(String(ids[i]))) { try { var r = await api('/api/blacklist', { method:'POST', body:{ kind:'ad', value:String(ids[i]) } }); V6.black.unshift(r); } catch(e){} }
+      localStorage.setItem('adradar_blocked_moved','1');
+      if (ids.length) { renderBlackPanel(); say(ids.length+' blocked ads are now hidden for your partner too','ok'); }
+    } catch(e){}
+  };
+  setTimeout(function(){ var t = setInterval(function(){ if (V6.loaded) { clearInterval(t); V6.migrateBlocks(); } }, 2000); }, 3000);
+
+
+  /* ═══════════ v9: NICHE RESEARCH — ranking, trending phrases, ad-activity chart, our real store sales ═══════════
+     Honest labels everywhere: ad data = what AdRadar collected (a sample), never sales. Store sales = real, from our own CSV. */
+  var NICHE_TYPES = ['Profession','Pet','Family','Sports','Holiday','Funny','Gift','General'];
+  var NCOL = { Profession:'#38bdf8', Pet:'#f59e0b', Family:'#f472b6', Sports:'#22c55e', Holiday:'#ef4444', Funny:'#facc15', Gift:'#a78bfa', General:'#64748b' };
+  function nicheLabel(n){ return n==='General' ? 'Other' : n; }
+  V6.nr = { by:'type', sales:null };
+  V6.nrSet = function(k,v){ V6.nr[k] = v; renderNiche9(); };
+  function median(arr){ if (!arr.length) return 0; var s = arr.slice().sort(function(a,b){ return a-b; }), m = Math.floor(s.length/2); return s.length%2 ? s[m] : Math.round((s[m-1]+s[m])/2); }
+  function groupKey(a){ return V6.nr.by==='kw' ? (a.searchKeyword||null) : nicheOf(a); }
+  function rankRows(){
+    var now = Date.now(), day = 864e5, g = {}, n7tot = 0;
+    ads.forEach(function(a){ var d = dateOf(a); if (d && now-d < 7*day) n7tot++; });
+    var nOld = Math.max(1, ads.length - n7tot);
+    ads.forEach(function(a){
+      var k = groupKey(a); if (!k) return;
+      var o = g[k] = g[k] || { k:k, n:0, w:0, days:[], n7:0, old:0 };
+      o.n++; if (WINNING.indexOf(a.phase)>=0) o.w++; o.days.push(a.runningDays||0);
+      var d = dateOf(a); if (d && now-d < 7*day) o.n7++; else o.old++;
+    });
+    var list = Object.keys(g).map(function(k){ return g[k]; }), maxN = Math.max.apply(null, list.map(function(o){ return o.n; }).concat([1]));
+    list.forEach(function(o){
+      o.wr = o.n ? o.w/o.n : 0; o.med = median(o.days);
+      o.rise = o.n7>=2 ? (o.n7/Math.max(1,n7tot))/((o.old||.5)/nOld) : 0;
+      o.score = Math.round(40*o.wr + 30*Math.min(o.med,180)/180 + 20*Math.log(1+o.n)/Math.log(1+maxN) + 10*Math.min(o.rise,3)/3);
+    });
+    return list.sort(function(a,b){ return b.score-a.score || b.n-a.n; });
+  }
+  /* trending 2–3 word phrases in ad copy */
+  function phrases(t){
+    var w = String(t||'').toLowerCase().replace(/https?:\/\/\S+/g,' ').replace(/[^a-z'\s]/g,' ').split(/\s+/).filter(Boolean), out = {};
+    for (var i=0;i<w.length;i++) for (var L=2;L<=3;L++) { var p = w.slice(i,i+L); if (p.length<L) continue;
+      if (STOP[p[0]] || STOP[p[L-1]] || p.some(function(x){ return x.length<2; })) continue; out[p.join(' ')] = 1; }
+    return Object.keys(out);
+  }
+  function phraseStats(){
+    var now = Date.now(), day = 864e5, all = {}, rec = {}, old = {}, nR = 0, pn = {};
+    ads.forEach(function(a){ pn[String(a.pageName||'').toLowerCase()] = 1; });
+    ads.forEach(function(a){ var d = dateOf(a), r = d && now-d < 14*day; if (r) nR++;
+      phrases(a.adText).forEach(function(p){ all[p] = (all[p]||0)+1; if (r) rec[p] = (rec[p]||0)+1; else old[p] = (old[p]||0)+1; }); });
+    var nO = Math.max(1, ads.length-nR);
+    var keys = Object.keys(all).filter(function(p){ return all[p]>=3 && !pn[p]; });
+    var top = keys.slice().sort(function(a,b){ return all[b]-all[a]; }).slice(0, 18);
+    var rising = keys.filter(function(p){ return (rec[p]||0)>=2; }).map(function(p){ return { p:p, n:rec[p], s:(rec[p]/Math.max(1,nR))/((old[p]||.5)/nO) }; })
+      .filter(function(x){ return x.s>1.5; }).sort(function(a,b){ return b.s-a.s; }).slice(0, 14);
+    return { top:top, all:all, rising:rising };
+  }
+  /* ad activity per niche type: ads saved per week (last 10 weeks) — SVG line chart */
+  function activityChart(){
+    var now = new Date(), day = 864e5, W = 10, weeks = [];
+    for (var i=W-1;i>=0;i--) weeks.push({ from:new Date(now-(i+1)*7*day), to:new Date(now-i*7*day) });
+    var series = {}; NICHE_TYPES.forEach(function(n){ series[n] = weeks.map(function(){ return 0; }); });
+    ads.forEach(function(a){ var d = dateOf(a); if (!d) return; for (var j=0;j<W;j++) if (d>=weeks[j].from && d<weeks[j].to) { series[nicheOf(a)][j]++; break; } });
+    var tops = NICHE_TYPES.filter(function(n){ return n!=='General'; }).sort(function(a,b){ return series[b].reduce(function(s,x){return s+x;},0)-series[a].reduce(function(s,x){return s+x;},0); }).slice(0,5);
+    var max = Math.max.apply(null, tops.map(function(n){ return Math.max.apply(null, series[n]); }).concat([1]));
+    var w = 640, h = 220, pl = 34, pb = 26, pt = 10, pr = 10, cw = w-pl-pr, ch = h-pt-pb;
+    var x = function(i){ return pl + i*(cw/(W-1)); }, y = function(v){ return pt + ch - v/max*ch; };
+    var grid = ''; for (var t=0;t<=4;t++){ var v = Math.round(max*t/4), yy = y(v); grid += '<line x1="'+pl+'" x2="'+(w-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="rgba(255,255,255,.07)"/><text x="'+(pl-6)+'" y="'+(yy+3)+'" text-anchor="end" font-size="9" fill="#7f8ba3">'+v+'</text>'; }
+    var xl = weeks.map(function(wk,i){ return i%2 ? '' : '<text x="'+x(i)+'" y="'+(h-8)+'" text-anchor="middle" font-size="9" fill="#7f8ba3">'+(wk.to.getMonth()+1)+'/'+wk.to.getDate()+'</text>'; }).join('');
+    var lines = tops.map(function(n){ var c = NCOL[n], pts = series[n].map(function(v,i){ return x(i)+','+y(v); }).join(' ');
+      return '<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'+series[n].map(function(v,i){ return '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="2.6" fill="'+c+'"><title>'+nicheLabel(n)+': '+v+' ads (week to '+weeks[i].to.toLocaleDateString()+')</title></circle>'; }).join(''); }).join('');
+    var legend = tops.map(function(n){ return '<span class="v9-lg"><i style="background:'+NCOL[n]+'"></i>'+nicheLabel(n)+'</span>'; }).join('');
+    return '<svg viewBox="0 0 '+w+' '+h+'" class="v9-svg" role="img" aria-label="Ads saved per week by niche">'+grid+xl+lines+'</svg><div class="v9-legend">'+legend+'</div>';
+  }
+  /* our real store sales (from CSV) */
+  async function loadSales(){ try { var r = await api('/api/store-sales'); V6.nr.sales = r.items||[]; } catch(e){ V6.nr.sales = []; } renderNiche9(); }
+  function salesBlock(){
+    var S = V6.nr.sales;
+    var imp = '<div class="v6-row"><button class="v6-sb v6-exp" style="margin-left:0" onclick="V6.salesPick()">⬆ Import orders CSV</button>'+(S && S.length ? '<button class="v6-sb" onclick="V6.salesClear()">🗑 Clear imported sales</button>' : '')+
+      '<span class="v6-mini">Export your orders from your store as CSV, then import it here. Only product name, date, quantity and amount are used.</span></div><div id="v9-map"></div>';
+    if (S===null) return imp+'<div class="v6-mini">Loading…</div>';
+    if (!S.length) return imp+'<div class="v6-mini" style="margin-top:6px">No store sales imported yet.</div>';
+    var by = {}, tot = { q:0, r:0 }, hasRev = false;
+    S.forEach(function(s){ var n = nicheOf({ adText:s.title, pageName:'', title:s.title }); var o = by[n] = by[n] || { q:0, r:0, items:{} }; var q = +s.qty||1, rv = s.revenue!=null ? +s.revenue : 0; if (s.revenue!=null) hasRev = true;
+      o.q += q; o.r += rv; tot.q += q; tot.r += rv; o.items[s.title] = (o.items[s.title]||0)+q; });
+    var rows = Object.keys(by).sort(function(a,b){ return by[b].q-by[a].q; }), mx = Math.max.apply(null, rows.map(function(k){ return by[k].q; }).concat([1]));
+    return imp + '<div class="v9-sales">'+rows.map(function(k){ var o = by[k], best = Object.keys(o.items).sort(function(a,b){ return o.items[b]-o.items[a]; })[0];
+      return '<div class="v9-srow"><span class="v9-sn"><i style="background:'+NCOL[k]+'"></i>'+nicheLabel(k)+'</span><div class="v7-bar"><i style="width:'+(o.q/mx*100)+'%;background:'+NCOL[k]+'"></i></div><b>'+o.q+' sold</b>'+(hasRev?'<span>$'+o.r.toFixed(2)+'</span>':'<span></span>')+'<span class="v7-p" title="Best seller">'+esc(best||'')+'</span></div>'; }).join('')+
+      '</div><div class="v6-mini" style="margin-top:8px">✅ Actual sales from <b>our own store</b>: '+S.length+' order lines, '+tot.q+' items'+(hasRev?', $'+tot.r.toFixed(2):'')+'. This is real data, not an estimate.</div>';
+  }
+  function parseCSV(text){
+    var rows = [], row = [], f = '', q = false;
+    for (var i=0;i<text.length;i++) { var c = text[i];
+      if (q) { if (c==='"') { if (text[i+1]==='"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c==='"') q = true; else if (c===',') { row.push(f); f = ''; } else if (c==='\n' || c==='\r') { if (c==='\r' && text[i+1]==='\n') i++; row.push(f); rows.push(row); row = []; f = ''; } else f += c; }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows.filter(function(r){ return r.some(function(x){ return String(x).trim(); }); });
+  }
+  function toISO(v){ v = String(v||'').trim(); if (!v) return ''; var iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(v); if (iso) return iso[1]+'-'+iso[2]+'-'+iso[3]; var d = new Date(v); if (isNaN(d)) { var m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/.exec(v); if (m) d = new Date((m[3].length===2?'20':'')+m[3], m[1]-1, m[2]); }
+    return isNaN(d) ? '' : d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  V6.salesPick = function(){
+    var i = document.createElement('input'); i.type = 'file'; i.accept = '.csv,text/csv';
+    i.onchange = async function(){ var f = i.files[0]; if (!f) return; var rows = parseCSV(await f.text()); if (rows.length < 2) { say('CSV looks empty','err'); return; }
+      V6.nr.csv = rows; var hd = rows[0].map(function(h){ return String(h).trim(); });
+      var guess = function(re){ for (var k=0;k<hd.length;k++) if (re.test(hd[k])) return k; return -1; };
+      var g = { title:guess(/product|item|title|lineitem.?name|name/i), date:guess(/date|created|paid/i), qty:guess(/qty|quantity/i), rev:guess(/total|revenue|amount|price|subtotal/i) };
+      var opt = function(sel){ return '<option value="-1">— none —</option>'+hd.map(function(h,k){ return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(h||('Column '+(k+1)))+'</option>'; }).join(''); };
+      document.getElementById('v9-map').innerHTML = '<div class="v9-map"><b>'+(rows.length-1)+' rows found.</b> Choose the columns:'+
+        '<label>Product name <select id="v9-c-title">'+opt(g.title)+'</select></label><label>Order date <select id="v9-c-date">'+opt(g.date)+'</select></label>'+
+        '<label>Quantity <select id="v9-c-qty">'+opt(g.qty)+'</select></label><label>Amount <select id="v9-c-rev">'+opt(g.rev)+'</select></label>'+
+        '<button class="v6-sb v6-exp" style="margin-left:0" onclick="V6.salesImport()">✓ Import (replaces old import)</button></div>';
+    };
+    i.click();
+  };
+  V6.salesImport = async function(){
+    var rows = V6.nr.csv||[], c = function(id){ return +document.getElementById(id).value; };
+    var ti = c('v9-c-title'), di = c('v9-c-date'), qi = c('v9-c-qty'), ri = c('v9-c-rev');
+    if (ti<0) { say('Choose the product name column','err'); return; }
+    var data = rows.slice(1).map(function(r){ return { title:r[ti], d:di>=0?toISO(r[di]):'', qty:qi>=0?r[qi]:1, revenue:ri>=0?String(r[ri]).replace(/[^0-9.\-]/g,''):null }; }).filter(function(x){ return String(x.title||'').trim(); });
+    try { for (var k=0;k<data.length;k+=400) { await api('/api/store-sales', { method:'POST', body:{ rows:data.slice(k,k+400), replace:k===0, last:k+400>=data.length } }); say('Importing… '+Math.min(k+400,data.length)+' / '+data.length,'ok'); }
+      V6.nr.csv = null; say('Imported '+data.length+' order lines ✓','ok'); loadSales(); }
+    catch(e){ say('Import failed: '+e.message,'err'); }
+  };
+  V6.salesClear = async function(){ if (!confirm('Remove the imported store sales? (Your ads are not touched)')) return; try { await api('/api/store-sales', { method:'DELETE' }); loadSales(); } catch(e){ say(e.message,'err'); } };
+
+  function renderNiche9(){
+    var el = document.getElementById('v9-niche'); if (!el) return;
+    if (V6.nr.sales===null && !V6.nr._loading) { V6.nr._loading = true; loadSales(); }
+    var rows = rankRows(), mx = rows.length ? rows[0].score : 1, kwCount = ads.filter(function(a){ return a.searchKeyword; }).length;
+    var rankHTML = rows.length ? rows.slice(0, 25).map(function(o,i){
+      var label = V6.nr.by==='kw' ? esc(o.k) : '<i class="v9-dot" style="background:'+NCOL[o.k]+'"></i>'+nicheLabel(o.k);
+      var click = V6.nr.by==='kw' ? 'V6.setFilt(\'kw\',\''+jsq(o.k)+'\');nav(document.querySelector(\'[data-page=totalads]\'))' : 'V6.bdNiche(\''+o.k+'\')';
+      return '<div class="v9-row v6-click" onclick="'+click+'"><span class="v7-rk">'+(i+1)+'</span><b class="v7-nm">'+label+'</b><div class="v7-bar"><i style="width:'+(o.score/mx*100)+'%"></i></div><span class="v9-sc">'+o.score+'</span>'+
+        '<span>'+o.n+'</span><span>'+o.w+'</span><span>'+Math.round(o.wr*100)+'%</span><span>'+o.med+'d</span><span>'+(o.rise>1.4?'<span class="v7-up">📈 ×'+o.rise.toFixed(1)+'</span>':'—')+'</span></div>';
+    }).join('') : '<div class="v6-mini" style="padding:10px">'+(V6.nr.by==='kw' ? 'No search keywords yet — collect ads with the updated extension (v5.4) and they appear here.' : 'No ads yet.')+'</div>';
+    var ph = phraseStats();
+    var riseHTML = ph.rising.length ? ph.rising.map(function(x){ return '<span class="v6-chip v6-click" onclick="V6.searchWord(\''+jsq(x.p)+'\')">📈 '+esc(x.p)+' <i>×'+x.s.toFixed(1)+' · '+x.n+' new</i></span>'; }).join('') : '<span class="v6-mini">Not enough new ads in the last 14 days.</span>';
+    var topHTML = ph.top.map(function(p){ return '<span class="v6-chip v6-click" onclick="V6.searchWord(\''+jsq(p)+'\')">'+esc(p)+' <i>'+ph.all[p]+'</i></span>'; }).join('') || '<span class="v6-mini">No phrases yet.</span>';
+    el.innerHTML =
+      '<div class="v9-note">ℹ️ Everything on this page is built from the <b>'+ads.length.toLocaleString()+' ads AdRadar collected</b> from your own searches — a sample, not the whole Meta market. Ad activity is <b>not</b> proof of sales; only the “Our store sales” box shows real sales.</div>'+
+      '<div class="ana-card"><div class="ana-title">🏆 Niche ranking<span class="v6-tot">score = win rate 40% · running days 30% · size 20% · rising 10%</span></div>'+
+        '<div class="v6-seg" style="margin-bottom:10px"><span class="v6-lbl">Group by</span><button class="v6-sb'+(V6.nr.by==='type'?' on':'')+'" onclick="V6.nrSet(\'by\',\'type\')">Niche type</button><button class="v6-sb'+(V6.nr.by==='kw'?' on':'')+'" onclick="V6.nrSet(\'by\',\'kw\')">🔑 Search keyword ('+kwCount+' ads)</button></div>'+
+        '<div class="v9-head"><span>#</span><span>Niche</span><span>Score</span><span></span><span>Ads</span><span>Winning</span><span>Win %</span><span>Median days</span><span>Rising</span></div>'+rankHTML+'</div>'+
+      '<div class="v6-grid2" style="margin-top:16px">'+
+        '<div class="ana-card"><div class="ana-title">🔥 Trending phrases (last 14 days)</div><div class="v6-wrap">'+riseHTML+'</div>'+
+          '<div class="ana-title" style="margin-top:14px">💬 Most used phrases</div><div class="v6-wrap">'+topHTML+'</div>'+
+          '<div class="v6-mini" style="margin-top:10px">From the ad text we collected. Search volume is <b>not shown</b> — it needs Google Trends / Keyword Planner access. Slogans printed on the images need the AI step.</div></div>'+
+        '<div class="ana-card"><div class="ana-title">📊 Ad activity by niche — ads saved per week</div>'+activityChart()+'<div class="v9-tag">Ad activity · NOT sales</div></div>'+
+      '</div>'+
+      '<div class="ana-card" style="margin-top:16px"><div class="ana-title">💰 Our store sales — real data</div>'+salesBlock()+'</div>';
+  }
+  V6.renderNiche9 = renderNiche9;
+  var _rc9 = renderCurrent;
+  renderCurrent = function(){ _rc9.apply(this, arguments); if (curPage()==='niche') renderNiche9(); };
+  Object.assign(pageTitles, { niche:'Niche Research' });
+
+  /* dashboard: link from the Niche Breakdown card */
+  var _ua9 = updateAll;
+  updateAll = function(){ var r = _ua9.apply(this, arguments);
+    try { var t = document.querySelector('#model-bars') && document.querySelector('#model-bars').parentNode.querySelector('.ana-title');
+      if (t && !t.querySelector('.v9-open')) t.insertAdjacentHTML('beforeend','<span class="v6-tot v6-click v9-open" onclick="nav(document.querySelector(\'[data-page=niche]\'))">Research →</span>'); } catch(e){}
+    return r; };
+
+  /* ── Task 03: Favorite option removed from the screen (saved favorites stay in the database, nothing deleted) ── */
+  (function(){ var st = document.createElement('style'); st.textContent = '[onclick*="toggleFav"],.star-btn,#favFilter,.sb-item[data-page="favorites"],.sb-item[data-model="Jewelry"],.sb-item[data-model="Dropship"]{display:none!important}'; document.head.appendChild(st); })();
+
+
+  /* ═══════════ v10: TESTING ADS — kept completely separate ═══════════
+     Testing ads live only in V6.testing and on the 🧪 Testing page. They are never in `ads`, so the Dashboard,
+     Total Ads, Niche Research, Trends, search and downloads never count them. When an ad grows to Validating
+     or higher, the next refresh moves it to the normal list automatically. */
+  V6.testing = []; V6.ts = { sort:'newest', q:'' };
+  var _lf10 = loadFromDB;
+  loadFromDB = async function(silent){
+    if (!silent) setApiSt('connecting','Loading synced ads...');
+    try {
+      var r = await fetch(window.location.origin+'/api/ads/db?status=all&limit=200', { headers: { 'Authorization':'Bearer '+getAuthToken() } });
+      var d = await r.json(); if (d.error) throw new Error(d.error);
+      var raw = d.ads||[], list = raw.map(safeAd).filter(function(a){ return !isBlockedContent(a); }), blocked = new Set(getBlockedIds()), before = new Set(ads.map(function(a){ return a.id; }));
+      V6.hiddenAdult = raw.length - list.length;
+      var demo = ads.filter(function(a){ return String(a.id).indexOf('demo_')===0; });
+      var fresh = list.filter(function(a){ return !blocked.has(a.id); });
+      var main = fresh.filter(function(a){ return a.phase!=='Testing'; });
+      V6.testing = fresh.filter(function(a){ return a.phase==='Testing'; });
+      var added = main.filter(function(a){ return !before.has(a.id); }).length;
+      var removed = ads.filter(function(a){ return String(a.id).indexOf('demo_')!==0; }).length - (main.length - added);
+      ads = demo.concat(main);
+      setApiSt('ok','Connected · '+ads.length+' ads');
+      updateAll();
+      if (!silent) toast(main.length+' synced ads loaded!','ok');
+      else if (added>0 && before.size) toast(added+' new ad'+(added>1?'s':'')+' synced','ok');
+      else if (removed>0 && before.size) toast(removed+' ad'+(removed>1?'s':'')+' removed by your partner','ok');
+    } catch(e) { if (!silent) { setApiSt('err','Error'); toast(String(e.message).slice(0,60),'err'); } }
+  };
+  function testingList(){
+    var T = V6.ts, l = V6.testing.filter(function(a){ return !isBlack(a); });
+    if (T.q) { var q = T.q.toLowerCase(); l = l.filter(function(a){ return ((a.pageName||'')+' '+(a.adText||'')+' '+(a.searchKeyword||'')+' '+(a.landingUrl||'')).toLowerCase().indexOf(q)>=0; }); }
+    l = l.slice();
+    if (T.sort==='newest') l.sort(function(a,b){ var x = dateOf(a), y = dateOf(b); return (y?y.getTime():0)-(x?x.getTime():0); });
+    else if (T.sort==='score') l.sort(function(a,b){ return (b.score||0)-(a.score||0); });
+    else l.sort(function(a,b){ return (b.runningDays||0)-(a.runningDays||0); });
+    return l;
+  }
+  V6.testingList = testingList;
+  V6.tsSet = function(k,v){ V6.ts[k] = v; renderTesting(); };
+  function renderTesting(){
+    var el = document.getElementById('v10-testing'); if (!el) return;
+    V6.testing.forEach(function(a){ if (a._v8c === undefined) { a._v8c = 1; a.adText = cleanText(a.adText); }
+      var x = V6.extra[a.id]; if (x) { if (x.search_keyword) a.searchKeyword = x.search_keyword; if (x.started_at) { a.startedAt = x.started_at; var dd = daysSince(x.started_at); if (dd!==null && a.isActive!==false) a.runningDays = dd; } } });
+    var l = testingList(), T = V6.ts;
+    if (!el.dataset.built) {
+      el.dataset.built = '1';
+      el.innerHTML = '<div class="v10-note">🧪 <b>Testing ads</b> = brand-new ads that advertisers are still testing. They are kept <b>completely separate</b>: not counted on the Dashboard, Total Ads, Niche Research, Trends, search or image downloads. When an ad grows to <b>Validating</b> or higher, it moves to Total Ads by itself.</div>'+
+        '<div class="v6-sortbar"><div class="v6-seg" id="v10-seg"><span class="v6-lbl">Sort</span>'+[['newest','🆕 Newest'],['days','⏳ Longest running'],['score','🏆 Score']].map(function(x){ return '<button class="v6-sb" data-s="'+x[0]+'" onclick="V6.tsSet(\'sort\',\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>'+
+        '<input class="filter-select" id="v10-q" style="height:38px;width:240px" placeholder="🔍 Search testing ads…" oninput="V6.tsSet(\'q\',this.value.trim())">'+
+        '<div class="v6-count" id="v10-count"></div></div><div class="ads-grid" id="testing-grid"></div>';
+    }
+    document.querySelectorAll('#v10-seg .v6-sb').forEach(function(b){ b.classList.toggle('on', b.dataset.s===T.sort); });
+    var c = document.getElementById('v10-count'); if (c) c.textContent = l.length+' testing ads';
+    if (!l.length) { document.getElementById('testing-grid').innerHTML = '<div class="empty"><div class="empty-ico">🧪</div><h3>No testing ads yet</h3><p>Collect ads with the updated extension (v5.5) — Testing ads will appear only here.</p></div>'; return; }
+    var g = document.getElementById('testing-grid'); g.className = 'ads-grid'; V6.tsShown = V6.tsShown || 120;
+    g.innerHTML = l.slice(0, V6.tsShown).map(function(a){ return cardHTML(a, 'normal', false); }).join('') +
+      (l.length > V6.tsShown ? '<div class="v8-more"><button class="v6-sb v6-exp" style="margin:0 auto" onclick="V6.tsShown+=120;V6.renderTesting()">Show more ('+(l.length-V6.tsShown)+' left)</button></div>' : '');
+    try { updateSelUI(); } catch(e){}
+  }
+  V6.renderTesting = renderTesting;
+  function sbTestingCount(){ var s = document.getElementById('sb-testing'); if (s) s.textContent = V6.testing.filter(function(a){ return !isBlack(a); }).length; }
+  var _ua10 = updateAll;
+  updateAll = function(){ var r = _ua10.apply(this, arguments); try { sbTestingCount(); } catch(e){} return r; };
+  var _rc10 = renderCurrent;
+  renderCurrent = function(){ _rc10.apply(this, arguments); if (curPage()==='testing') renderTesting(); };
+  Object.assign(pageTitles, { testing:'Testing Ads' });
+  /* open / navigate / select / delete testing ads without mixing them into the main list */
+  var _openMod10 = openMod;
+  openMod = function(id){
+    if (curPage()==='testing' || (!ads.some(function(a){ return a.id===id; }) && V6.testing.some(function(a){ return a.id===id; }))) {
+      modalList = testingList(); modalIndex = modalList.findIndex(function(x){ return x.id===id; }); if (modalIndex<0) return;
+      renderModalContent(); document.getElementById('modBg').classList.add('show'); return;
+    }
+    return _openMod10.apply(this, arguments);
+  };
+  var _cva10 = currentVisibleAds;
+  currentVisibleAds = function(){ return curPage()==='testing' ? testingList() : _cva10.apply(this, arguments); };
+  var _del10 = deleteOneAd;
+  deleteOneAd = async function(id){ var r = await _del10.apply(this, arguments); V6.testing = V6.testing.filter(function(a){ return a.id!==id || ads.some(function(x){ return x.id===id; }); });
+    try { loadFromDB(true); } catch(e){} return r; };
+
+
+  /* ═══ v11: safety + clean content ═══
+     1) 18+ / sexual / romance-story / dating ads are hidden everywhere (also Testing)
+     2) text from Facebook is made safe before it is shown (no hidden code can run inside a card) */
+  var BLOCKED_CONTENT_RE = /(?:^|[^a-z0-9])(?:18\+|adults? only|xxx(?!l)|nsfw|nudes|nude (?:photos?|pics|pictures|women|girls|models?)|naked|lingerie|onlyfans|only fans|erotic|erotica|porn\w*|sex ?toys?|sexy|sexual|sexting|kinky|fetish|bdsm|dildo|vibrator|stripper|strip club|milf|hook ?ups?|escort|horny|seduc\w*|one night stand|hot (?:singles|girls|wife)|naughty (?:pics|photos|videos|girls|chat)|romance (?:novels?|story|stories|books?|app)|love story app|dating (?:app|site)|singles near|find (?:love|a date) (?:near|tonight)|billionaire (?:romance|husband|ceo|'s)|werewolf|lycan|alpha king|mafia (?:boss|romance)|contract marriage|forced marriage|forbidden (?:love|lover|romance)|steamy|spicy (?:books?|romance|reads?|stories))(?![a-z])/i;
+  V6.hiddenAdult = 0;
+  function isBlockedContent(a){ return BLOCKED_CONTENT_RE.test([a.adText,a.title,a.pageName,a.landingUrl].filter(Boolean).join(' ').replace(/[-_/]+/g,' ')); }
+  function safeTxt(v){ return v==null ? v : String(v).replace(/</g,'‹').replace(/>/g,'›'); }
+  function safeAd(a){ a.adText = safeTxt(a.adText); a.title = safeTxt(a.title); a.pageName = safeTxt(a.pageName) && String(safeTxt(a.pageName)).replace(/"/g,'”');
+    if (a.landingUrl) a.landingUrl = String(a.landingUrl).replace(/["'<>\s]/g,''); if (a.thumbnailUrl && /["'<>]/.test(a.thumbnailUrl)) a.thumbnailUrl = ''; return a; }
+
   /* ── keyboard shortcuts in the ad popup ── */
   document.addEventListener('keydown', function(e){
     var bg = document.getElementById('modBg'); if (!bg || !bg.classList.contains('show')) return;
@@ -4050,7 +4378,7 @@ function toggleTheme(){
     if (e.key==='ArrowLeft') { e.preventDefault(); modalNav(-1); }
     else if (e.key==='ArrowRight') { e.preventDefault(); modalNav(1); }
     else if (e.key==='Escape') bg.classList.remove('show');
-    else if ((e.key==='f'||e.key==='F') && !e.ctrlKey && !e.metaKey) { var a = modalList[modalIndex]; if (a) { toggleFav(a.id, null); setTimeout(function(){ renderModalContent(); }, 300); } }
+    else if (false && (e.key==='f'||e.key==='F') && !e.ctrlKey && !e.metaKey) { var a = modalList[modalIndex]; if (a) { toggleFav(a.id, null); setTimeout(function(){ renderModalContent(); }, 300); } }
   });
 
   /* ── mobile: menu button opens the sidebar ── */
