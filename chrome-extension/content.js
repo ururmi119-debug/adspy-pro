@@ -15,7 +15,8 @@ var API_BASE = 'https://adspy-pro-vc7w.onrender.com';
 // Only ads in these phases are saved and sent to the dashboard. 'Testing' ads are left out on purpose.
 // Want to block a phase too (e.g. Validating)? Just delete it from this list.
 // ORDER = PRIORITY: first in the list = synced first (strongest ads go to the dashboard first).
-var SYNC_PHASES = ['HOT','Legend','Cash Cow','Scaling','Winning','Validating'];
+// v5.5: Testing ads are saved too (last = lowest priority). The website shows them ONLY on the Testing page.
+var SYNC_PHASES = ['HOT','Legend','Cash Cow','Scaling','Winning','Validating','Testing'];
 
 function phaseRank(phase) {
   var i = SYNC_PHASES.indexOf(phase);
@@ -37,12 +38,10 @@ var scanIntervalRef=null, mutationObsRef=null, autoScrollIntervalRef=null, syncI
 // ═══════════════════════════════════
 var ADULT_KEYWORDS = ['18+','adult only','xxx','nsfw','nude','lingerie','onlyfans','erotic','porn','sex toy'];
 
+// v5.5.1: word-based check (old version wrongly blocked shirts with size "XXXL"), plus sexual, dating and romance-story ads
+var BLOCKED_CONTENT_RE = /(?:^|[^a-z0-9])(?:18\+|adults? only|xxx(?!l)|nsfw|nudes|nude (?:photos?|pics|pictures|women|girls|models?)|naked|lingerie|onlyfans|only fans|erotic|erotica|porn\w*|sex ?toys?|sexy|sexual|sexting|kinky|fetish|bdsm|dildo|vibrator|stripper|strip club|milf|hook ?ups?|escort|horny|seduc\w*|one night stand|hot (?:singles|girls|wife)|naughty (?:pics|photos|videos|girls|chat)|romance (?:novels?|story|stories|books?|app)|love story app|dating (?:app|site)|singles near|find (?:love|a date) (?:near|tonight)|billionaire (?:romance|husband|ceo|'s)|werewolf|lycan|alpha king|mafia (?:boss|romance)|contract marriage|forced marriage|forbidden (?:love|lover|romance)|steamy|spicy (?:books?|romance|reads?|stories))(?![a-z])/i;
 function isAdultContent(text) {
-  var t = (text||'').toLowerCase();
-  for (var i=0;i<ADULT_KEYWORDS.length;i++){
-    if (t.indexOf(ADULT_KEYWORDS[i]) >= 0) return true;
-  }
-  return false;
+  return BLOCKED_CONTENT_RE.test(String(text || '').replace(/[-_/]+/g, ' '));
 }
 
 // ═══════════════════════════════════
@@ -191,7 +190,8 @@ var META_LINE_RES = [
   /^(Active|Inactive)$/i, /^Library ID/i, /^Started running/i, /^Platforms?$/i, /^Open Drop-?down$/i, /multiple versions/i,
   /^See (ad|summary) details$/i, /ads? uses? this creative/i, /^Sponsored$/i, /^Total active time/i, /^\d+ ads?$/i,
   /^(Shop now|Learn more|Order now|Buy now|Sign up|Get offer|Send message|Download|Book now|Contact us|Subscribe|Watch more|Apply now|See menu|Get quote|Install now|Play game|Donate now|Listen now|Use app|Call now|Get directions|See more|See less)$/i,
-  /^[A-Z0-9.-]+\.[A-Z]{2,}$/, /^~?[\d,.]+\s*results?/i, /These results include/i, /^(Filters?|Sort|Sort by)$/i, /^EU transparency/i
+  /^[A-Z0-9.-]+\.[A-Z]{2,}$/, /^~?[\d,.]+\s*results?/i, /These results include/i, /^(Filters?|Sort|Sort by)$/i, /^EU transparency/i,
+  /^Save search$/i, /^Active status/i, /^Remove\s*(Alerts?)?$/i, /^Alerts?$/i, /^A restriction period/i, /^Clear all$/i, /^(Ad category|All ads|Media type|Impressions by date|Advertisers?|Country)\b/i
 ];
 function extractAdBody(card, pageName) {
   try {
