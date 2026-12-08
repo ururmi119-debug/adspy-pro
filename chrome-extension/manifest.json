@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "AdRadar v5.1.7",
-  "version": "5.1.7",
+  "name": "AdRadar v5.4",
+  "version": "5.4.0",
   "description": "Meta Ad Library Intelligence - POD & E-commerce Ad Analyzer",
   "permissions": ["activeTab", "storage"],
   "host_permissions": [
