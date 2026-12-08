@@ -960,6 +960,36 @@ body.neon .v9-tabs button.on{background:rgba(34,197,94,.2);color:#fff}
 .v9-tip div{display:flex;align-items:center;gap:6px;margin-top:4px}
 .v9-tip div i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .v9-tip div span{margin-left:auto;font-weight:700;color:var(--tx)}
+
+/* v11.5: Recent Ads below the whole globe — flat sliding carousel, no zoom */
+body.neon #page-dashboard .hero{height:850px}
+body.neon .cflow{height:340px;perspective:none}
+body.neon .cflow .ad-card{top:38px;transition:transform .8s cubic-bezier(.22,.8,.25,1),opacity .5s}
+body.neon .cflow .ad-card:not(.cf0) .ad-txt{display:-webkit-box}
+body.neon .cflow .ad-card:not(.cf0) .ad-foot{display:flex}
+body.neon .cf-title{bottom:318px}
+@media (max-width:1100px){body.neon #page-dashboard .hero{height:820px}}
+
+/* v11.6: live chart */
+.v9-live{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:3px 9px;border-radius:20px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);color:#4ade80;font:700 10px 'Space Mono',monospace;letter-spacing:1px}
+.v9-live i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:v9pulse 1.4s ease-in-out infinite}
+@keyframes v9pulse{50%{opacity:.25;transform:scale(.7)}}
+.v9-smooth .v9-line{stroke-dasharray:3000;stroke-dashoffset:3000;animation:v9draw 1.4s ease-out forwards}
+.v9-smooth .v9-area{opacity:0;animation:v9fade 1s .4s ease-out forwards}
+@keyframes v9draw{to{stroke-dashoffset:0}}
+@keyframes v9fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.v9-live i,.v9-smooth .v9-line,.v9-smooth .v9-area{animation:none;stroke-dashoffset:0;opacity:1}}
+
+/* v11.7: Recent Ads perspective lane (globe always fully visible) */
+body.neon #page-dashboard .hero{height:880px}
+body.neon .cflow.cf-lane{inset:0;height:auto;bottom:0;perspective:none;-webkit-mask-image:none;mask-image:none;pointer-events:none}
+body.neon .cf-lane .cf-track{position:absolute;left:0;top:0;pointer-events:none}
+body.neon .cf-lane .ad-card{left:0;top:0;margin:0;width:220px;transform-origin:50% 50%;transition:opacity .4s;pointer-events:auto;will-change:transform,opacity;
+  background:linear-gradient(160deg,rgba(20,32,66,.82),rgba(10,12,34,.9));border:1px solid rgba(167,139,250,.45);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 18px rgba(25,230,255,.12);backdrop-filter:blur(4px)}
+body.neon .cf-lane .ad-card::before{display:none}
+body.neon .cf-lane .ad-card:hover{border-color:#19e6ff;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 24px rgba(25,230,255,.35)}
+body.neon .cf-title{left:4%;right:auto;bottom:auto;top:calc(100% - 395px);text-align:left}
+@media (max-width:1100px){body.neon #page-dashboard .hero{height:840px}}
 </style>
 </head>
 <body>
@@ -3012,7 +3042,7 @@ function setupInfiniteScroll() {
     requestAnimationFrame(frame);
     if(!document.body.classList.contains('neon')||document.hidden) return;
     if(!W||!H){size(); if(!W||!H) return;}
-    var t=(now-t0)/1000,k; cx=W*.5; cy=H*.33; R=Math.min(H*.235,W*.18); ang=t*.18-1.2;
+    var t=(now-t0)/1000,k; cx=W*.5; var GH=Math.min(H,660); cy=GH*.33; R=Math.min(GH*.235,W*.18); ang=t*.18-1.2;
     ctx.clearRect(0,0,W,H);
     /* atmosphere */
     var g=ctx.createRadialGradient(cx,cy,R*.85,cx,cy,R*1.45);
@@ -3078,37 +3108,57 @@ function setupInfiniteScroll() {
   requestAnimationFrame(frame);
 })();
 
-/* Recent Ads coverflow: clones the dashboard cards, shows them one by one, centre card zoomed */
+/* Recent Ads: perspective lane — cards glide on a curved track under and to the right of the globe (the globe is never covered) */
 (function(){
   var hero=document.querySelector('#page-dashboard .hero'), src=document.getElementById('dash-grid');
   if(!hero||!src) return;
-  var box=document.createElement('div'); box.className='cflow'; box.id='cflow';
+  var box=document.createElement('div'); box.className='cflow cf-lane'; box.id='cflow';
   var ttl=document.createElement('div'); ttl.className='cf-title'; ttl.textContent='◆ RECENT ADS ◆';
-  hero.appendChild(ttl); hero.appendChild(box);
-  var cards=[],cur=0,timer=null,hov=false;
-  function layout(){
-    var n=cards.length; if(!n) return;
+  var NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','cf-track');
+  hero.appendChild(ttl); hero.appendChild(box); box.appendChild(svg);
+  var cards=[], hov=false, off=0, last=0, W=0, H=0;
+  var SPEED=0.035, SHOW=8, START=-0.18, END=1.02;
+  /* curve: front (bottom-left, big) → far (right side, small) */
+  function pt(t){ var a=[.20*W,H-175], b=[.60*W,H-120], c=[.95*W,H-330], u=1-t;
+    return [u*u*a[0]+2*u*t*b[0]+t*t*c[0], u*u*a[1]+2*u*t*b[1]+t*t*c[1]]; }
+  function sc(t){ return Math.max(.2, 1-.78*Math.max(0,t)); }
+  function track(){
+    W=box.clientWidth; H=box.clientHeight; if(!W||!H) return;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('width',W); svg.setAttribute('height',H);
+    var d='', i, t, p; for(i=0;i<=60;i++){ t=-.25+i*1.27/60; p=pt(t); d+=(i?'L':'M')+p[0].toFixed(1)+','+(p[1]+150*sc(t)+10).toFixed(1); }
+    svg.innerHTML='<defs><linearGradient id="cfg" x1="0" x2="1"><stop offset="0" stop-color="#19e6ff" stop-opacity=".7"/><stop offset=".6" stop-color="#a78bfa" stop-opacity=".45"/><stop offset="1" stop-color="#ff3df2" stop-opacity="0"/></linearGradient></defs>'+
+      '<path d="'+d+'" fill="none" stroke="url(#cfg)" stroke-width="10" opacity=".18" style="filter:blur(6px)"/><path d="'+d+'" fill="none" stroke="url(#cfg)" stroke-width="1.6"/>';
+  }
+  function place(){
+    var n=cards.length; if(!n||!W) return;
+    var gap=(END-START)/Math.max(1,Math.min(n,SHOW)), loop=gap*n;
     cards.forEach(function(c,i){
-      var d=i-cur; if(d>n/2)d-=n; if(d<-n/2)d+=n;
-      var ad=Math.abs(d), vis=ad<=2;
-      var sc=d===0?1.15:(ad===1?.86:.68), x=d*190+(d>0?30:d<0?-30:0)*(ad?1:0);
-      c.style.transform='translateX('+x+'px) translateZ('+(d===0?60:-ad*60)+'px) rotateY('+(-d*14)+'deg) scale('+sc+')';
-      c.style.opacity=vis?(d===0?1:(ad===1?.75:.4)):0;
-      c.style.zIndex=10-ad; c.style.pointerEvents=vis?'auto':'none';
-      c.style.filter=d===0?'none':'brightness(.7) saturate(.9)';
-      c.classList.toggle('cf0',d===0);
+      var u=((off-i*gap)%loop+loop)%loop; u=END-u;            /* new cards enter far right and glide to the front */
+      var t=u<0?u*1.6:1-Math.pow(1-Math.min(u,1),1.6);       /* more room between the big front cards */
+      if(u<START-.05){ c.style.opacity=0; c.style.pointerEvents='none'; return; }
+      var p=pt(t), s=sc(t), op=t>.88?(END-t)/.14:(t<0?Math.max(0,1+t/.18):1);
+      c.style.transform='translate('+(p[0]-110).toFixed(1)+'px,'+(p[1]-150).toFixed(1)+'px) scale('+s.toFixed(3)+') perspective(900px) rotateY(-16deg)';
+      c.style.opacity=Math.max(0,Math.min(1,op)).toFixed(2); c.style.zIndex=1000-Math.round(t*900);
+      c.style.pointerEvents=op>.5?'auto':'none';
     });
   }
-  function build(){
-    var list=src.querySelectorAll('.ad-card'); box.innerHTML=''; cards=[];
-    list.forEach(function(el){var c=el.cloneNode(true); c.classList.remove('picked'); box.appendChild(c); cards.push(c);});
-    cards.forEach(function(c,i){c.addEventListener('click',function(e){if(i!==cur){e.stopPropagation();e.preventDefault();cur=i;layout();}},true);});
-    cur=Math.min(cur,Math.max(cards.length-1,0)); layout();
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!document.body.classList.contains('neon')||document.hidden){ last=now; return; }
+    if(!W||box.clientWidth!==W||box.clientHeight!==H) track();
+    var dt=last?Math.min(.1,(now-last)/1000):0; last=now;
+    if(!hov) off+=dt*SPEED*(matchMedia('(prefers-reduced-motion: reduce)').matches?.3:1);
+    place();
   }
-  function tick(){ if(hov||!cards.length||!document.body.classList.contains('neon')) return; cur=(cur+1)%cards.length; layout(); }
+  function build(){
+    cards.forEach(function(c){ c.remove(); }); cards=[];
+    src.querySelectorAll('.ad-card').forEach(function(el){ var c=el.cloneNode(true); c.classList.remove('picked','cf0'); box.appendChild(c); cards.push(c);
+      c.addEventListener('mouseenter',function(){hov=true;}); c.addEventListener('mouseleave',function(){hov=false;}); });
+    place();
+  }
   new MutationObserver(build).observe(src,{childList:true});
-  box.addEventListener('mouseenter',function(){hov=true;}); box.addEventListener('mouseleave',function(){hov=false;});
-  timer=setInterval(tick,3000); build();
+  window.addEventListener('resize',track);
+  build(); requestAnimationFrame(frame);
 })();
 
 </script>
@@ -4201,7 +4251,7 @@ function toggleTheme(){
     'christmas xmas santa reindeer snowman elf grinch halloween spooky witch pumpkin ghost skeleton thanksgiving turkey easter bunny valentine valentines patrick irish july independence memorial birthday anniversary wedding graduation graduate senior summer winter fall autumn holiday holidays '+
     'fishing hunting camping hiking golf football basketball baseball softball soccer hockey volleyball tennis pickleball bowling cycling bike biker motorcycle running yoga gym fitness gaming reading book books coffee wine beer whiskey bourbon tea garden gardening plant plants cooking baking quilting knitting crochet sewing music guitar drum piano dance cheer racing car cars truck trucks jeep tractor boat beach ocean mountain mountains lake camper travel '+
     'retro vintage groovy distressed floral flower flowers leopard cheetah cowboy cowgirl western rodeo boho hippie minimalist typography skull rose roses sunflower butterfly rainbow heart hearts cute funny sarcastic sarcasm humor hilarious joke jokes pun puns quote quotes saying sayings slogan motivational inspirational faith jesus god christian bible blessed pray prayer cross church muslim islamic patriotic america american usa flag eagle freedom country southern texas life lover lovers club squad crew team tribe era vibes vibe mode legend personalized custom name names nickname nicknames initials photo portrait cartoon illustration watercolor sketch doodle design designs pattern graphic logo mascot neon glitter tie dye introvert nap sassy');
-  var JUNK_W = wset('shirt shirts tee tees tshirt tshirts hoodie hoodies sweatshirt sweatshirts mug mugs tumbler tumblers tank tanks apparel clothing outfit outfits merch product products item items stock limited grab hot deal deals inside miss don dont sale sales discount discounts off shipping ship ships shipped worldwide order orders ordering now today hurry left offer offers price prices save saving quality premium cotton fabric soft comfortable comfy fit fits size sizes sizing available colors colour colours material shop store click link buy purchase checkout cart code coupon promo bundle fast delivery guaranteed guarantee money back return returns refund '+
+  var JUNK_W = wset('th st nd rd into onto extra beautiful shirt shirts tee tees tshirt tshirts hoodie hoodies sweatshirt sweatshirts mug mugs tumbler tumblers tank tanks apparel clothing outfit outfits merch product products item items stock limited grab hot deal deals inside miss don dont sale sales discount discounts off shipping ship ships shipped worldwide order orders ordering now today hurry left offer offers price prices save saving quality premium cotton fabric soft comfortable comfy fit fits size sizes sizing available colors colour colours material shop store click link buy purchase checkout cart code coupon promo bundle fast delivery guaranteed guarantee money back return returns refund '+
     'impression impressions count transparency eu active inactive library ad ads sponsored started running platforms versions details dropdown id ideal perfect great someone loves loved ones special everyone anyone wear wearing worn makes make made unique high printed printing website visit tap swipe learn sign exclusive collection arrival arrivals trending viral customer customers review reviews satisfaction');
   var EMOJI_W = wset('fire heart hearts red orange yellow green blue purple black white sparkles sparkle star stars check mark point pointing right left down up backhand index smiling face eyes hands raising clapping party popper wrapped tree crown hundred');
   var WEAK_W = wset('heart hearts crew team club squad tribe life mode vibe vibes era legend lover lovers design designs graphic pattern cute');
@@ -4268,7 +4318,10 @@ function toggleTheme(){
     var step = Math.ceil(N/8), xl = A.b.map(function(bk,i){ return (i%step && i!==N-1) ? '' : '<text x="'+x(i)+'" y="'+(h-8)+'" text-anchor="middle" font-size="11" fill="#8592ab">'+bk.lab+'</text>'; }).join('');
     var layers = A.tops.map(function(n,k){ if (V6.nr.hide[n]) return '';
       var pts = A.series[n].map(function(v,i){ return [x(i).toFixed(1)*1, y(v).toFixed(1)*1]; }), line = smoothPath(pts, floor);
-      return '<path d="'+line+' L'+pts[pts.length-1][0]+','+floor+' L'+pts[0][0]+','+floor+' Z" fill="url(#v9s'+k+')"/><path d="'+line+'" fill="none" stroke="'+NCOL[n]+'" stroke-width="2.4" stroke-linecap="round"/>'; }).join('');
+      var L = pts[pts.length-1];
+      return '<path class="v9-area" d="'+line+' L'+L[0]+','+floor+' L'+pts[0][0]+','+floor+' Z" fill="url(#v9s'+k+')"/><path class="v9-line" d="'+line+'" fill="none" stroke="'+NCOL[n]+'" stroke-width="2.4" stroke-linecap="round"/>'+
+        '<circle cx="'+L[0]+'" cy="'+L[1]+'" r="4" fill="'+NCOL[n]+'" opacity=".35"><animate attributeName="r" values="4;11;4" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="1.8s" repeatCount="indefinite"/></circle>'+
+        '<circle cx="'+L[0]+'" cy="'+L[1]+'" r="3.6" fill="'+NCOL[n]+'" stroke="#0b1224" stroke-width="1.5"/>'; }).join('');
     V6._act = { A:A, x:x, y:y, pl:pl, cw:cw, N:N, w:w, h:h, pt:pt, floor:floor };
     return '<div class="v9-chartwrap"><svg viewBox="0 0 '+w+' '+h+'" class="v9-svg v9-smooth" id="v9-smooth" role="img" aria-label="Ads saved per period by niche">'+defs+grid+xl+layers+
       '<line id="v9-cross" x1="0" x2="0" y1="'+pt+'" y2="'+floor+'" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 3" style="display:none"/><g id="v9-dots"></g>'+
@@ -4286,7 +4339,8 @@ function toggleTheme(){
       tip.innerHTML = '<b>'+sum+' ads</b><span class="v6-mini">'+bk.lab+(V6.nr.period==='90'?' (week)':'')+'</span>'+shown.map(function(n){ return '<div><i style="background:'+NCOL[n]+'"></i>'+nicheLabel(n)+'<span>'+S.A.series[n][i]+'</span></div>'; }).join('');
       tip.style.display = 'block'; var left = px/S.w*r.width; tip.style.left = Math.min(r.width-170, Math.max(0, left+14))+'px'; tip.style.top = '10px';
     };
-    hit.onmouseleave = function(){ cross.style.display='none'; dots.innerHTML=''; tip.style.display='none'; };
+    hit.onmouseenter = function(){ V6._actHover = true; };
+    hit.onmouseleave = function(){ V6._actHover = false; cross.style.display='none'; dots.innerHTML=''; tip.style.display='none'; };
   };
   function threeDChart(A){
     var tops = A.tops, W = A.b.length, series = A.series, D = tops.length;
@@ -4391,16 +4445,26 @@ function toggleTheme(){
       '<div class="ana-card"><div class="ana-title">🏆 Niche ranking<span class="v6-tot">score = win rate 40% · running days 30% · size 20% · rising 10%</span></div>'+
         '<div class="v6-seg" style="margin-bottom:10px"><span class="v6-lbl">Group by</span><button class="v6-sb'+(V6.nr.by==='type'?' on':'')+'" onclick="V6.nrSet(\'by\',\'type\')">Niche type</button><button class="v6-sb'+(V6.nr.by==='kw'?' on':'')+'" onclick="V6.nrSet(\'by\',\'kw\')">🔑 Search keyword ('+kwCount+' ads)</button></div>'+
         '<div class="v9-head"><span>#</span><span>Niche</span><span>Score</span><span></span><span>Ads</span><span>Winning</span><span>Win %</span><span>Median days</span><span>Rising</span></div>'+rankHTML+'</div>'+
+      '<div class="ana-card" style="margin-top:16px"><div class="ana-title">📊 Ad activity by niche<span class="v9-live" title="Updates by itself when new ads are synced"><i></i>LIVE · <span id="v9-upd">'+V6.liveTime()+'</span></span><span class="v9-tag" style="margin:0 0 0 auto">Ad activity · NOT sales</span></div>'+activityChart()+'</div>'+
       '<div style="margin-top:16px">'+
         '<div class="ana-card"><div class="ana-title">🎨 Trending design phrases (last 14 days)</div><div class="v6-wrap">'+riseHTML+'</div>'+
           '<div class="ana-title" style="margin-top:14px">🎨 Most used design phrases</div><div class="v6-wrap">'+topHTML+'</div>'+
           '<div class="v6-mini" style="margin-top:10px">Only phrases with a design word (niche, people, animals, holidays, hobbies, style) are shown. Sales words (deal, stock, shipping…) and Ad Library labels (impressions, EU transparency…) are removed. Numbers = how many <b>different stores</b> use the phrase. Search volume is <b>not shown</b> — it needs Google Trends / Keyword Planner access. Slogans printed on the images need the AI step.</div></div>'+
       '</div>'+
-      '<div class="ana-card" style="margin-top:16px"><div class="ana-title">📊 Ad activity by niche<span class="v9-tag" style="margin:0 0 0 auto">Ad activity · NOT sales</span></div>'+activityChart()+'</div>'+
       '<div class="ana-card" style="margin-top:16px"><div class="ana-title">💰 Our store sales — real data</div>'+salesBlock()+'</div>';
     try { V6.bindAct(); } catch(e){}
   }
   V6.renderNiche9 = renderNiche9;
+  /* v11.6: LIVE — the page redraws by itself when the synced ads change (checked every 10 s) */
+  V6.liveTime = function(){ var d = V6._liveAt || new Date(); return d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'}); };
+  function adSig(){ var last = ''; for (var i=0;i<ads.length;i++) { var s = String(ads[i].lastSeen||ads[i].savedAt||ads[i].id||''); if (s>last) last = s; } return ads.length+'|'+last; }
+  setInterval(function(){
+    if (curPage()!=='niche' || document.hidden) return;
+    var s = adSig();
+    if (V6._liveSig && s!==V6._liveSig && !V6._actHover) { V6._liveSig = s; V6._liveAt = new Date(); renderNiche9(); return; }
+    if (!V6._liveSig) { V6._liveSig = s; V6._liveAt = new Date(); }
+    var u = document.getElementById('v9-upd'); if (u) u.textContent = V6.liveTime();
+  }, 10000);
   var _rc9 = renderCurrent;
   renderCurrent = function(){ _rc9.apply(this, arguments); if (curPage()==='niche') renderNiche9(); };
   Object.assign(pageTitles, { niche:'Niche Research' });
