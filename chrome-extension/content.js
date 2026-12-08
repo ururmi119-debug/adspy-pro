@@ -169,6 +169,47 @@ function parseDays(text) {
   return -1;
 }
 
+// v5.4: real start date (YYYY-MM-DD) from "Started running on …"
+function parseStartDate(text) {
+  var m = (text||'').match(/Started running on ([A-Za-z]+ \d{1,2},?\s*\d{4}|\d{1,2} [A-Za-z]+,? \d{4})/);
+  if (!m) return '';
+  var d = new Date(m[1].replace(',', ''));
+  if (isNaN(d.getTime())) return '';
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+// v5.4: the keyword you searched on Facebook Ad Library (the "q" in the address bar)
+function getSearchKeyword() {
+  try {
+    var q = new URLSearchParams(window.location.search).get('q') || '';
+    return q.replace(/["']/g, '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 80);
+  } catch(e) { return ''; }
+}
+
+// v5.4: keep only the real ad copy — drop Facebook's page words (Library ID, Started running, Platforms, buttons…)
+var META_LINE_RES = [
+  /^(Active|Inactive)$/i, /^Library ID/i, /^Started running/i, /^Platforms?$/i, /^Open Drop-?down$/i, /multiple versions/i,
+  /^See (ad|summary) details$/i, /ads? uses? this creative/i, /^Sponsored$/i, /^Total active time/i, /^\d+ ads?$/i,
+  /^(Shop now|Learn more|Order now|Buy now|Sign up|Get offer|Send message|Download|Book now|Contact us|Subscribe|Watch more|Apply now|See menu|Get quote|Install now|Play game|Donate now|Listen now|Use app|Call now|Get directions|See more|See less)$/i,
+  /^[A-Z0-9.-]+\.[A-Z]{2,}$/, /^~?[\d,.]+\s*results?/i, /These results include/i, /^(Filters?|Sort|Sort by)$/i, /^EU transparency/i
+];
+function extractAdBody(card, pageName) {
+  try {
+    var lines = (card.innerText || '').split(/\n+/).map(function(l) { return l.trim(); }).filter(Boolean);
+    var pn = (pageName || '').trim().toLowerCase();
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (pn && l.toLowerCase() === pn) continue;
+      var junk = false;
+      for (var k = 0; k < META_LINE_RES.length; k++) { if (META_LINE_RES[k].test(l)) { junk = true; break; } }
+      if (junk || l.length < 2) continue;
+      if (out.indexOf(l) < 0) out.push(l);
+    }
+    return out.join(' ').replace(/\s{2,}/g, ' ').trim().slice(0, 600);
+  } catch(e) { return ''; }
+}
+
 function parseLandingUrl(card) {
   try {
     var links = card.querySelectorAll('a[href]');
@@ -884,7 +925,10 @@ function processCard(card) {
         advertiserDomain: advertiserDomain,
         productType: productType,
         text: text.slice(0,150),
-        adText: text.slice(0,300),
+        adText: extractAdBody(card, pageName) || text.slice(0,300),
+        textVersion: 2,
+        startedAt: parseStartDate(text),
+        searchKeyword: getSearchKeyword(),
         pageUrl: window.location.href,
         isActive: true,
         thumbnailUrl: thumbnailUrl,
