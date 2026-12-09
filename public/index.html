@@ -1003,6 +1003,21 @@ body.neon .cflow .ad-card .ad-img > img{object-fit:cover !important}
 /* v11.9: tighter sidebar menu */
 .sb-item,body.neon .sb-item{padding:5px 16px;margin-top:0;margin-bottom:0;min-height:0;line-height:1.3}
 .sb-sec,body.neon .sb-sec{padding:10px 16px 3px}
+
+/* v11.11: premium bars — calm deep emerald, this week highlighted */
+.v6-bar i,body.neon .v6-bar i{background:#17614a;border-radius:8px 8px 3px 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:background .2s}
+.v6-bar:hover i,body.neon .v6-bar:hover i{background:#1f7d5f}
+.v6-bar:last-child i,body.neon .v6-bar:last-child i{background:#34d399;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 18px rgba(52,211,153,.35)}
+.v6-bar b{color:#9fb3c8}
+.v6-bar:last-child b{color:#34d399}
+.v6-bar:last-child span{color:#cfe9dd;font-weight:600}
+.v6-bars{border-bottom:1px solid rgba(255,255,255,.08)}
+
+/* v11.12: bars use the same colour as the "+ Fetch Ads" button (emerald → lime) */
+.v6-bar i,body.neon .v6-bar i,.v6-bar:hover i,body.neon .v6-bar:hover i{background:linear-gradient(115deg,#22c55e,#a3e635);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.v6-bar:hover i,body.neon .v6-bar:hover i{filter:brightness(1.08)}
+.v6-bar:last-child i,body.neon .v6-bar:last-child i{background:linear-gradient(115deg,#22c55e,#a3e635);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 20px rgba(74,222,128,.42)}
+.v6-bar:last-child b{color:#a3e635}
 </style>
 </head>
 <body>
@@ -3511,7 +3526,10 @@ function toggleTheme(){
 
   /* ── Insights: trend, rising words, ad-copy words, season calendar, colours, weekly report ── */
   var STOP = ' the a an and or of to in on for with your you our is are be this that it its at by from as get now shop free just new all my me we us i so not no do can will has have was more out up off over only one per who what when how than then them they their his her he she was were here there these those best gift gifts shirt shirts tee tees t-shirt tshirt order today click link buy amp https http www com '.split(' ').reduce(function(o,w){ o[w]=1; return o; },{});
-  function words(t){ return (t||'').toLowerCase().replace(/https?:\/\/\S+/g,' ').replace(/[^a-z\u00c0-\u024f\s']/g,' ').split(/\s+/).filter(function(w){ return w.length>2 && !STOP[w]; }); }
+  /* v11.10: only POD-design words (niche, people, animals, holidays, hobbies, style); sales words, store names and Ad Library labels are dropped */
+  function words(t){ return (t||'').toLowerCase().replace(/https?:\/\/\S+/g,' ').replace(/[^a-z\u00c0-\u024f\s']/g,' ').split(/\s+/).map(function(w){ return w.replace(/'s$/,'').replace(/'/g,''); })
+    .filter(function(w){ return w.length>2 && !STOP[w] && !JUNK_W[w] && !WEAK_W[w] && (DESIGN_W[w] || DESIGN_W[w.replace(/s$/,'')]); }); }
+  function storeOf(a){ return String(a.pageName||a.id||'').toLowerCase(); }
   var SEASONS = [
     ['Valentine\'s Day',2,14,['valentine','love','couple','sweetheart']],["St. Patrick's Day",3,17,['irish','patrick','shamrock','lucky']],
     ['Easter',4,5,['easter','bunny','egg']],["Mother's Day",5,10,['mom','mother','mama','mommy']],["Father's Day",6,21,['dad','father','papa','daddy']],
@@ -3533,15 +3551,16 @@ function toggleTheme(){
     var trend = wk.map(function(w){ return '<div class="v6-bar"><i style="height:'+Math.max(3,w.n/mx*100)+'%"></i><b>'+w.n+'</b><span>'+(w.to.getMonth()+1)+'/'+w.to.getDate()+'</span></div>'; }).join('');
     // words
     var cntAll = {}, cnt14 = {}, cntOld = {};
-    ads.forEach(function(a){ var ws = {}; words(a.adText+' '+(a.title||'')).forEach(function(w){ ws[w]=1; }); var d = dateOf(a), recent = d && now-d < 14*day;
+    var seenW = {};
+    ads.forEach(function(a){ var ws = {}, st = storeOf(a); words(a.adText+' '+(a.title||'')).forEach(function(w){ if (!seenW[w+'|'+st]) { seenW[w+'|'+st] = 1; ws[w]=1; } }); var d = dateOf(a), recent = d && now-d < 14*day;
       Object.keys(ws).forEach(function(w){ cntAll[w]=(cntAll[w]||0)+1; if (recent) cnt14[w]=(cnt14[w]||0)+1; else cntOld[w]=(cntOld[w]||0)+1; }); });
-    var top = Object.keys(cntAll).sort(function(a,b){ return cntAll[b]-cntAll[a]; }).slice(0, 30);
+    var top = Object.keys(cntAll).filter(function(w){ return cntAll[w]>=2; }).sort(function(a,b){ return cntAll[b]-cntAll[a]; }).slice(0, 30);
     var nR = Object.keys(cnt14).length ? dated.filter(function(x){ return now-x.d < 14*day; }).length : 0, nO = Math.max(1, ads.length - nR);
     var rising = Object.keys(cnt14).filter(function(w){ return cnt14[w]>=2; }).map(function(w){ return { w:w, s:(cnt14[w]/Math.max(1,nR)) / ((cntOld[w]||0.5)/nO) }; })
       .filter(function(x){ return x.s>1.5; }).sort(function(a,b){ return b.s-a.s; }).slice(0, 15);
     var maxW = top.length ? cntAll[top[0]] : 1;
     var wordHTML = top.map(function(w){ return '<span class="v6-word v6-click" style="font-size:'+(11+Math.round(cntAll[w]/maxW*10))+'px" onclick="V6.searchWord(\''+jsq(w)+'\')">'+esc(w)+' <i>'+cntAll[w]+'</i></span>'; }).join('') || '<span class="v6-mini">No ad text yet.</span>';
-    var riseHTML = rising.map(function(x){ return '<span class="v6-chip v6-click" onclick="V6.searchWord(\''+jsq(x.w)+'\')">📈 '+esc(x.w)+' <i>×'+x.s.toFixed(1)+'</i></span>'; }).join('') || '<span class="v6-mini">Not enough new ads in the last 14 days yet.</span>';
+    var riseHTML = rising.map(function(x){ return '<span class="v6-chip v6-click" onclick="V6.searchWord(\''+jsq(x.w)+'\')">📈 '+esc(x.w)+' <i>×'+x.s.toFixed(1)+' · '+cnt14[x.w]+' stores</i></span>'; }).join('') || '<span class="v6-mini">No design word is rising across 2+ stores in the last 14 days yet.</span>';
     // seasons
     var seas = SEASONS.map(function(s){
       var d = new Date(now.getFullYear(), s[1]-1, s[2]); if (d < new Date(now - day)) d = new Date(now.getFullYear()+1, s[1]-1, s[2]);
@@ -3562,9 +3581,9 @@ function toggleTheme(){
       '</div>'+
       '<div class="v6-grid2">'+
         '<div class="ana-card"><div class="ana-title">📊 New ads per week</div><div class="v6-bars">'+trend+'</div></div>'+
-        '<div class="ana-card"><div class="ana-title">📈 Rising words (last 14 days)</div><div class="v6-wrap">'+riseHTML+'</div><div class="v6-mini" style="margin-top:8px">Words showing up much more in new ads than old ones. Click to search.</div></div>'+
+        '<div class="ana-card"><div class="ana-title">🎨 Rising design words (last 14 days)</div><div class="v6-wrap">'+riseHTML+'</div><div class="v6-mini" style="margin-top:8px">POD design words (niche, people, animals, holidays, hobbies, style) used by more stores in new ads than old ones. Sales words, store names and Ad Library labels are removed. Click to search.</div></div>'+
       '</div>'+
-      '<div class="ana-card" style="margin-top:16px"><div class="ana-title">🔤 Most used words in ad copy</div><div class="v6-wrap">'+wordHTML+'</div></div>'+
+      '<div class="ana-card" style="margin-top:16px"><div class="ana-title">🎨 Most used design words</div><div class="v6-wrap">'+wordHTML+'</div></div>'+
       '<div class="ana-card" style="margin-top:16px"><div class="ana-title">🗓 Season calendar — start designs 6 weeks before</div><div class="v6-tablewrap"><table class="table"><thead><tr><th>Event</th><th>Date</th><th>Days left</th><th>Start designing</th><th>Status</th><th>Matching ads</th></tr></thead><tbody>'+seasHTML+'</tbody></table></div></div>'+
       '<div class="v6-grid2" style="margin-top:16px">'+
         '<div class="ana-card"><div class="ana-title">🎨 Colours in winning ads</div><div class="v6-pal" id="v6-winpal"></div><div class="v6-mini" style="margin-top:8px">Click a colour to copy its code.</div></div>'+
@@ -3765,11 +3784,11 @@ function toggleTheme(){
     var win = ads.filter(function(a){ return a.isActive!==false; }).slice().sort(function(a,b){ return (b.runningDays||0)-(a.runningDays||0); }).slice(0,5);
     var winHTML = win.map(function(a,i){ return '<div class="v6-pw" onclick="openMod(\''+jsq(a.id)+'\')"><span class="v6-rank">#'+(i+1)+'</span>'+thumb(a,150)+'<div class="v6-pw-b"><div class="v6-kt">'+esc(a.pageName||'')+'</div><div class="v6-pw-d"><b>'+(a.runningDays||0)+'</b> days running · '+esc(a.phase||'')+'</div></div></div>'; }).join('') || '<div class="v6-mini">No ads yet.</div>';
     // rising words (7 days vs older)
-    var now = new Date(), day = 864e5, c7 = {}, cOld = {}, n7 = 0;
-    ads.forEach(function(a){ var d = dateOf(a), rec = d && now-d < 7*day; if (rec) n7++; var ws = {}; words((a.adText||'')+' '+(a.title||'')).forEach(function(w){ ws[w]=1; }); Object.keys(ws).forEach(function(w){ if (rec) c7[w]=(c7[w]||0)+1; else cOld[w]=(cOld[w]||0)+1; }); });
+    var now = new Date(), day = 864e5, c7 = {}, cOld = {}, n7 = 0, seen7 = {};
+    ads.forEach(function(a){ var d = dateOf(a), rec = d && now-d < 7*day; if (rec) n7++; var ws = {}; words((a.adText||'')+' '+(a.title||'')).forEach(function(w){ var k = w+'|'+storeOf(a); if (!seen7[k]) { seen7[k] = 1; ws[w]=1; } }); Object.keys(ws).forEach(function(w){ if (rec) c7[w]=(c7[w]||0)+1; else cOld[w]=(cOld[w]||0)+1; }); });
     var nO = Math.max(1, ads.length-n7), pn = {}; ads.forEach(function(a){ pn[String(a.pageName||'').toLowerCase().replace(/[^a-z]/g,'')] = 1; });
-    var rise = Object.keys(c7).filter(function(w){ return c7[w]>=2 && !pn[w]; }).map(function(w){ return { w:w, n:c7[w], s:(c7[w]/Math.max(1,n7))/((cOld[w]||.5)/nO) }; }).sort(function(a,b){ return b.s-a.s; }).slice(0,8);
-    var riseHTML = rise.length ? rise.map(function(r){ return '<div class="v6-rw v6-click" onclick="V6.searchWord(\''+jsq(r.w)+'\')"><span>📈 '+esc(r.w)+'</span><b>×'+r.s.toFixed(1)+'</b><i>'+r.n+' new ads</i></div>'; }).join('') : '<div class="v6-mini">Not enough new ads this week yet.</div>';
+    var rise = Object.keys(c7).filter(function(w){ return c7[w]>=2 && !pn[w]; }).map(function(w){ return { w:w, n:c7[w], s:(c7[w]/Math.max(1,n7))/((cOld[w]||.5)/nO) }; }).filter(function(r){ return r.s>1.2; }).sort(function(a,b){ return b.s-a.s; }).slice(0,8);
+    var riseHTML = rise.length ? rise.map(function(r){ return '<div class="v6-rw v6-click" onclick="V6.searchWord(\''+jsq(r.w)+'\')"><span>📈 '+esc(r.w)+'</span><b>×'+r.s.toFixed(1)+'</b><i>'+r.n+' stores</i></div>'; }).join('') : '<div class="v6-mini">Not enough new ads this week yet.</div>';
     // top competitors by winning ads
     var by = {}; ads.forEach(function(a){ var n = a.pageName||'?'; var o = by[n] = by[n]||{ n:n, w:0, t:0, a:a }; o.t++; if (['HOT','Legend','Cash Cow','Scaling','Winning'].indexOf(a.phase)>=0) o.w++; });
     var comp = Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return b.w-a.w || b.t-a.t; }).slice(0,5);
