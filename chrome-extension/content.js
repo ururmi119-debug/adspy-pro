@@ -1,3 +1,5 @@
+// AdRadar v5.6.1 - FIX: Testing ads were thrown away when local storage was full of already-synced ads; phase changes are re-sent
+// AdRadar v5.6.0 - Plabon's full product list (blanket, mug, tumbler, tote, pillow, ornament, wall art, poster, desk mat, mouse pad, candle, doormat, phone case, cap, baby bodysuit, apron, journal, sticker, puzzle)
 // AdRadar v5.3.5 - Full toolbar redesign: Scan/Filter/Compete/Large/Export/Gallery/Live/Auto + category & model chips
 // FIX v5.2.1: use FB "Library ID" for unique ad IDs (prevents different ads from colliding into the same synced row)
 // UPDATE (Step 4): Content filtering — block 18+/adult ads, only show POD-relevant products
@@ -45,28 +47,73 @@ function isAdultContent(text) {
 }
 
 // ═══════════════════════════════════
-// PRODUCT FILTER (v5.3.0) — only keep ads for products Urmi's store can sell.
-// T-shirt family comes first. To add/remove a product, just edit these two lists.
+// PRODUCT FILTER (v5.6.0) — keep ads for every product on Plabon's list
+// (T-shirt, hoodie, sweatshirt, blanket, mug, tumbler, tote bag, pillow, ornament, wall art, poster,
+//  desk mat, mouse pad, candle, doormat, phone case, cap, baby bodysuit, apron, journal, sticker, puzzle).
+// 18+ / romance ads are still blocked BEFORE this (isAdultContent).
 // ═══════════════════════════════════
-var TSHIRT_KEYWORDS = ['t-shirt','t shirt','tshirt','tee','tees','shirt','shirts','hoodie','hoodies','sweatshirt','sweatshirts','long sleeve','crewneck','tank top'];
-var OTHER_PRODUCT_KEYWORDS = ['mug','mugs','canvas','ornament','ornaments','pillow','tote bag','tumbler','blanket'];
+// Plabon's product list (Dec 2026). Order = priority when two products start at the same place.
+// To add a product: copy one line, change the name, the emoji and the words.
+var PRODUCT_LIST = [
+  ['T-Shirt','👕',['t-shirt','t-shirts','t shirt','t shirts','tshirt','tshirts','tee','tees','graphic tee','oversized tee','oversized t-shirt','comfort colors','shirt','shirts','long sleeve','tank top']],
+  ['Hoodie','🧥',['hoodie','hoodies','pullover hoodie','hooded sweatshirt']],
+  ['Sweatshirt','🧶',['sweatshirt','sweatshirts','crewneck','crew neck','embroidered sweatshirt']],
+  ['Baby Bodysuit','👶',['baby bodysuit','infant bodysuit','onesie','onesies','baby onesie','baby romper']],
+  ['Cap','🧢',['cap','caps','baseball cap','embroidered cap','trucker hat','dad hat','snapback','hat','hats']],
+  ['Blanket','🛏️',['blanket','blankets','photo blanket','fleece blanket','sherpa blanket','couple blanket','throw blanket']],
+  ['Mug','☕',['mug','mugs','coffee mug','custom mug']],
+  ['Tumbler','🥤',['tumbler','tumblers']],
+  ['Tote Bag','👜',['tote','totes','tote bag','tote bags','canvas tote','canvas tote bag']],
+  ['Pillow','🛋️',['pillow','pillows','throw pillow','pillowcase','cushion','cushions']],
+  ['Ornament','🎄',['ornament','ornaments']],
+  ['Wall Art','🖼️',['wall art','canvas','canvas print','canvas prints','canvas wall art','art print','art prints','framed print','wall decor','wall print']],
+  ['Poster','📜',['poster','posters','custom poster']],
+  ['Desk Mat','⌨️',['desk mat','desk mats','deskmat','desk pad']],
+  ['Mouse Pad','🖱️',['mouse pad','mouse pads','mousepad','mousepads','mouse mat']],
+  ['Candle','🕯️',['candle','candles']],
+  ['Doormat','🚪',['doormat','doormats','door mat','door mats','welcome mat']],
+  ['Phone Case','📱',['phone case','phone cases','iphone case','iphone cases','samsung case','phone cover','magsafe case']],
+  ['Apron','🍳',['apron','aprons']],
+  ['Journal','📓',['journal','journals','notebook','notebooks']],
+  ['Sticker','🏷️',['sticker','stickers','decal','decals']],
+  ['Puzzle','🧩',['puzzle','puzzles','jigsaw']]
+];
+// Apparel wins over the block list below (a real T-shirt ad is never dropped)
+var APPAREL_PRODUCTS = { 'T-Shirt':1, 'Hoodie':1, 'Sweatshirt':1, 'Baby Bodysuit':1, 'Cap':1 };
+// Which product does this ad sell? The product named FIRST in the ad text wins
+// ("Custom photo blanket … also on mugs" → Blanket). Returns '' if none.
+function findProduct(text) {
+  var t = String(text || '').toLowerCase().replace(/[-_/]+/g, ' ').replace(/\s+/g, ' ');
+  var best = '', bestAt = 1e9, bestLen = 0;
+  for (var i = 0; i < PRODUCT_LIST.length; i++) {
+    var words = PRODUCT_LIST[i][2];
+    for (var j = 0; j < words.length; j++) {
+      var kw = words[j].replace(/-/g, ' ').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var m = new RegExp('(?:^|[^a-z0-9])(' + kw + ')(?![a-z0-9])').exec(t);
+      if (!m) continue;
+      var at = m.index + m[0].length - m[1].length;
+      if (at < bestAt || (at === bestAt && kw.length > bestLen)) { best = PRODUCT_LIST[i][0]; bestAt = at; bestLen = kw.length; }
+    }
+  }
+  return best;
+}
 
-// Novel / e-book / reading-app ads — not our products. (A real T-shirt ad always wins over this list.)
-var BLOCK_KEYWORDS = ['novel','novels','webnovel','goodnovel','noveltime','dreame','ebook','e-book','audiobook','kindle','chapter','read now'];
+// Novel / e-book / reading-app / mobile-game ads — not our products. (Apparel always wins over this list.)
+var BLOCK_KEYWORDS = ['novel','novels','webnovel','goodnovel','noveltime','dreame','ebook','e-book','audiobook','kindle','chapter','read now',
+  'mobile game','puzzle game','puzzle games','play now','play free','free to play','install now','install free','app store','google play','download the app'];
 
-// Looks in the ad text AND the landing-page link (e.g. shop.com/products/duck-hunting-shirt)
+// Looks in the ad text AND the landing-page link (e.g. shop.com/products/custom-photo-blanket)
 function getProductType(text, landingUrl) {
-  var combined = (text || '') + ' ' + (landingUrl || '');
-  if (keywordHits(combined, TSHIRT_KEYWORDS) > 0) return 'T-Shirt';
-  if (keywordHits(combined, BLOCK_KEYWORDS) > 0) return '';
-  if (keywordHits(combined, OTHER_PRODUCT_KEYWORDS) > 0) return 'Other';
-  return '';
+  var p = findProduct((text || '') + ' ' + (landingUrl || ''));
+  if (!p) return '';
+  if (!APPAREL_PRODUCTS[p] && keywordHits(text + ' ' + (landingUrl || ''), BLOCK_KEYWORDS) > 0) return '';
+  return p;
 }
 
 // ═══════════════════════════════════
 // SCORING & CLASSIFICATION — Step 3 (100% real, page-parsed signals only)
 // ═══════════════════════════════════
-var POD_NICHE_KEYWORDS = ['print','custom','islamic','muslim','motivational','teacher','nurse','tshirt','hoodie','mug','poster','shirt','hijab','quran','mom','dad','dog','cat','faith','personalized','quote','gift','birthday','christmas','family','pet','sport','veteran','firefighter','police','military'];
+var POD_NICHE_KEYWORDS = ['print','custom','islamic','muslim','motivational','teacher','nurse','tshirt','hoodie','mug','poster','shirt','blanket','tumbler','pillow','ornament','canvas','tote','sticker','candle','puzzle','apron','journal','doormat','phone case','desk mat','mouse pad','onesie','wall art','cap','hijab','quran','mom','dad','dog','cat','faith','personalized','quote','gift','birthday','christmas','family','pet','sport','veteran','firefighter','police','military'];
 
 function calcNicheQuality(text) {
   return Math.min(keywordHits(text, POD_NICHE_KEYWORDS), 6) >= 6 ? 20
@@ -837,7 +884,7 @@ function processCard(card) {
 
   var landingUrl = parseLandingUrl(card);
 
-  // v5.3.0: keep only ads for products the store can sell (T-shirt family first).
+  // v5.6.0: keep only ads for products on Plabon's list (see PRODUCT_LIST).
   // Checks the ad text AND the landing-page link.
   var productType = getProductType(text, landingUrl);
   if (!productType) {
@@ -904,12 +951,13 @@ function processCard(card) {
   var libraryId = parseLibraryId(card);
   var adId = makeAdId(pageName, text, landingUrl, libraryId);
 
-  // v5.3.3: Testing ads are never saved or synced
+  // only phases in SYNC_PHASES are saved (Testing included since v5.5)
   if (SYNC_PHASES.indexOf(phase) < 0) { applyFilters(); return; }
 
   try {
-    chrome.storage.local.get('adsData', function(r) {
+    chrome.storage.local.get(['adsData','syncedIds'], function(r) {
       var saved = r.adsData || [];
+      var syncedIds = r.syncedIds || [], resync = false;
       var record = {
         id: adId,
         phase: phase,
@@ -947,16 +995,24 @@ function processCard(card) {
         if (saved[i].id === adId) { existingIndex = i; break; }
       }
       if (existingIndex >= 0) {
+        var oldPhase = saved[existingIndex].phase;
         saved[existingIndex] = record;
+        // v5.6.1: phase changed (e.g. Testing → Validating) → send it again, so the website moves it to the right page
+        if (oldPhase !== phase) { var k = syncedIds.indexOf(adId); if (k >= 0) { syncedIds.splice(k, 1); resync = true; } }
       } else {
         saved.push(record);
       }
-      // Local storage holds 500 ads. When full, drop the WEAKEST first (and oldest within the same phase),
-      // so strong ads that are not synced yet are never pushed out by weaker ones.
+      // Local storage holds 500 ads. When full:
+      // v5.6.1 FIX: ads that are ALREADY on the server (synced) are dropped first — they are safe there.
+      // Before this fix the box filled up with synced ads and every new Testing ad was thrown away at once,
+      // so no Testing ads ever reached the website. Then the WEAKEST unsynced ads go (oldest first).
       if (saved.length > 500) {
+        var done = {}; for (var s = 0; s < syncedIds.length; s++) done[syncedIds[s]] = 1;
         saved = saved
           .map(function(a, idx) { return { a: a, idx: idx }; })
           .sort(function(x, y) {
+            var u = (done[x.a.id] ? 1 : 0) - (done[y.a.id] ? 1 : 0);
+            if (u !== 0) return u;
             var d = phaseRank(x.a.phase) - phaseRank(y.a.phase);
             return d !== 0 ? d : (y.idx - x.idx);
           })
@@ -964,7 +1020,7 @@ function processCard(card) {
           .sort(function(x, y) { return x.idx - y.idx; })
           .map(function(o) { return o.a; });
       }
-      chrome.storage.local.set({adsData: saved});
+      chrome.storage.local.set(resync ? {adsData: saved, syncedIds: syncedIds} : {adsData: saved});
     });
   } catch(e) {}
 
