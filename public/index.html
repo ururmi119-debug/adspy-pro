@@ -1389,6 +1389,7 @@ body.neon .cflow .ad-card .ad-img > img{object-fit:cover !important}
     <div class="page" id="page-insights"><div id="v6-ins"></div></div>
     <!-- ── v10: TESTING ADS (separate) ── -->
     <div class="page" id="page-testing"><div id="v10-testing"></div></div>
+    <div class="page" id="page-product"><div id="v12-prod"></div></div>
     <!-- ── v9: NICHE RESEARCH ── -->
     <div class="page" id="page-niche"><div id="v9-niche"></div></div>
     <!-- ── v7: DESIGN TRENDS ── -->
@@ -4529,6 +4530,8 @@ function toggleTheme(){
       var fresh = list.filter(function(a){ return !blocked.has(a.id); });
       var main = fresh.filter(function(a){ return a.phase!=='Testing'; });
       V6.testing = fresh.filter(function(a){ return a.phase==='Testing'; });
+      /* v12: the same ad saved twice (same store + same text + same picture) is shown and counted ONCE */
+      if (V6.dedupe) { (V6.dupHidden||new Set()).forEach(function(id){ before.add(id); }); var dd = V6.dedupe(main, V6.testing, list); main = dd.main; V6.testing = dd.testing; }
       var added = main.filter(function(a){ return !before.has(a.id); }).length;
       var removed = ads.filter(function(a){ return String(a.id).indexOf('demo_')!==0; }).length - (main.length - added);
       ads = demo.concat(main);
@@ -4630,6 +4633,256 @@ function toggleTheme(){
   if (typeof _showApp==='function') showApp = function(){ var r = _showApp.apply(this, arguments); setTimeout(loadAll, 1500); return r; };
 })();
 
+</script>
+<script>
+/* ═══ v12: PRODUCTS (Plabon's list) — sidebar filter + product chip on every card. Same list as the extension v5.6.0 ═══ */
+(function(){
+// Plabon's product list (Dec 2026). Order = priority when two products start at the same place.
+// To add a product: copy one line, change the name, the emoji and the words.
+var PRODUCT_LIST = [
+  ['T-Shirt','👕',['t-shirt','t-shirts','t shirt','t shirts','tshirt','tshirts','tee','tees','graphic tee','oversized tee','oversized t-shirt','comfort colors','shirt','shirts','long sleeve','tank top']],
+  ['Hoodie','🧥',['hoodie','hoodies','pullover hoodie','hooded sweatshirt']],
+  ['Sweatshirt','🧶',['sweatshirt','sweatshirts','crewneck','crew neck','embroidered sweatshirt']],
+  ['Baby Bodysuit','👶',['baby bodysuit','infant bodysuit','onesie','onesies','baby onesie','baby romper']],
+  ['Cap','🧢',['cap','caps','baseball cap','embroidered cap','trucker hat','dad hat','snapback','hat','hats']],
+  ['Blanket','🛏️',['blanket','blankets','photo blanket','fleece blanket','sherpa blanket','couple blanket','throw blanket']],
+  ['Mug','☕',['mug','mugs','coffee mug','custom mug']],
+  ['Tumbler','🥤',['tumbler','tumblers']],
+  ['Tote Bag','👜',['tote','totes','tote bag','tote bags','canvas tote','canvas tote bag']],
+  ['Pillow','🛋️',['pillow','pillows','throw pillow','pillowcase','cushion','cushions']],
+  ['Ornament','🎄',['ornament','ornaments']],
+  ['Wall Art','🖼️',['wall art','canvas','canvas print','canvas prints','canvas wall art','art print','art prints','framed print','wall decor','wall print']],
+  ['Poster','📜',['poster','posters','custom poster']],
+  ['Desk Mat','⌨️',['desk mat','desk mats','deskmat','desk pad']],
+  ['Mouse Pad','🖱️',['mouse pad','mouse pads','mousepad','mousepads','mouse mat']],
+  ['Candle','🕯️',['candle','candles']],
+  ['Doormat','🚪',['doormat','doormats','door mat','door mats','welcome mat']],
+  ['Phone Case','📱',['phone case','phone cases','iphone case','iphone cases','samsung case','phone cover','magsafe case']],
+  ['Apron','🍳',['apron','aprons']],
+  ['Journal','📓',['journal','journals','notebook','notebooks']],
+  ['Sticker','🏷️',['sticker','stickers','decal','decals']],
+  ['Puzzle','🧩',['puzzle','puzzles','jigsaw']]
+];
+// Apparel wins over the block list below (a real T-shirt ad is never dropped)
+var APPAREL_PRODUCTS = { 'T-Shirt':1, 'Hoodie':1, 'Sweatshirt':1, 'Baby Bodysuit':1, 'Cap':1 };
+// Which product does this ad sell? The product named FIRST in the ad text wins
+// ("Custom photo blanket … also on mugs" → Blanket). Returns '' if none.
+function findProduct(text) {
+  var t = String(text || '').toLowerCase().replace(/[-_/]+/g, ' ').replace(/\s+/g, ' ');
+  var best = '', bestAt = 1e9, bestLen = 0;
+  for (var i = 0; i < PRODUCT_LIST.length; i++) {
+    var words = PRODUCT_LIST[i][2];
+    for (var j = 0; j < words.length; j++) {
+      var kw = words[j].replace(/-/g, ' ').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var m = new RegExp('(?:^|[^a-z0-9])(' + kw + ')(?![a-z0-9])').exec(t);
+      if (!m) continue;
+      var at = m.index + m[0].length - m[1].length;
+      if (at < bestAt || (at === bestAt && kw.length > bestLen)) { best = PRODUCT_LIST[i][0]; bestAt = at; bestLen = kw.length; }
+    }
+  }
+  return best;
+}
+
+  var cache = {};
+  function productOf(a){
+    if (!a) return 'Other';
+    var key = a.id+'|'+String(a.adText||'').length;
+    if (cache[key]) return cache[key];
+    return cache[key] = findProduct([a.adText, a.title, a.landingUrl].filter(Boolean).join(' ')) || 'Other';
+  }
+  var ICON = {}; PRODUCT_LIST.forEach(function(p){ ICON[p[0]] = p[1]; }); ICON.Other = '📦';
+  V6.productOf = productOf; V6.prodF = 'all'; V6.prodMore = false;
+  function e(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+  /* product chip on each card */
+  var _card = cardHTML;
+  cardHTML = function(a){ var h = _card.apply(this, arguments);
+    try { var p = productOf(a), cp = (a._copies||[]).length;
+      h = h.replace('<div class="ad-chips">', '<div class="ad-chips"><span class="chip v12-prod">'+ICON[p]+' '+e(p)+'</span>'+(cp ? '<span class="chip" title="The same ad was saved '+(cp+1)+' times — counted once">🔁 '+(cp+1)+'× saved</span>' : '')); } catch(x){}
+    return h; };
+
+  /* sidebar section "Products" (only products that have ads, biggest first) */
+  function sbBuild(){
+    var anchor = document.querySelector('.sb-item[data-model="Jewelry"]'); if (!anchor) return;
+    var box = document.getElementById('v12-prod-sb');
+    if (!box) { box = document.createElement('div'); box.id = 'v12-prod-sb';
+      var sec = anchor.parentNode.querySelectorAll('.sb-sec'), after = null;
+      for (var i=0;i<sec.length;i++) if (/folders/i.test(sec[i].textContent)) after = sec[i];
+      anchor.parentNode.insertBefore(box, after || anchor.nextSibling); }
+    var cnt = {}, total = 0;
+    ads.forEach(function(a){ var p = productOf(a); cnt[p] = (cnt[p]||0)+1; total++; });
+    var names = Object.keys(cnt).sort(function(x,y){ return (x==='Other') - (y==='Other') || cnt[y]-cnt[x]; });
+    var show = V6.prodMore ? names : names.slice(0, 6);
+    var item = function(k, label, n){ return '<div class="sb-item'+(onProdPage() && V6.prodF===k?' on':'')+'" data-prod="'+e(k)+'" onclick="V6.prodPick(this.dataset.prod)"><span class="ico">'+(k==='all'?'🛍️':ICON[k])+'</span>'+e(label)+'<span class="sb-cnt">'+n+'</span></div>'; };
+    box.innerHTML = '<div class="sb-sec">Products</div>'+item('all','All Products',total)+show.map(function(k){ return item(k,k,cnt[k]); }).join('')+
+      (names.length>6 ? '<div class="sb-item v12-more" onclick="V6.prodMore=!V6.prodMore;V6.prodSb()"><span class="ico">'+(V6.prodMore?'▴':'▾')+'</span>'+(V6.prodMore?'Show less':'Show all '+names.length)+'</div>' : '');
+    if (onProdPage()) { var on = box.querySelector('.sb-item.on');
+      if (on) { V6.sbActive = on; document.querySelectorAll('.sb-item.on').forEach(function(i){ if (i!==on) i.classList.remove('on'); }); } }
+  }
+  V6.prodSb = sbBuild;
+  /* every product has its OWN page (T-Shirt page, Mug page, Blanket page …) */
+  function onProdPage(){ var pg = document.getElementById('page-product'); return !!(pg && pg.classList.contains('on')); }
+  V6.ps = { sort:'days', q:'' }; V6.psShown = 120;
+  function prodList(){
+    var k = V6.prodF, S = V6.ps, l = ads.filter(function(a){ return k==='all' || productOf(a)===k; });
+    if (S.q) { var q = S.q.toLowerCase(); l = l.filter(function(a){ return ((a.pageName||'')+' '+(a.adText||'')+' '+(a.searchKeyword||'')+' '+(a.landingUrl||'')).toLowerCase().indexOf(q)>=0; }); }
+    l = l.slice();
+    var dt = function(a){ var d = a.startedAt || a.startDate || a.firstSeen || a.collectedAt; var t = d ? new Date(d).getTime() : 0; return isNaN(t) ? 0 : t; };
+    if (S.sort==='newest') l.sort(function(a,b){ return dt(b)-dt(a); });
+    else if (S.sort==='score') l.sort(function(a,b){ return (b.score||0)-(a.score||0); });
+    else l.sort(function(a,b){ return (b.runningDays||0)-(a.runningDays||0); });
+    return l;
+  }
+  V6.prodList = prodList;
+  V6.psSet = function(k,v){ V6.ps[k] = v; V6.psShown = 120; renderProduct(); };
+  function renderProduct(){
+    var el = document.getElementById('v12-prod'); if (!el) return;
+    var k = V6.prodF, l = prodList(), name = k==='all' ? 'All Products' : k, ic = k==='all' ? '🛍️' : ICON[k];
+    if (!el.dataset.built) {
+      el.dataset.built = '1';
+      el.innerHTML = '<div class="v12-head"><span class="v12-ic" id="v12-ic"></span><div><h2 id="v12-name"></h2><div class="v6-mini" id="v12-sub"></div></div></div>'+
+        '<div class="v6-sortbar"><div class="v6-seg" id="v12-seg"><span class="v6-lbl">Sort</span>'+[['newest','🆕 Newest'],['days','⏳ Longest running'],['score','🏆 Score']].map(function(x){ return '<button class="v6-sb" data-s="'+x[0]+'" onclick="V6.psSet(\'sort\',\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>'+
+        '<input class="filter-select" id="v12-q" style="height:38px;width:240px" placeholder="🔍 Search in this product…" oninput="V6.psSet(\'q\',this.value.trim())">'+
+        '<div class="v6-count" id="v12-count"></div></div><div class="ads-grid" id="prod-grid"></div>';
+    }
+    document.getElementById('v12-ic').textContent = ic;
+    document.getElementById('v12-name').textContent = name;
+    document.getElementById('v12-sub').textContent = 'Only '+(k==='all' ? 'ads for products on our list' : name+' ads')+'. Testing ads are not shown here.';
+    document.querySelectorAll('#v12-seg .v6-sb').forEach(function(b){ b.classList.toggle('on', b.dataset.s===V6.ps.sort); });
+    document.getElementById('v12-count').textContent = l.length+' ads';
+    var t = document.getElementById('pageTitle'); if (t) t.textContent = name;
+    var g = document.getElementById('prod-grid');
+    if (!l.length) { g.innerHTML = '<div class="empty"><div class="empty-ico">'+ic+'</div><h3>No '+e(name)+' ads yet</h3><p>Collect ads with the extension v5.6 — they will appear here.</p></div>'; return; }
+    g.innerHTML = l.slice(0, V6.psShown).map(function(a){ return cardHTML(a, 'normal', false); }).join('') +
+      (l.length > V6.psShown ? '<div class="v8-more"><button class="v6-sb v6-exp" style="margin:0 auto" onclick="V6.psShown+=120;V6.renderProduct()">Show more ('+(l.length-V6.psShown)+' left)</button></div>' : '');
+    try { updateSelUI(); } catch(x){}
+  }
+  V6.renderProduct = renderProduct;
+  V6.prodPick = function(k){
+    if (V6.prodF !== k) { V6.ps.q = ''; var qi = document.getElementById('v12-q'); if (qi) qi.value = ''; }
+    V6.prodF = k; V6.psShown = 120;
+    if (typeof navToPage==='function') navToPage('product');
+    renderProduct(); sbBuild();
+    var c = document.querySelector('.content'); if (c) c.scrollTop = 0;
+  };
+  /* "select all" on this page selects only this product's ads */
+  if (typeof currentVisibleAds==='function') { var _cva = currentVisibleAds;
+    currentVisibleAds = function(){ return onProdPage() ? prodList() : _cva.apply(this, arguments); }; }
+  var _ua = updateAll;
+  updateAll = function(){ var r = _ua.apply(this, arguments); try { sbBuild(); if (onProdPage()) { var sg = ads.length+'|'+ads.reduce(function(s,a){ return s+(a.phase||'').length; },0); if (sg!==V6._psSig) { V6._psSig = sg; renderProduct(); } } } catch(x){ console.warn('prod', x); } return r; };
+  try { pageTitles.product = 'Products'; } catch(x){}
+  try { sbBuild(); } catch(x){}
+  var st = document.createElement('style');
+  st.textContent = '.sb > *{flex-shrink:0} .chip.v12-prod{color:#a3e635;border-color:rgba(163,230,53,.35)} .v12-more{opacity:.75;font-size:12px} .v12-head{display:flex;align-items:center;gap:14px;margin:4px 0 16px} .v12-ic{font-size:34px;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:rgba(34,197,94,.1);border:1px solid rgba(74,222,128,.35)} .v12-head h2{margin:0;font-size:22px}';
+  document.head.appendChild(st);
+})();
+
+/* ═══ v12: SAME AD ONLY ONCE — copies of one ad (same store + same text + same picture) count as 1. Nothing is deleted from the database. ═══ */
+(function(){
+  var RANK = ['HOT','Legend','Cash Cow','Scaling','Winning','Validating','Testing'];
+  function rank(a){ var i = RANK.indexOf(a.phase); return i<0 ? 99 : i; }
+  function norm(t){ return String(t||'').toLowerCase().replace(/https?:\/\/\S+/g,' ').replace(/[^a-z0-9]+/g,' ').trim().slice(0,160); }
+  function keyOf(a){ var t = norm(a.adText); return t.length<12 ? null : String(a.pageName||'').toLowerCase().trim()+'|'+t; }
+  var POP = []; for (var i=0;i<16;i++) POP[i] = (i&1)+((i>>1)&1)+((i>>2)&1)+((i>>3)&1);
+  function hasImg(a){ return String(a.thumbnailUrl||'').indexOf('/api/img/')===0; }
+  function sameImg(a, b){
+    var ia = hasImg(a), ib = hasImg(b);
+    if (!ia && !ib) return true;                       // both without a picture → same text is enough
+    var H = V6.hashes||{}, x = H[a.id], y = H[b.id];
+    if (!x || !y || x.length<22 || y.length<22) return false;   // picture not checked yet → keep both for now
+    var d = 0; for (var k=0;k<16;k++) d += POP[parseInt(x[k],16) ^ parseInt(y[k],16)]; if (d>5) return false;
+    var c = 0; for (var j=0;j<3;j++) { var v = parseInt(x.substr(16+j*2,2),16)-parseInt(y.substr(16+j*2,2),16); c += v*v; }
+    return Math.sqrt(c) < 40;
+  }
+  function better(a, b){ return rank(a)-rank(b) || (b.runningDays||0)-(a.runningDays||0) || (b.score||0)-(a.score||0) || (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0); }
+  V6.dedupe = function(main, testing, raw){
+    V6._raw = { main:main, testing:testing, raw:raw||[] };
+    var hidden = new Set(), groups = {}, out = [];
+    /* blacklisted ads (page / keyword / ad) are hidden here too — this also stops the false "N new ads synced" message every 30 s */
+    var B = V6.black||[], black = function(a){ for (var i=0;i<B.length;i++){ var b = B[i], v = String(b.value||'').toLowerCase(); if (!v) continue;
+      if (b.kind==='ad' && String(a.id).toLowerCase()===v) return true;
+      if (b.kind==='page' && String(a.pageName||'').toLowerCase()===v) return true;
+      if (b.kind==='keyword' && ((a.adText||'')+' '+(a.pageName||'')+' '+(a.title||'')).toLowerCase().indexOf(v)>=0) return true; } return false; };
+    var all = main.concat(testing).filter(function(a){ if (black(a)) { hidden.add(a.id); return false; } return true; });
+    var blocked = new Set(getBlockedIds()), blockedAds = (raw||[]).filter(function(a){ return blocked.has(a.id); });
+    all.forEach(function(a){ var k = keyOf(a); if (!k) { out.push([a]); return; } (groups[k] = groups[k]||[]).push(a); });
+    Object.keys(groups).forEach(function(k){
+      var g = groups[k].slice().sort(better), clusters = [];
+      g.forEach(function(a){ for (var i=0;i<clusters.length;i++) if (sameImg(clusters[i][0], a)) { clusters[i].push(a); return; } clusters.push([a]); });
+      clusters.forEach(function(c){
+        // an ad you blocked/deleted keeps its copies hidden too
+        if (blockedAds.some(function(b){ return keyOf(b)===k && c.some(function(x){ return sameImg(x, b); }); })) { c.forEach(function(x){ hidden.add(x.id); }); return; }
+        out.push(c);
+      });
+    });
+    var m = [], t = [];
+    out.forEach(function(c){ var rep = c[0]; rep._copies = c.slice(1).map(function(x){ return x.id; });
+      c.slice(1).forEach(function(x){ hidden.add(x.id); });
+      (rep.phase==='Testing' ? t : m).push(rep); });
+    V6.dupHidden = hidden;
+    var order = {}; main.concat(testing).forEach(function(a,i){ order[a.id] = i; });
+    m.sort(function(a,b){ return order[a.id]-order[b.id]; }); t.sort(function(a,b){ return order[a.id]-order[b.id]; });
+    return { main:m, testing:t };
+  };
+  /* re-check after new picture fingerprints arrive */
+  function reDedupe(){
+    if (!V6._raw) return;
+    var demo = ads.filter(function(a){ return String(a.id).indexOf('demo_')===0; });
+    var dd = V6.dedupe(V6._raw.main, V6._raw.testing, V6._raw.raw);
+    ads = demo.concat(dd.main); V6.testing = dd.testing;
+    try { updateAll(); } catch(e){}
+  }
+  /* picture fingerprints are made quietly in the background (once per ad, saved on the server for both of you) */
+  function dhash(url){
+    return new Promise(function(res){
+      var im = new Image();
+      im.onload = function(){ try { var c = document.createElement('canvas'); c.width = 9; c.height = 8; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 9, 8);
+        var d = x.getImageData(0,0,9,8).data, bits = '', g = []; for (var i=0;i<72;i++) g.push(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114);
+        for (var r=0;r<8;r++) for (var k=0;k<8;k++) bits += g[r*9+k] > g[r*9+k+1] ? '1' : '0';
+        var hex = ''; for (var b=0;b<64;b+=4) hex += parseInt(bits.substr(b,4),2).toString(16);
+        var c2 = document.createElement('canvas'); c2.width = c2.height = 1; var x2 = c2.getContext('2d'); x2.drawImage(im, 0, 0, 1, 1); var px = x2.getImageData(0,0,1,1).data;
+        hex += [px[0],px[1],px[2]].map(function(v){ return ('0'+v.toString(16)).slice(-2); }).join(''); res(hex); } catch(e){ res(null); } };
+      im.onerror = function(){ res(null); }; im.src = url;
+    });
+  }
+  var busy = false;
+  async function hashLoop(){
+    if (busy || !V6._raw || !getAuthToken()) return; busy = true;
+    try {
+      var H = { 'Authorization':'Bearer '+getAuthToken(), 'Content-Type':'application/json' };
+      if (!V6._hashOk) { V6._hashOk = true; try { var r = await (await fetch('/api/imghash', { headers:H })).json(); V6.hashes = V6.hashes||{}; (r.items||[]).forEach(function(x){ V6.hashes[x.ad_id] = x.hash; }); } catch(e){ V6.hashes = V6.hashes||{}; } reDedupe(); }
+      // only ads that share store + text with another ad need a fingerprint
+      var cnt = {}, src = V6._raw.main.concat(V6._raw.testing);
+      src.forEach(function(a){ var k = keyOf(a); if (k) cnt[k] = (cnt[k]||0)+1; });
+      var todo = src.filter(function(a){ var k = keyOf(a); return k && cnt[k]>1 && hasImg(a) && !V6.hashes[a.id]; }).slice(0, 200);
+      if (!todo.length) return;
+      var batch = [];
+      for (var i=0;i<todo.length;i++) {
+        var h = await dhash(todo[i].thumbnailUrl); if (h) { V6.hashes[todo[i].id] = h; batch.push({ ad_id:todo[i].id, hash:h }); }
+        if (batch.length>=40 || i===todo.length-1) { if (batch.length) { try { await fetch('/api/imghash', { method:'POST', headers:H, body:JSON.stringify({ items:batch }) }); } catch(e){} } batch = []; }
+      }
+      reDedupe();
+    } finally { busy = false; }
+  }
+  setInterval(hashLoop, 20000); setTimeout(hashLoop, 2500);
+  /* deleting an ad also moves its hidden copies to the Recycle Bin (so they don't pop up later) */
+  function withCopies(name){
+    var orig = window[name]; if (typeof orig!=='function') return;
+    window[name] = async function(){
+      var had = {}; ads.concat(V6.testing||[]).forEach(function(a){ if (a._copies && a._copies.length) had[a.id] = a._copies; });
+      var r = await orig.apply(this, arguments);
+      var still = new Set(ads.concat(V6.testing||[]).map(function(a){ return a.id; })), gone = [], reps = [];
+      Object.keys(had).forEach(function(id){ if (!still.has(id)) { reps.push(id); gone = gone.concat(had[id]); } });
+      if (reps.length && V6._raw) { var rg = new Set(reps.concat(gone));
+        V6._raw.main = V6._raw.main.filter(function(a){ return !rg.has(a.id); }); V6._raw.testing = V6._raw.testing.filter(function(a){ return !rg.has(a.id); });
+        ads = ads.filter(function(a){ return !rg.has(a.id); }); V6.testing = (V6.testing||[]).filter(function(a){ return !rg.has(a.id); }); }
+      for (var i=0;i<gone.length;i++) { try { await fetch('/api/ads/db/'+encodeURIComponent(gone[i]), { method:'DELETE', headers:{ 'Authorization':'Bearer '+getAuthToken() } }); } catch(e){} }
+      if (gone.length && V6._raw) { var g = new Set(gone); V6._raw.main = V6._raw.main.filter(function(a){ return !g.has(a.id); }); V6._raw.testing = V6._raw.testing.filter(function(a){ return !g.has(a.id); }); }
+      return r;
+    };
+  }
+  ['deleteOneAd','deleteSelected','deleteSelectedFromMenu'].forEach(withCopies);
+})();
 </script>
 </body>
 </html>
